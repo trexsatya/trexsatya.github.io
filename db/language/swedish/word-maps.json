@@ -18,8 +18,11 @@
       "path": "word-maps/49da2b4a86df977217eee844b766c2fa3dfad59f839be8d7d1528a27036ca428.json"
     },
     {
-      "id": "965dc702-bb07-4208-ab56-2387e96812b3",
-      "path": "word-maps/da7c3159a4f5b56fa0000fdb89b19af6799694da9449b7dd82eff51eb5f7598b.json"
+      "id": "7fd64a8c-7d21-4063-9625-781fbf4e314e",
+      "path": "word-maps/fe6fd4ad46cddd4a25cf7140b044e28118d66fb22c9aefc2c11d3d3d5c3d4205.json"
     }
-  ]
+  ],
+  "retiredParts": {
+    "word-maps/da7c3159a4f5b56fa0000fdb89b19af6799694da9449b7dd82eff51eb5f7598b.json": 1795950068789
+  }
 }
