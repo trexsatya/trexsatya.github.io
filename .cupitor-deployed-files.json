@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "22b043d95d053b8d770fac01f5106d0dfd27c6b2",
+  "sourceRevision": "8d7a2078a0007b68597de730f3773016e2266f71",
   "files": [
     ".nojekyll",
     "DOCS.MD",
@@ -308,7 +308,7 @@
     "playground.html",
     "playground.js",
     "practice-words.html",
-    "precache-manifest.27dee8638aa43ed56ec2905e94a4b695.js",
+    "precache-manifest.acf30afd71120682b78d151935bca190.js",
     "robots.txt",
     "sample-anim-script.js",
     "scientists.html",
