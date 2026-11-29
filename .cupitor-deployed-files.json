@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "8d7a2078a0007b68597de730f3773016e2266f71",
+  "sourceRevision": "8300e2dd0b156be329b83076399971c79d260891",
   "files": [
     ".nojekyll",
     "DOCS.MD",
@@ -233,6 +233,7 @@
     "language/vocab-search.js",
     "language/vocabulary-catalog-cache.js",
     "language/vocabulary-catalog-storage.js",
+    "language/vocabulary-edit-batch.js",
     "language/vocabulary-entries.js",
     "language/vocabulary-hint-seed.js",
     "language/vocabulary-hints.js",
@@ -308,7 +309,7 @@
     "playground.html",
     "playground.js",
     "practice-words.html",
-    "precache-manifest.acf30afd71120682b78d151935bca190.js",
+    "precache-manifest.3d7d4d0ac49bc96e1f1715feee15ca30.js",
     "robots.txt",
     "sample-anim-script.js",
     "scientists.html",
