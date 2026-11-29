@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "55dd533aa11490c71b26cd474738e60b0e8ac873",
+  "sourceRevision": "22b043d95d053b8d770fac01f5106d0dfd27c6b2",
   "files": [
     ".nojekyll",
     "DOCS.MD",
@@ -272,6 +272,7 @@
     "music-pattern.js",
     "music-phrase-detect.js",
     "music-phrase.js",
+    "music-piece-key.js",
     "music-player.js",
     "music-practice.js",
     "music-query.js",
@@ -307,7 +308,7 @@
     "playground.html",
     "playground.js",
     "practice-words.html",
-    "precache-manifest.bc6dee8f390404c04ae4345d10f3f18a.js",
+    "precache-manifest.27dee8638aa43ed56ec2905e94a4b695.js",
     "robots.txt",
     "sample-anim-script.js",
     "scientists.html",
