@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "8300e2dd0b156be329b83076399971c79d260891",
+  "sourceRevision": "e60959b75ec007f82fb4965c2eb45a0b802a55f4",
   "files": [
     ".nojekyll",
     "DOCS.MD",
@@ -240,6 +240,8 @@
     "language/vocabulary-matcher.js",
     "language/vocabulary-meaning-editor.js",
     "language/vocabulary-save.js",
+    "language/vocabulary-stop-words-data.js",
+    "language/vocabulary-stop-words.js",
     "language/word-forms.js",
     "language/word-map-library.js",
     "language/word-map-model.js",
@@ -309,7 +311,7 @@
     "playground.html",
     "playground.js",
     "practice-words.html",
-    "precache-manifest.3d7d4d0ac49bc96e1f1715feee15ca30.js",
+    "precache-manifest.1691937719e99ad294106c751ea4f86f.js",
     "robots.txt",
     "sample-anim-script.js",
     "scientists.html",
