@@ -1,7 +1,7 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="language/word-maps.css?v=5ebf10da11">
+    <link rel="stylesheet" href="language/word-maps.css?v=84e4045162">
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
@@ -12,7 +12,7 @@
     <script type="text/javascript" src="/vendor/split-type.js"></script>
     <script type="text/javascript" src="/vendor/pagination.min.js"></script>
     <script type="text/javascript" src="/vendor/bootstrap.min.js"></script>
-    <link href="/index.css?v=5ebf10da11" rel="stylesheet"/>
+    <link href="/index.css?v=84e4045162" rel="stylesheet"/>
     <script type="text/javascript" src="/vendor/string-similarity.js"></script>
     <script type="text/javascript" src="/vendor/mediaelement.js"></script>
     <link href="/vendor/mediaelement-player.css" rel="stylesheet">
@@ -31,9 +31,9 @@
 
     <script src="/vendor/select2.min.js"></script>
     <script src="/vendor/lodash.js"></script>
-    <script src="/github-utils.js?v=5ebf10da11"></script>
-    <script type="module" src="/data-structures.js?v=5ebf10da11"></script>
-    <script type="module" src="/language/spanish.js?v=5ebf10da11"></script>
+    <script src="/github-utils.js?v=84e4045162"></script>
+    <script type="module" src="/data-structures.js?v=84e4045162"></script>
+    <script type="module" src="/language/spanish.js?v=84e4045162"></script>
     <script>
       // The native Flutter lookup can arrive while deferred JavaScript imports
       // and document-ready handlers are still initializing. Hold the newest
@@ -47,12 +47,12 @@
         }
       });
     </script>
-    <script type="module" src="/language/language.js?v=5ebf10da11"></script>
-    <script type="module" src="/language/page-find.js?v=5ebf10da11"></script>
-    <script type="module" src="/language/countdown-timer.js?v=5ebf10da11"></script>
-    <script type="module" src="/language/word-maps-entry.js?v=5ebf10da11"></script>
-    <link href="/language.css?v=5ebf10da11" rel="stylesheet"/>
-    <link href="/language/mobile-search.css?v=5ebf10da11" rel="stylesheet"/>
+    <script type="module" src="/language/language.js?v=84e4045162"></script>
+    <script type="module" src="/language/page-find.js?v=84e4045162"></script>
+    <script type="module" src="/language/countdown-timer.js?v=84e4045162"></script>
+    <script type="module" src="/language/word-maps-entry.js?v=84e4045162"></script>
+    <link href="/language.css?v=84e4045162" rel="stylesheet"/>
+    <link href="/language/mobile-search.css?v=84e4045162" rel="stylesheet"/>
     <link rel="stylesheet" href="/vendor/fontawesome-all.css">
     <style>
 
@@ -350,7 +350,7 @@
                                 <button type="button" class="lang-tool-btn search-vocab-menu-item" data-mode="rerun" title="Run the current search again">Rerun Search</button>
                                 <label id="vocabularyEditOption" class="vocab-edit-option">
                                     <input type="checkbox" id="showEditVocabulary" aria-controls="vocabularyResult">
-                                    Show Edit vocabulary
+                                    Show Edit Vocabulary Hints
                                 </label>
                             </div>
                         </div>
@@ -463,7 +463,7 @@
                     <label class="lang-panel-label">Silence between repeats (seconds)
                         <input type="number" id="practiceLoopSilenceSeconds" min="0" max="600" step="any" value="0">
                     </label>
-                    <label class="lang-panel-label" title="Pause Player or Practice after this many minutes from the start of a session. Changes apply to the next session.">
+                    <label class="lang-panel-label" title="Pause Player after this many minutes from the start of a session, and Practice after this many active minutes: a minute or more without a tap, key or scroll does not count. Changes apply to the next session.">
                         Session timeout (min, 0 = off)
                         <input type="number" id="studySessionTimeoutMinutes" min="0" max="1440" step="1" value="30">
                     </label>
@@ -652,7 +652,8 @@
                     </symbol>
                 </defs>
             </svg>
-            <button id="syncVocabularyBtn" class="lang-tool-btn" type="button" style="display:none;" aria-live="polite">Sync vocabulary (0)</button>
+            <button id="syncVocabularyBtn" class="lang-tool-btn" type="button" style="display:none;" aria-live="polite" title="Send your vocabulary and hint changes to GitHub in one commit">Sync vocabulary (0)</button>
+            <button id="discardVocabularyBtn" class="lang-tool-btn" type="button" style="display:none;" title="Drop the vocabulary and hint changes waiting on this device and load the saved version again">Discard changes</button>
             <div id="resultContainer" style="display: none;">
                 <div id="searchLoadingOverlay" class="search-loading-overlay" role="status" hidden>
                     <span>Loading results…</span>
