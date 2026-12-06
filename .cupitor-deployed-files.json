@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "2eea1417edbf241da04d87e9300dd97ab982411b",
+  "sourceRevision": "878c7d6f34815c62c0fb9102cc919e96bbb7581f",
   "files": [
     ".nojekyll",
     "DOCS.MD",
@@ -123,6 +123,7 @@
     "language/ai-word-map-exchange.js",
     "language/ai-word-map-parts.js",
     "language/ai-word-map-review.js",
+    "language/app-file-save.js",
     "language/app-lifecycle.js",
     "language/ask-ai.js",
     "language/browser-speakover.js",
@@ -334,7 +335,7 @@
     "playground.html",
     "playground.js",
     "practice-words.html",
-    "precache-manifest.587e5ba055006cec1425bfaae0b9f468.js",
+    "precache-manifest.f807239539988b325965d694eb90f922.js",
     "robots.txt",
     "sample-anim-script.js",
     "scientists.html",
