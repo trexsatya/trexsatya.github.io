@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "d4ddfaacdcad53ff13d1502686679ace73f5913c",
+  "sourceRevision": "ba5cdbb0c221bd6e7d6d3e93d86a5a732469b760",
   "files": [
     ".nojekyll",
     "DOCS.MD",
@@ -54,6 +54,7 @@
     "data/urvashi-yo-yo-honey-singh.txt",
     "db/js/frame-boot.js",
     "db/js/snippet.js",
+    "delete-account.html",
     "fabric.play.js",
     "favicon.ico",
     "fretboard-core.js",
@@ -251,6 +252,8 @@
     "language/subtitle-search-worker.js",
     "language/subtitle-state.js",
     "language/subtitle-translation.js",
+    "language/sync-center-dialog.js",
+    "language/sync-center.js",
     "language/sync-reminder.js",
     "language/time-format.js",
     "language/translate-block.js",
@@ -342,7 +345,7 @@
     "playground.html",
     "playground.js",
     "practice-words.html",
-    "precache-manifest.c91b5f940caf29749c91b17a345c873a.js",
+    "precache-manifest.e01ec4df57f2fbac10c7f77d155fb680.js",
     "robots.txt",
     "sample-anim-script.js",
     "scientists.html",
