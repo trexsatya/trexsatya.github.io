@@ -2,6 +2,18 @@
   "format": "cupitor-recordings-v1",
   "playlists": [
     {
+      "name": "Agnes Wold: Ta alla vaccin du kan få | Listen to the Podcast",
+      "meta": {
+        "folder": "",
+        "createdAt": 1795622591644,
+        "updatedAt": 1796885163619
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/e9bf3542cf87432fb9b8f58004b199578404b8e483c61ce32286cbb474f7c745.json"
+      ]
+    },
+    {
       "name": "assimilation",
       "meta": {
         "createdAt": 1789816199538,
@@ -18,7 +30,7 @@
       "meta": {
         "folder": "Health/Liv och död",
         "createdAt": 1794943785935,
-        "updatedAt": 1795338550443
+        "updatedAt": 1796736797722
       },
       "hasItems": true,
       "parts": [
@@ -182,6 +194,18 @@
       ]
     },
     {
+      "name": "Mat och matlagning",
+      "meta": {
+        "folder": "",
+        "createdAt": 1796491051132,
+        "updatedAt": 1796564776159
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/f9962448a2675f881781ebde004b7822f06ff76992c380f0e7304b3bc4fa2be8.json"
+      ]
+    },
+    {
       "name": "Muntlig interaktion - 4",
       "meta": {
         "createdAt": 1789890911512,
@@ -242,29 +266,16 @@
       ]
     },
     {
-      "name": "Random-1",
+      "name": "Random-food",
       "meta": {
-        "createdAt": 1791347958478,
-        "updatedAt": 1793436997172,
-        "random": true,
-        "folder": "Swedish Language"
+        "folder": "",
+        "createdAt": 1796208457886,
+        "updatedAt": 1796834149777,
+        "random": true
       },
       "hasItems": true,
       "parts": [
-        "recordings/fce17f11e942ffb1d5e5c6d781ef3988bc1232a99ff7ea110c1958642609c3c5.json"
-      ]
-    },
-    {
-      "name": "Random-2",
-      "meta": {
-        "createdAt": 1791386090830,
-        "updatedAt": 1793437003270,
-        "random": true,
-        "folder": "Swedish Language"
-      },
-      "hasItems": true,
-      "parts": [
-        "recordings/8607d16e9fed930b6c940f5f75c403daf1204ed99a4ef37e6543ea135a88caf7.json"
+        "recordings/97be36fed35f5038d250998f8861c8287146d3c79553f0f58b3c44003c822d67.json"
       ]
     },
     {
@@ -293,11 +304,11 @@
       "meta": {
         "folder": "Health/Food",
         "createdAt": 1795439174728,
-        "updatedAt": 1795446705551
+        "updatedAt": 1795632461765
       },
       "hasItems": true,
       "parts": [
-        "recordings/2f5c261ef9ea4a26e35ec35e66cc30b4ff344b0fc182b2a0b62c5b37d78aad57.json"
+        "recordings/7fc63b536040d132350f0e0ec7b5da5e05d50dc1062a58d334aca5d5a9839dca.json"
       ]
     },
     {
@@ -373,6 +384,18 @@
       ]
     },
     {
+      "name": "Svensk grammatik – grundbegrepp och struktur",
+      "meta": {
+        "folder": "General",
+        "createdAt": 1796886881614,
+        "updatedAt": 1796886881725
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/c3f6dfbaca07466b1be6ddaf4c20190e1aaadd2ef4af7bd90adcc335df2814ad.json"
+      ]
+    },
+    {
       "name": "SVT Play - Diagnoser",
       "meta": {
         "createdAt": 1789752977087,
@@ -399,7 +422,7 @@
       "meta": {
         "folder": "Films & Series",
         "createdAt": 1792943820000,
-        "updatedAt": 1793438614817
+        "updatedAt": 1796033322820
       },
       "hasItems": true,
       "parts": [
@@ -510,8 +533,9 @@
     }
   },
   "retiredParts": {
-    "recordings/d9a8096e89ba4f204409276f12115f855f29ac668bd94ab35bbfce8725cb4b92.json": 1795504471016,
-    "recordings/6355cf4af32a91c84298ce19c254647da103a225495e14c70e02ccc24d2cfbee.json": 1795504471016
+    "recordings/fce17f11e942ffb1d5e5c6d781ef3988bc1232a99ff7ea110c1958642609c3c5.json": 1796898569986,
+    "recordings/8607d16e9fed930b6c940f5f75c403daf1204ed99a4ef37e6543ea135a88caf7.json": 1796898569986,
+    "recordings/2f5c261ef9ea4a26e35ec35e66cc30b4ff344b0fc182b2a0b62c5b37d78aad57.json": 1796898569986
   },
-  "partsScannedAt": 1795504471016
+  "partsScannedAt": 1796898569986
 }
