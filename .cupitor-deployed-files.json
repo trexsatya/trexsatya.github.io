@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "ba5cdbb0c221bd6e7d6d3e93d86a5a732469b760",
+  "sourceRevision": "cd066155154c816631543bb856c0b4fb097dbeb8",
   "files": [
     ".nojekyll",
     "DOCS.MD",
@@ -79,6 +79,9 @@
     "img/icons/apple-touch-icon-60x60.png",
     "img/icons/apple-touch-icon-76x76.png",
     "img/icons/apple-touch-icon.png",
+    "img/icons/cupitor-180.png",
+    "img/icons/cupitor-192.png",
+    "img/icons/cupitor-32.png",
     "img/icons/favicon-16x16.png",
     "img/icons/favicon-32x32.png",
     "img/icons/mejs-controls.svg",
@@ -345,7 +348,7 @@
     "playground.html",
     "playground.js",
     "practice-words.html",
-    "precache-manifest.e01ec4df57f2fbac10c7f77d155fb680.js",
+    "precache-manifest.ed16d4e6ba603d6ab05170fcd3cd5e34.js",
     "robots.txt",
     "sample-anim-script.js",
     "scientists.html",
