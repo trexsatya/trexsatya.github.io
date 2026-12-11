@@ -1,7 +1,7 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="language/word-maps.css?v=6d130ef6dc">
+    <link rel="stylesheet" href="language/word-maps.css?v=66e4393edc">
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Cupitor</title>
@@ -16,7 +16,7 @@
     <script type="text/javascript" src="/vendor/split-type.js"></script>
     <script type="text/javascript" src="/vendor/pagination.min.js"></script>
     <script type="text/javascript" src="/vendor/bootstrap.min.js"></script>
-    <link href="/index.css?v=6d130ef6dc" rel="stylesheet"/>
+    <link href="/index.css?v=66e4393edc" rel="stylesheet"/>
     <script type="text/javascript" src="/vendor/string-similarity.js"></script>
     <script type="text/javascript" src="/vendor/mediaelement.js"></script>
     <link href="/vendor/mediaelement-player.css" rel="stylesheet">
@@ -35,9 +35,9 @@
 
     <script src="/vendor/select2.min.js"></script>
     <script src="/vendor/lodash.js"></script>
-    <script src="/github-utils.js?v=6d130ef6dc"></script>
-    <script type="module" src="/data-structures.js?v=6d130ef6dc"></script>
-    <script type="module" src="/language/spanish.js?v=6d130ef6dc"></script>
+    <script src="/github-utils.js?v=66e4393edc"></script>
+    <script type="module" src="/data-structures.js?v=66e4393edc"></script>
+    <script type="module" src="/language/spanish.js?v=66e4393edc"></script>
     <script>
       // The native Flutter lookup can arrive while deferred JavaScript imports
       // and document-ready handlers are still initializing. Hold the newest
@@ -51,12 +51,12 @@
         }
       });
     </script>
-    <script type="module" src="/language/language.js?v=6d130ef6dc"></script>
-    <script type="module" src="/language/page-find.js?v=6d130ef6dc"></script>
-    <script type="module" src="/language/countdown-timer.js?v=6d130ef6dc"></script>
-    <script type="module" src="/language/word-maps-entry.js?v=6d130ef6dc"></script>
-    <link href="/language.css?v=6d130ef6dc" rel="stylesheet"/>
-    <link href="/language/mobile-search.css?v=6d130ef6dc" rel="stylesheet"/>
+    <script type="module" src="/language/language.js?v=66e4393edc"></script>
+    <script type="module" src="/language/page-find.js?v=66e4393edc"></script>
+    <script type="module" src="/language/countdown-timer.js?v=66e4393edc"></script>
+    <script type="module" src="/language/word-maps-entry.js?v=66e4393edc"></script>
+    <link href="/language.css?v=66e4393edc" rel="stylesheet"/>
+    <link href="/language/mobile-search.css?v=66e4393edc" rel="stylesheet"/>
     <link rel="stylesheet" href="/vendor/fontawesome-all.css">
     <style>
 
@@ -362,9 +362,6 @@
                     <div id="vocabularyLanguages" class="vocab-lookup-controls" role="group" aria-label="Learning languages">
                         <label>Learning <select id="vocabularyLearningLanguage"></select></label>
                         <label>I know well <select id="vocabularyLookupLanguage"></select></label>
-                        <button type="button" id="hintsAskAiBtn" class="lang-tool-btn ask-ai-btn" onclick="openAiHints()" title="Ask AI to write hints" aria-label="Ask AI to write hints">
-                            <i class="fas fa-magic" aria-hidden="true"></i><span class="ask-ai-btn-label">Ask AI to write hints</span>
-                        </button>
                     </div>
                     <div id="btns-2" class="lang-search-select-row" style="margin-bottom: 0;">
                         <div class="lang-select-with-toggle">
@@ -766,9 +763,14 @@
                     <button class="lang-tool-btn" type="button" onclick="insertIntoVocabSegment('[', ']')" aria-label="Insert brackets">[ ]</button>
                     <button class="lang-tool-btn" type="button" onclick="insertIntoVocabSegment('<*')" title="Expansion token (e.g. &lt;*jobba)" aria-label="Insert expansion token">&lt;*</button>
                 </div>
-                <button type="button" id="vocabAskAiBtn" class="lang-tool-btn ask-ai-btn" onclick="openAskAi('vocabulary')" title="Ask AI to write vocabulary" aria-label="Ask AI to write vocabulary">
-                    <i class="fas fa-magic" aria-hidden="true"></i><span class="ask-ai-btn-label">Ask AI to write vocabulary</span>
-                </button>
+                <div class="vocab-dialog-ai" role="group" aria-label="Ask AI">
+                    <button type="button" id="vocabAskAiBtn" class="lang-tool-btn ask-ai-btn" onclick="openAskAi('vocabulary')" title="Ask AI to write vocabulary" aria-label="Ask AI to write vocabulary">
+                        <i class="fas fa-magic" aria-hidden="true"></i><span class="ask-ai-btn-label">Ask AI to write vocabulary</span>
+                    </button>
+                    <button type="button" id="hintsAskAiBtn" class="lang-tool-btn ask-ai-btn" onclick="openAiHints()" title="Ask AI to write hints" aria-label="Ask AI to write hints">
+                        <i class="fas fa-magic" aria-hidden="true"></i><span class="ask-ai-btn-label">Ask AI to write hints</span>
+                    </button>
+                </div>
             </div>
             <textarea id="vocabularySegmentTextarea" rows="5" aria-label="Vocabulary entries" placeholder="New words, one per line"></textarea>
             <div class="vocab-dialog-actions">
