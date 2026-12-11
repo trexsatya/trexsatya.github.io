@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "6ceac5acda15ceb75d57685766d2277a6c0cf529",
+  "sourceRevision": "514e75cf9c22846c017b6ad4d67eba64d90497f8",
   "files": [
     ".nojekyll",
     "DOCS.MD",
@@ -116,6 +116,7 @@
     "language/ai-hints-dialog.js",
     "language/ai-hints-exchange.js",
     "language/ai-hints-parts.js",
+    "language/ai-reply-language.js",
     "language/ai-steps.js",
     "language/ai-subtitle-refine-dialog.js",
     "language/ai-subtitle-refine.js",
@@ -350,7 +351,7 @@
     "playground.html",
     "playground.js",
     "practice-words.html",
-    "precache-manifest.a1b839d5aead2059975a640d76c8f0d2.js",
+    "precache-manifest.7b7cc6127b016ad6a46245d325839d2b.js",
     "robots.txt",
     "sample-anim-script.js",
     "scientists.html",

@@ -9,6 +9,13 @@ This guide teaches an AI assistant to write content that the Cupitor language
 app accepts as-is. It covers four jobs: vocabulary, playlists, word maps and
 hint mappings. Every format below is the one the app's own code reads.
 
+The app's prompts and files tell you which language to talk to the learner in,
+for example "Talk to me in Hindi.". Use it for your messages to the learner,
+and ask first when the prompt says to or when you are not sure it is the
+language they prefer. Formats, JSON field names and the content you write, such
+as vocabulary lines, cards and subtitle text, keep the language and form this
+guide gives.
+
 ## For learners: how to use this guide
 
 - **From the app:** press **Ask AI to create or edit a playlist** (in **Playlists**),
@@ -916,7 +923,8 @@ The learner starts it in one of two places:
   buttons, next to ↑＋ ↓＋ ↺. It is only on clip cards that come from a
   subtitle file, not on cards the learner wrote.
 - **Refine subtitles with AI** in **Playlists**, beside **Ask AI to create or
-  edit a playlist**. It takes every clip of the open playlist.
+  edit a playlist**. It takes every clip of one playlist: the open one at
+  first, and the learner can choose another of their own in the first step.
 
 The window has four steps: what the AI will fix, **Download for AI** (or
 **Copy instead**; where the device can't save files, the button is
