@@ -221,6 +221,12 @@ and press **Apply library selection**. Their lines then show in each category
 after the learner's own, dimmer, as "From <name>'s vocabulary". They are only
 shown: they are never saved to the learner's repository.
 
+The other choices are **Subtitle examples**, **Playlists and cards** and
+**Word maps**. With **Word maps** ticked, their maps are listed in **Word
+maps** under "From <name>" and in word map search results ("from <name>").
+They open read only and are never saved to the learner's repository; **Copy
+to my maps** opens an editable, unsaved copy, and **Save map** keeps it.
+
 - **Add to Vocabulary** can use one of their lines as the reference word, with
   **Above** or **Below** (not inline). The new line is the learner's own, but
   their file cannot say "next to the other learner's line", so after a reload
