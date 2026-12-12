@@ -1,1 +1,1 @@
-export function isPracticeTouchGesture(e){return"touch"===e?.pointerType}export function isPracticeTouchDoubleTap(e,t=!1){const o=e?.pointerType||"";return o?"touch"===o:!!t&&!1!==e?.sourceCapabilities?.firesTouchEvents}
+export function isPracticeTouchDoubleTap(e,o=!1){const t=e?.pointerType||"";return t?"touch"===t:!!o&&!1!==e?.sourceCapabilities?.firesTouchEvents}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "9e6df2719890615ddbba3d05e5f383c8be93ef75",
+  "sourceRevision": "304bf17dc94a045764386e3b2912a822104bd673",
   "files": [
     ".nojekyll",
     "DOCS.MD",
@@ -246,6 +246,7 @@
     "language/subtitle-bundles.js",
     "language/subtitle-capture-words.js",
     "language/subtitle-corpus-store.js",
+    "language/subtitle-edit-items.js",
     "language/subtitle-index-store.js",
     "language/subtitle-memory-store.js",
     "language/subtitle-naming.js",
@@ -351,7 +352,7 @@
     "playground.html",
     "playground.js",
     "practice-words.html",
-    "precache-manifest.fec1bb29cd35b96dfa9e692f6f1003e3.js",
+    "precache-manifest.c77cc9cb2e0203d57685a83c610aa7a8.js",
     "robots.txt",
     "sample-anim-script.js",
     "scientists.html",
