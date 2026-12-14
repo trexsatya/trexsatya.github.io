@@ -1991,6 +1991,13 @@ body.practice-mode #srtLoadingBanner {
     float: left;
 }
 
+.add-prev-btn.ctx-btn-disabled, .remove-next-btn.ctx-btn-disabled,
+.add-next-btn.ctx-btn-disabled, .remove-prev-btn.ctx-btn-disabled {
+    cursor: default;
+    opacity: 0.35;
+    background-color: transparent;
+}
+
 .secondary-line a {
     color: grey;
 }
@@ -2438,8 +2445,114 @@ body.practice-mode #srtLoadingBanner {
     font-size: 0.9rem;
     overflow-wrap: anywhere;
 }
+/* The hand-over: two numbered parts, then Skip on its own line. */
+.ai-steps :is(.ai-handover, .ai-handover-part)[hidden] {
+    display: none;
+}
+.ai-steps .ai-handover-parts {
+    display: grid;
+    gap: 12px;
+    margin: 8px 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: handover;
+}
+.ai-steps .ai-handover-part {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    counter-increment: handover;
+}
+.ai-steps .ai-handover-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.ai-steps .ai-handover-single .ai-handover-heading::before {
+    display: none;
+}
+.ai-steps .ai-handover-note {
+    margin: 0;
+    font-size: 0.9rem;
+}
+.ai-steps .ai-handover-note[hidden] {
+    display: none;
+}
+.ai-steps .ai-handover-heading::before {
+    content: counter(handover);
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 50%;
+    background: #17694f;
+    color: #fff;
+    font-size: 0.85rem;
+}
+.ai-steps .ai-handover-part .ai-exchange-copy-row {
+    align-items: center;
+    gap: 8px;
+}
+.ai-steps .ai-handover-part .ai-exchange-copy-row > button {
+    flex: none;
+    width: auto;
+}
+.ai-steps .ai-handover-part textarea {
+    margin: 0;
+}
+.ai-steps .ai-handover-part > button {
+    justify-self: start;
+}
+.ai-steps .ai-handover-primary {
+    border-color: #17694f;
+    background: #17694f;
+    color: #fff;
+}
+.ai-steps .ai-handover-primary:hover {
+    border-color: #10553f;
+    background: #10553f;
+}
+.ai-steps .ai-handover-link {
+    border-color: transparent;
+    background: none;
+    color: #17694f;
+    text-decoration: underline;
+}
+.ai-steps .ai-handover-link:hover {
+    background: rgb(23 105 79 / 10%);
+    border-color: transparent;
+}
+.ai-steps .ai-handover-primary:disabled,
+.ai-steps .ai-handover-link:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.ai-steps .ai-handover-primary:disabled:hover {
+    border-color: #17694f;
+    background: #17694f;
+}
+.ai-steps .ai-handover-link:disabled:hover {
+    background: none;
+}
+.ai-steps .ai-handover-skip {
+    display: block;
+    margin: 12px 0 0 auto;
+}
 @media (max-width: 699px) {
-    .ai-steps .ai-exchange-copy-row > button,
+    .ai-steps .ai-handover-part .ai-exchange-copy-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .ai-steps .ai-handover-or {
+        text-align: center;
+    }
+    .ai-steps .ai-handover-part > button,
     .ai-steps .ai-steps-wide {
         width: 100%;
     }
@@ -3902,6 +4015,7 @@ body.practice-manual #practiceMode .practice-card {
     cursor: pointer;
 }
 #practiceMode .practice-ctx-ctrl button:hover { background: rgba(255,255,255,0.18); }
+#practiceMode .practice-ctx-ctrl button:disabled { opacity: 0.35; cursor: default; background: rgba(255,255,255,0.08); }
 /* Subtitle lines within the card — matched line emphasised, context dimmed. */
 #practiceMode .practice-line {
     display: flex;
@@ -6818,6 +6932,12 @@ body.youtube-media-mode #recPlayingRestorePill { z-index: 2147483647; }
 .pl-folder-button { display: flex; gap: 7px; width: 100%; align-items: center; text-align: left; border: 0; border-radius: 6px; padding: 8px 8px 8px calc(8px + var(--folder-depth,0) * 12px); background: transparent; font-size: 13px; }
 .pl-folder-button[aria-current=location] { background: #deebe1; color: #1f593b; font-weight: 650; }
 .pl-folder-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#libraryChangedNotice { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 100000; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 8px; background: #223a2b; color: #fff; font-size: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+#libraryChangedNotice button { min-height: 32px; padding: 4px 12px; border-radius: 6px; border: 0; background: #fff; color: #223a2b; font-weight: 600; cursor: pointer; }
+.pl-not-shared { flex: 0 0 auto; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: #fff3e0; color: #8a4b00; border: 1px solid #f0c98a; white-space: nowrap; }
+.pl-share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; padding: 6px 8px; font-size: 13px; }
+.pl-share-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.pl-share-row small { color: #607267; }
 .pl-count { flex: 0 0 auto; font-size: 11px; color: var(--pl-muted); white-space: nowrap; }
 .pl-browser-main { min-width: 0; padding: 12px; }
 .pl-breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
