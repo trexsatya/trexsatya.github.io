@@ -1,0 +1,18 @@
+{
+  "format": "cupitor-recordings-v1",
+  "playlists": [
+    {
+      "name": "Default",
+      "meta": {
+        "createdAt": 1797345297667,
+        "updatedAt": 1797345687679
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/b5f4af66f36469f40dc6c1ae60686357408b6b74c0551e86be639eb85235b741.json"
+      ]
+    }
+  ],
+  "folders": {},
+  "partsScannedAt": 1797345951040
+}
