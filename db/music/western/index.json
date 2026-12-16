@@ -7124,5 +7124,42 @@
     "tags": [],
     "note": "",
     "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "ear_training_AEB_1",
+    "title": "ear_training_AEB_1",
+    "system": "western",
+    "format": "musicxml",
+    "sourceUrl": null,
+    "youtube": null,
+    "key": "A",
+    "keyOverride": null,
+    "guessedKey": "A major",
+    "keyConfidence": "low",
+    "keyAmbiguous": true,
+    "time": "4/4",
+    "tempo": 60,
+    "instrument": "Classical Guitar",
+    "voiceCount": 2,
+    "noteCount": 300,
+    "pieceCount": 1,
+    "channels": [
+      "pitch",
+      "interval",
+      "sargam",
+      "duration",
+      "chordSymbol"
+    ],
+    "search": {
+      "contour": "0,0,0,0,0,0,0,0,7,-7,7,-7,0,7,0,-7,0,0,0,7,-7,0,0,7,-7,7,-7,7,-7,12,0,0,0,0,-12,0,0,0,0,0,7,5,0,0,0,0,-12,0,0,0,0,0,0,0,0,0,7,5,0,0,0,0,-12,0,0,0,0,7,-7,12,0,0,0,0,0,0,0,2,0,0,-2,0,2,-2,2,-2,2,-2,2,-2,0,2,0,-2,2,0,0,-2,2,-2,2,0,0,-2,0,0,2,-2,0,2,0,-2,2,-2,-10,-2,2,-2,2,-2,0,2,0,5,-7,2,0,-2,7,-7,2,-2,7,-7,12,2,-2,2,-2,0,2,-2,0,2,-2,2,-2,2,-2,2,0,-2,-5,-5,-2,12,2,-2,0,2,0,-2,-10,0,-2,0,7,-7,0,0,0,0,0,2,-2,12,2,0,-2,2,0,-2,-5,0,0,-7,0,0,2,0,0,-2,14,-2,0,2,0,-2,2,-2,2,0,-2,2,-2,2,-2,0,2,-2",
+      "pitchClasses": "A A A A A A A A A E A E A A E E A A A A E A A A E A E A E A A A A A A A A A A A A E A A A A A A A A A A A A A A A E A A A A A A A A A A E A A A A A A A A A B B B A A B A B A B A B A A B B A B B B A B A B B B A A A B A A B B A B A B A B A B A A B B E A B B A E A B A E A A B A B A A B A A B A B A B A B B A E B A A B A A B B A B B A A E A A A A A A B A A B B A B B A E E E A A A B B B A B A A B B A B A B B A B A B A A B A",
+      "sargam": "Sa Sa Sa Sa Sa Sa Sa Sa Sa Pa Sa Pa Sa Sa Pa Pa Sa Sa Sa Sa Pa Sa Sa Sa Pa Sa Pa Sa Pa Sa Sa Sa Sa Sa Sa Sa Sa Sa Sa Sa Sa Pa Sa Sa Sa Sa Sa Sa Sa Sa Sa Sa Sa Sa Sa Sa Sa Pa Sa Sa Sa Sa Sa Sa Sa Sa Sa Sa Pa Sa Sa Sa Sa Sa Sa Sa Sa Sa Re Re Re Sa Sa Re Sa Re Sa Re Sa Re Sa Sa Re Re Sa Re Re Re Sa Re Sa Re Re Re Sa Sa Sa Re Sa Sa Re Re Sa Re Sa Re Sa Re Sa Re Sa Sa Re Re Pa Sa Re Re Sa Pa Sa Re Sa Pa Sa Sa Re Sa Re Sa Sa Re Sa Sa Re Sa Re Sa Re Sa Re Re Sa Pa Re Sa Sa Re Sa Sa Re Re Sa Re Re Sa Sa Pa Sa Sa Sa Sa Sa Sa Re Sa Sa Re Re Sa Re Re Sa Pa Pa Pa Sa Sa Sa Re Re Re Sa Re Sa Sa Re Re Sa Re Sa Re Re Sa Re Sa Re Sa Sa Re Sa",
+      "chords": "A Esus4"
+    },
+    "detailPath": "details/ear_training_AEB_1.json",
+    "contentHash": "24b27791",
+    "tags": [],
+    "note": "",
+    "updatedAt": "2026-12-16"
   }
 ]
