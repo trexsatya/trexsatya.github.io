@@ -1,7 +1,7 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="language/word-maps.css?v=f32b54e1a3">
+    <link rel="stylesheet" href="language/word-maps.css?v=7fac15954c">
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Cupitor</title>
@@ -16,7 +16,7 @@
     <script type="text/javascript" src="/vendor/split-type.js"></script>
     <script type="text/javascript" src="/vendor/pagination.min.js"></script>
     <script type="text/javascript" src="/vendor/bootstrap.min.js"></script>
-    <link href="/index.css?v=f32b54e1a3" rel="stylesheet"/>
+    <link href="/index.css?v=7fac15954c" rel="stylesheet"/>
     <script type="text/javascript" src="/vendor/string-similarity.js"></script>
     <script type="text/javascript" src="/vendor/mediaelement.js"></script>
     <link href="/vendor/mediaelement-player.css" rel="stylesheet">
@@ -38,9 +38,9 @@
 
     <script src="/vendor/select2.min.js"></script>
     <script src="/vendor/lodash.js"></script>
-    <script src="/github-utils.js?v=f32b54e1a3"></script>
-    <script type="module" src="/data-structures.js?v=f32b54e1a3"></script>
-    <script type="module" src="/language/spanish.js?v=f32b54e1a3"></script>
+    <script src="/github-utils.js?v=7fac15954c"></script>
+    <script type="module" src="/data-structures.js?v=7fac15954c"></script>
+    <script type="module" src="/language/spanish.js?v=7fac15954c"></script>
     <script>
       // The native Flutter lookup can arrive while deferred JavaScript imports
       // and document-ready handlers are still initializing. Hold the newest
@@ -54,12 +54,12 @@
         }
       });
     </script>
-    <script type="module" src="/language/language.js?v=f32b54e1a3"></script>
-    <script type="module" src="/language/page-find.js?v=f32b54e1a3"></script>
-    <script type="module" src="/language/countdown-timer.js?v=f32b54e1a3"></script>
-    <script type="module" src="/language/word-maps-entry.js?v=f32b54e1a3"></script>
-    <link href="/language.css?v=f32b54e1a3" rel="stylesheet"/>
-    <link href="/language/mobile-search.css?v=f32b54e1a3" rel="stylesheet"/>
+    <script type="module" src="/language/language.js?v=7fac15954c"></script>
+    <script type="module" src="/language/page-find.js?v=7fac15954c"></script>
+    <script type="module" src="/language/countdown-timer.js?v=7fac15954c"></script>
+    <script type="module" src="/language/word-maps-entry.js?v=7fac15954c"></script>
+    <link href="/language.css?v=7fac15954c" rel="stylesheet"/>
+    <link href="/language/mobile-search.css?v=7fac15954c" rel="stylesheet"/>
     <link rel="stylesheet" href="/vendor/fontawesome-all.css">
     <style>
 
@@ -273,7 +273,10 @@
                         <button type="button" id="headerPlaylistsBtn" class="lang-tool-btn lang-tool-btn--icon" title="Playlists" aria-label="Playlists">
                             <i class="fas fa-list-ul" aria-hidden="true"></i><span>Playlists</span>
                         </button>
-                        <button type="button" id="headerWordMapsBtn" class="lang-tool-btn lang-tool-btn--icon" onclick="openWordMaps()" title="Word Maps" aria-label="Word Maps">
+                        <button type="button" id="headerAddSongBtn" class="lang-tool-btn lang-tool-btn--icon" style="display:none;" onclick="openSongsDialog()" title="Songs" aria-label="Songs">
+                            <i class="fas fa-music" aria-hidden="true"></i><span>Songs</span>
+                        </button>
+                        <button type="button" id="headerWordMapsBtn" data-feature="wordMaps" class="lang-tool-btn lang-tool-btn--icon" onclick="openWordMaps()" title="Word Maps" aria-label="Word Maps">
                             <i class="fas fa-project-diagram" aria-hidden="true"></i><span>Word Maps</span>
                         </button>
                         <button type="button" id="headerPracticeLogBtn" class="lang-tool-btn lang-tool-btn--icon" onclick="openPracticeLogDialog()" title="Practice Log" aria-label="Practice Log">
@@ -286,7 +289,7 @@
                     <div id="searchSourceChips" class="search-source-chips" role="group" aria-label="Search sources">
                         <label class="search-source-chip"><input type="checkbox" id="includeLibraryInSearchCb"><span class="search-source-face"><i class="search-source-check" aria-hidden="true"></i>Books</span></label>
                         <label class="search-source-chip"><input type="checkbox" id="includeSrtsInSearchCb" checked><span class="search-source-face"><i class="search-source-check" aria-hidden="true"></i>SRTs</span></label>
-                        <label class="search-source-chip"><input type="checkbox" id="wordMapSearchIncludeCb"><span class="search-source-face"><i class="search-source-check" aria-hidden="true"></i>Maps</span></label>
+                        <label class="search-source-chip" data-feature="wordMaps"><input type="checkbox" id="wordMapSearchIncludeCb"><span class="search-source-face"><i class="search-source-check" aria-hidden="true"></i>Maps</span></label>
                         <label class="search-source-chip"><input type="checkbox" id="manualSearchIncludeCb"><span class="search-source-face"><i class="search-source-check" aria-hidden="true"></i>Cards</span></label>
                     </div>
                     <div class="lang-toolbar-center">
@@ -364,20 +367,20 @@
                     </div>
                     <div id="vocabularyLanguages" class="vocab-lookup-controls" role="group" aria-label="Learning languages">
                         <label>Learning <select id="vocabularyLearningLanguage"></select></label>
-                        <label>I know well <select id="vocabularyLookupLanguage"></select></label>
+                        <label data-feature="translation">I know well <select id="vocabularyLookupLanguage"></select></label>
                     </div>
                     <div id="btns-2" class="lang-search-select-row" style="margin-bottom: 0;">
                         <div class="lang-select-with-toggle">
                             <select id="searchedWords" aria-label="Vocabulary" style="width: 100%;"></select>
-                            <label class="mobile-search-language">
+                            <label class="mobile-search-language" data-feature="translation">
                                 <i class="fas fa-language" aria-hidden="true"></i>
-                                <select id="searchLanguageSelect" aria-label="Search language">
+                                <select id="searchLanguageSelect" data-feature="translation" aria-label="Search language">
                                     <option value="sv">Swedish</option>
                                     <option value="en">English</option>
                                     <option value="known" hidden></option>
                                 </select>
                             </label>
-                            <input class="tgl tgl-flip lang-inline-toggle" id="toggleLangCb" type="checkbox"
+                            <input class="tgl tgl-flip lang-inline-toggle" id="toggleLangCb" data-feature="translation" type="checkbox"
                                    data-toggle="toggle" data-size="mini" data-on="EN" data-off="SV"
                                    title="Which language the search runs in"/>
                         </div>
@@ -471,13 +474,13 @@
                         Session timeout (min, 0 = off)
                         <input type="number" id="studySessionTimeoutMinutes" min="0" max="1440" step="1" value="30">
                     </label>
-                    <label class="lang-panel-label">TTS replacements (one from=spoken text per line)
+                    <label class="lang-panel-label" data-feature="speech">TTS replacements (one from=spoken text per line)
                         <textarea id="ttsReplacements" aria-label="TTS replacements" rows="3" placeholder="->=could be"></textarea>
                     </label>
-                    <label class="lang-panel-label">TTS pause at each newline (ms)
+                    <label class="lang-panel-label" data-feature="speech">TTS pause at each newline (ms)
                         <input type="number" id="ttsNewlinePauseMs" aria-label="TTS newline pause in milliseconds" min="0" max="10000" step="100" value="700">
                     </label>
-                    <label class="lang-panel-label" title="Use device speech for text-only manual cards when no saved audio or playable linked media is present. Saved recordings always take priority.">
+                    <label class="lang-panel-label" data-feature="speech" title="Use device speech for text-only manual cards when no saved audio or playable linked media is present. Saved recordings always take priority.">
                         <input type="checkbox" id="recPlayTtsFallback" aria-label="Speak cards without saved audio" style="margin-right:6px;">
                         Speak cards without audio (TTS)
                     </label>
@@ -523,12 +526,13 @@
                         <div id="notifBellPanel" class="notif-bell-panel" style="display:none;"></div>
                     </span>
                     <button type="button" id="notifSettingsBtn" class="lang-tool-btn" style="display:none;" onclick="_openNotifDialog()" title="Schedule study-reminder notifications for a Recorded Search playlist.">🔔 Notifications</button>
-                    <button type="button" id="studyCallsBtn" class="lang-tool-btn" style="display:none;">☎ Study calls</button>
+                    <button type="button" id="addSongBtn" class="lang-tool-btn" style="display:none;" onclick="openSongsDialog()">Songs</button>
+                    <button type="button" id="studyCallsBtn" data-feature="studyCalls" class="lang-tool-btn" style="display:none;">☎ Study calls</button>
                     <span class="manage-wrap" style="position:relative;display:inline-block;">
                         <button type="button" id="manageBtn" class="lang-tool-btn" title="Channels / Rare words / Duplicate SRTs">Manage…</button>
                         <div id="manageMenu" class="manage-popover" style="display:none;">
                             <button type="button" class="manage-item" onclick="closeManageMenu(); openChannelManagerDialog()" title="Block or delete channels">Channels…</button>
-                            <button type="button" class="manage-item" onclick="closeManageMenu(); openRareWordsDialog()" title="Find vocabulary words that are absent or rare across all subtitles">Rare words…</button>
+                            <button type="button" class="manage-item" data-feature="rareWords" onclick="closeManageMenu(); openRareWordsDialog()" title="Find vocabulary words that are absent or rare across all subtitles">Rare words…</button>
                             <button type="button" class="manage-item" onclick="closeManageMenu(); openDuplicateSrtsDialog()" title="Find SRT index entries that share a video id and remove the extras">Duplicate SRTs…</button>
                             <button type="button" class="manage-item" onclick="closeManageMenu(); openUnavailableVideosDialog()" title="Find YouTube videos whose thumbnail no longer resolves (removed/private/embedding-disabled)">Unavailable…</button>
                             <button type="button" class="manage-item" onclick="closeManageMenu(); openSubtitleCacheDialog()">Cached data…</button>
@@ -544,7 +548,7 @@
                         <button type="button" id="recReviewBtn" class="lang-tool-btn" style="margin-left:4px;">Playlists</button>
                         <span id="recStatus" style="margin-left:6px;font-size:12px;color:#888;"></span>
                     </span>
-                    <button type="button" id="wordMapsBtn" class="lang-tool-btn" onclick="openWordMaps()">Word maps</button>
+                    <button type="button" id="wordMapsBtn" data-feature="wordMaps" class="lang-tool-btn" onclick="openWordMaps()">Word maps</button>
                     <button id="addToVocabBtn" onclick="openAddToVocabDialog()" class="button-62" disabled>Add To Vocab</button>
                     <button id="saveStarredLinesBtn" onclick="saveStarredLines()" style="display: none;">Save Starred Lines</button>
                     <button id="reviewCapturedBtn" onclick="openCapturedSubtitlesReview()" style="display: none;">Review Captured</button>
@@ -663,7 +667,7 @@
                 </div>
                 <div class="search-dictionary">
                     <div id="vocabularyResult"></div>
-                    <div id="translationSlot" aria-live="polite"></div>
+                    <div id="translationSlot" data-feature="translation" aria-live="polite"></div>
                 </div>
                 <div id="result" class="search-results"></div>
                 <div id="search-pagination" style="display: none; text-align: center;">
@@ -674,7 +678,7 @@
             </div>
         </div>
 
-        <div id="rareWordsDialog" title="Rare / Unused Vocabulary" style="display: none;">
+        <div id="rareWordsDialog" data-feature="rareWords" title="Rare / Unused Vocabulary" style="display: none;">
             <div class="rare-words-toolbar">
                 <label class="rare-words-threshold-label">
                     Matching in fewer than
@@ -767,10 +771,10 @@
                     <button class="lang-tool-btn" type="button" onclick="insertIntoVocabSegment('<*')" title="Expansion token (e.g. &lt;*jobba)" aria-label="Insert expansion token">&lt;*</button>
                 </div>
                 <div class="vocab-dialog-ai" role="group" aria-label="Ask AI">
-                    <button type="button" id="vocabAskAiBtn" class="lang-tool-btn ask-ai-btn" onclick="openAskAi('vocabulary')" title="Ask AI to write vocabulary" aria-label="Ask AI to write vocabulary">
+                    <button type="button" id="vocabAskAiBtn" data-feature="ai" class="lang-tool-btn ask-ai-btn" onclick="openAskAi('vocabulary')" title="Ask AI to write vocabulary" aria-label="Ask AI to write vocabulary">
                         <i class="fas fa-magic" aria-hidden="true"></i><span class="ask-ai-btn-label">Ask AI to write vocabulary</span>
                     </button>
-                    <button type="button" id="hintsAskAiBtn" class="lang-tool-btn ask-ai-btn" onclick="openAiHints()" title="Ask AI to write hints" aria-label="Ask AI to write hints">
+                    <button type="button" id="hintsAskAiBtn" data-feature="ai" class="lang-tool-btn ask-ai-btn" onclick="openAiHints()" title="Ask AI to write hints" aria-label="Ask AI to write hints">
                         <i class="fas fa-magic" aria-hidden="true"></i><span class="ask-ai-btn-label">Ask AI to write hints</span>
                     </button>
                 </div>
@@ -841,7 +845,16 @@
                 <strong id="youtubeMediaName">YouTube</strong>
                 <button type="button" id="youtubeClosePlayer" class="lang-tool-btn" aria-label="Minimize YouTube player">−</button>
             </div>
+            <div id="mediaChordRow" class="media-chord-row" hidden><button type="button" id="songScoreBtn" class="lang-tool-btn" aria-pressed="false" title="Show the song's score">Score</button>
+              <div id="songChanges" class="song-changes" hidden>
+                <button type="button" id="songSaveBtn" class="lang-tool-btn" onclick="saveSongChanges()">Save changes (0)</button>
+                <span id="songConflict" hidden>This song changed on another device.
+                  <button type="button" id="songReloadTheirsBtn" class="lang-tool-btn" onclick="reloadTheirSong()">Reload theirs</button>
+                  <button type="button" id="songKeepMineBtn" class="lang-tool-btn" onclick="keepMySong()">Keep mine</button></span>
+                <span id="songSaveMsg" role="status"></span>
+              </div></div>
             <div id="youtubePlayer" style="margin-top: 2em;"></div>
+            <div id="songNotationPanel" hidden></div>
         </div>
     </div>
 
@@ -892,12 +905,42 @@
             <br>
             <br>
             <div id="subtitle-timestamp" style="font-size: 0.8em; color: #888; font-family: monospace;"></div>
+            <div id="chordTrack" class="chord-track" style="display: none;"><div id="chordNow"></div><div id="chordNext"></div></div>
+            <div id="chordTools" class="chord-tools" style="display: none;">
+                <button type="button" id="tapChordsBtn" class="lang-tool-btn" onclick="startTapAlong()">Tap chords</button>
+                <button type="button" id="importChordsBtn" class="lang-tool-btn" onclick="$('#importChordsInput').click()">Import chords (.srt)</button>
+                <input type="file" id="importChordsInput" accept=".srt" style="display: none;">
+                <button type="button" id="clipFromHereBtn" class="lang-tool-btn" onclick="makeClipFromHere()" title="Clip from the chord line playing now to a few lines later">Make clip from here</button>
+                <div id="chordEditRow" hidden>
+                    <span class="chord-edit-name"></span> starts <span class="chord-edit-start"></span>
+                    <button type="button" id="chordEarlierBtn" class="lang-tool-btn" aria-label="Start 0.05 s earlier" onclick="nudgeChordStart(-0.05)">−0.05 s</button>
+                    <button type="button" id="chordLaterBtn" class="lang-tool-btn" aria-label="Start 0.05 s later" onclick="nudgeChordStart(0.05)">+0.05 s</button>
+                    <button type="button" id="chordHereBtn" class="lang-tool-btn" title="Move the nearest chord start to here" onclick="chordStartHere()">Start here</button>
+                    <button type="button" id="chordRenameBtn" class="lang-tool-btn" onclick="renameChordNow()">Change chord</button>
+                    <button type="button" id="chordDeleteBtn" class="lang-tool-btn" onclick="deleteChordNow()">Delete</button>
+                </div>
+                <div id="tapPanel" style="display: none;">
+                    <input type="text" id="tapChord" placeholder="Chord, e.g. Am7" autocomplete="off" aria-label="Chord">
+                    <button type="button" class="lang-tool-btn" onclick="tapChordNow()">Tap (Space)</button>
+                    <span id="tapPosition">starts <span id="tapStart">—</span>
+                        <button type="button" id="tapEarlierBtn" class="lang-tool-btn" aria-label="Start 0.05 s earlier" onclick="nudgeTapStart(-0.05)">−0.05 s</button>
+                        <button type="button" id="tapLaterBtn" class="lang-tool-btn" aria-label="Start 0.05 s later" onclick="nudgeTapStart(0.05)">+0.05 s</button>
+                        <button type="button" id="tapHereBtn" class="lang-tool-btn" onclick="tapStartHere()">Start here</button></span>
+                    <button type="button" id="tapUndoBtn" class="lang-tool-btn" onclick="undoLastTap()">Undo last tap</button>
+                    <button type="button" id="tapDoneBtn" class="lang-tool-btn" onclick="finishTapAlong()">Done</button>
+                    <button type="button" class="lang-tool-btn" onclick="cancelTapAlong()">Cancel</button>
+                    <div id="tapRecent"></div>
+                    <div id="tapCount"></div>
+                </div>
+                <div id="chordToolsMsg" role="status"></div>
+            </div>
+            <div id="notationPanel" hidden></div>
             <div id="sv-sub" style="font-size: large;"></div>
             <br>
             <br>
-            <div id="en-sub" style="display: none;"></div>
+            <div id="en-sub" data-feature="translation" style="display: none;"></div>
             <div style="margin-top: 2em;">
-                    <span class="btn btn-light" id="toggleEnSubBtn" onclick="$('#en-sub').toggle()"
+                    <span class="btn btn-light" id="toggleEnSubBtn" data-feature="translation" onclick="$('#en-sub').toggle()"
                           style="display: none;"> Toggle Subtitle Translation </span>
             </div>
 
@@ -923,7 +966,10 @@
     <button type="button" data-search-action="headerPlaylistsBtn" aria-haspopup="dialog">
         <span class="search-nav-icon"><i class="fas fa-list-ul" aria-hidden="true"></i></span><span class="search-nav-label">Playlists</span>
     </button>
-    <button type="button" data-search-action="headerWordMapsBtn" aria-haspopup="dialog">
+    <button type="button" id="mobileAddSongBtn" style="display:none;" data-search-action="headerAddSongBtn">
+        <span class="search-nav-icon"><i class="fas fa-music" aria-hidden="true"></i></span><span class="search-nav-label">Songs</span>
+    </button>
+    <button type="button" data-feature="wordMaps" data-search-action="headerWordMapsBtn" aria-haspopup="dialog">
         <span class="search-nav-icon"><i class="fas fa-project-diagram" aria-hidden="true"></i></span><span class="search-nav-label">Word Maps</span>
     </button>
     <button type="button" data-search-action="headerPracticeLogBtn" aria-haspopup="dialog">
@@ -985,12 +1031,77 @@
     </div>
     <!-- "Tell me about this app": filled by language/about-app.js -->
     <div id="searchHelpAbout"></div>
-    <h3>Search</h3>
-    <p>Type a word or phrase, then press Enter. Choose a search language and the sources to include. SRTs searches subtitles.</p>
-    <h3>Explore results</h3>
-    <p>Open a vocabulary match or subtitle heading to see more. Use <strong>Select clips</strong> to make a temporary playlist.</p>
-    <h3>Study tools</h3>
-    <p>Open Playlists, Word Maps, or Practice Log directly. Use <strong>Find on page</strong> under Tools to search the text already on screen.</p>
+    <div id="searchHelpGeneral">
+        <h3>Search</h3>
+        <p>Type a word or phrase, then press Enter. Choose a search language and the sources to include. SRTs searches subtitles.</p>
+        <h3>Explore results</h3>
+        <p>Open a vocabulary match or subtitle heading to see more. Use <strong>Select clips</strong> to make a temporary playlist.</p>
+        <h3>Study tools</h3>
+        <p>Open Playlists, Word Maps, or Practice Log directly. Use <strong>Find on page</strong> under Tools to search the text already on screen.</p>
+    </div>
+    <div id="searchHelpMusic" hidden>
+        <details name="musicGuide" class="music-guide-topic">
+            <summary>Songs</summary>
+            <p>Choose <strong>Songs</strong> in the header (on a phone, in the bottom bar) to see your saved songs. Click a song to open it. Use the filter box to find one by title.</p>
+            <p>To add a song, press <strong>Add a new song</strong>. Then choose <strong>YouTube link</strong> or <strong>File on this device</strong>. A song from a file asks you to pick the file again after a reload.</p>
+            <p><strong>Delete</strong> removes one of your songs from GitHub, with its chords and score. A song that exists only as waiting changes has <strong>Discard changes</strong> instead. It drops those changes from this device.</p>
+        </details>
+        <details name="musicGuide" class="music-guide-topic">
+            <summary>Chord track</summary>
+            <p>A song's chords are shown big while it plays. The next two chords show beside the current one.</p>
+            <p>You can make a chord track in three ways. Tap chords while the song plays. Use <strong>Import chords (.srt)</strong> to add a file of chords. Or use <strong>Fill chords from score</strong> once the song has a score with Bar 1 set. It lists the chords. Press <strong>Save</strong> to add them, then <strong>Save changes</strong> to save them.</p>
+            <p>Imported and filled chords are only added after the end of the last chord.</p>
+        </details>
+        <details name="musicGuide" class="music-guide-topic">
+            <summary>Tapping chords</summary>
+            <ol>
+                <li>Play the song.</li>
+                <li>Type or pick a chord.</li>
+                <li>Press <strong>Tap</strong> (or Space) where the chord starts.</li>
+            </ol>
+            <p>A chord lasts until the next one starts. A tap very close to a chord's start replaces that chord.</p>
+            <p><strong>Undo last tap</strong> removes your last tap. Use <strong>−0.05 s</strong>, <strong>+0.05 s</strong> or <strong>Start here</strong> to move the chord you just tapped.</p>
+            <p>Press <strong>Done</strong> when you finish. Your taps wait as changes until you save.</p>
+        </details>
+        <details name="musicGuide" class="music-guide-topic">
+            <summary>Fixing a chord</summary>
+            <p>Pause on a chord, or click a line in the line list. The edit row shows the chord and its start time.</p>
+            <ul>
+                <li><strong>−0.05 s</strong> and <strong>+0.05 s</strong> move the start.</li>
+                <li><strong>Start here</strong> moves the nearest chord's start to the current time.</li>
+                <li><strong>Change chord</strong> renames it.</li>
+                <li><strong>Delete</strong> removes it.</li>
+            </ul>
+            <p>The edit row is hidden while you tap chords, when you are signed out, or when the song is from another library.</p>
+        </details>
+        <details name="musicGuide" class="music-guide-topic">
+            <summary>Saving</summary>
+            <p>Chord and score changes wait on this device. Nothing goes to GitHub until you press <strong>Save changes (N)</strong> in the song player. N is the number of waiting changes. One press saves the chords and the score together.</p>
+            <p>If the song changed on another device, nothing is written. You see "This song changed on another device." Choose one:</p>
+            <ul>
+                <li><strong>Reload theirs</strong> drops your waiting changes and loads GitHub's version.</li>
+                <li><strong>Keep mine</strong> asks first, then replaces GitHub's version with yours.</li>
+            </ul>
+        </details>
+        <details name="musicGuide" class="music-guide-topic">
+            <summary>Score and clips</summary>
+            <p>The <strong>Score</strong> button in the chord row shows the song's score. With no score, use it to import a MusicXML file or take bars from the music library.</p>
+            <p>To time the score to the video, play to where bar 1 begins and press <strong>Bar 1 starts here</strong>. Press <strong>Tap bar</strong> (or B) as each bar starts. Between marks the score moves evenly. After the last mark it follows the tempo. <strong>Clear marks</strong> removes all your bar marks. Bar 1 and the tempo stay. Then tap again. Set the tempo if it is wrong.</p>
+            <p><strong>Play notation</strong> plays the score by itself. Tick <strong>Mute video</strong> to keep the video silent while the score plays.</p>
+            <p>On a phone, the less used score controls (the nudge buttons, Clear marks, Tempo, Mute video, Note names, Click volume, Change notation…, Fill chords from score and Open in score) are behind <strong>More…</strong>. Press <strong>Less</strong> to fold them away.</p>
+            <p>To make a clip in the YouTube player, press ☑ (<strong>Select lines</strong>), tick lines and press ⤴ (<strong>Send</strong>). Or use <strong>Make clip from here</strong>. Then pick a playlist.</p>
+        </details>
+        <details name="musicGuide" class="music-guide-topic">
+            <summary>Metronome</summary>
+            <p>Tick <strong>Metronome</strong> in the score panel to hear a click on every beat. The first beat of each bar is louder.</p>
+            <p>It follows the score's bars, so set <strong>Bar 1 starts here</strong> first. It clicks while the song plays, and while Play notation plays. Use the <strong>Click volume</strong> slider to change the loudness. On a phone, find it behind <strong>More…</strong>.</p>
+        </details>
+        <details name="musicGuide" class="music-guide-topic">
+            <summary>Recording takes</summary>
+            <p>Open a clip in Practice and press the record button to record yourself. Each take plays back at the video time where it began.</p>
+            <p>Press <strong>✔ Keep</strong> to save your takes on the card. Turn on ⟲ (<strong>Loop</strong>), next to Keep, to record along with a looping clip. Use headphones so the song does not leak into the recording.</p>
+        </details>
+    </div>
     <h3>Keyboard shortcuts</h3>
     <div id="searchHelpShortcuts"></div>
 </dialog>

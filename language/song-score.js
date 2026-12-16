@@ -1,0 +1,1 @@
+export function songScoreToText(n){return JSON.stringify({source:n.source||null,xml:n.xml,timing:n.timing||null},null,1)+"\n"}export function songScoreFromText(n){let l;try{l=JSON.parse(n)}catch(n){return null}return l&&"object"==typeof l&&"string"==typeof l.xml&&l.xml?{source:l.source||null,xml:l.xml,timing:l.timing||null}:null}

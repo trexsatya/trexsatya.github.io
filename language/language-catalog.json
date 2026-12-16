@@ -120,6 +120,27 @@
         "calls": true,
         "morphology": null
       }
+    },
+    {
+      "name": "music",
+      "label": "Music",
+      "code": "music",
+      "locale": "zxx",
+      "subtitleSuffix": ".music.srt",
+      "dictionary": null,
+      "capabilities": {
+        "study": true,
+        "calls": false,
+        "morphology": null,
+        "dictionary": false,
+        "translation": false,
+        "speech": false,
+        "wordMaps": false,
+        "rareWords": false,
+        "stemming": false,
+        "studyCalls": false,
+        "ai": false
+      }
     }
   ]
 }

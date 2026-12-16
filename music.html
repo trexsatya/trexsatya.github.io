@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Sequence Search</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="/github-utils.js?v=f32b54e1a3"></script>
+    <script src="/github-utils.js?v=7fac15954c"></script>
     <script src="/vendor/opensheetmusicdisplay.min.js"></script>
     <script src="/vendor/tone.js"></script>
-    <link rel="stylesheet" href="/music.css?v=f32b54e1a3">
+    <link rel="stylesheet" href="/music.css?v=7fac15954c">
     <script src="https://www.youtube.com/iframe_api"></script>
     <style>
         body {
@@ -755,6 +755,7 @@
     <input type="checkbox" id="metroChk" hidden>   <!-- standalone metronome on/off -->
     <button class="btn toggle" data-for="metroPlayChk" title="Click on play: metronome runs only while the piece/segment plays — starts on the first beat, stops at the end, and repeats with Loop." aria-pressed="false"><span class="ic">🎵</span><span class="txt">🎵 on play</span></button>
     <input type="checkbox" id="metroPlayChk" hidden>   <!-- click-along-with-playback on/off -->
+    <label class="metro-vol" title="Metronome click volume">Click volume <input type="range" id="metroVol" min="0" max="100" step="1"></label>
 
     <label> <input id="tempoInput" type="number" min="20" max="300" style="width:4em"></label>
     <label>
@@ -1255,38 +1256,38 @@ Can you hear it?       &gt; ask()"></textarea>
 <button id="fabPlay" title="Play / pause" aria-label="Play or pause"><span id="fabIcon">▶</span><span id="fabTag" hidden></span></button>
 
 <script type="module">
-  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=f32b54e1a3';
-  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle } from './music-split.js?v=f32b54e1a3';
-  import { runQuery } from './music-query.js?v=f32b54e1a3';
+  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=7fac15954c';
+  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle } from './music-split.js?v=7fac15954c';
+  import { runQuery } from './music-query.js?v=7fac15954c';
   import { createMusicRenderer, resolveMatchMeasures, collapsedChordSpans, groupsInsideBars, formatMeasureRanges,
-    parseBarRange, renderAlignedSegments } from './music-render.js?v=f32b54e1a3';
-  import { init as initFretboard } from './fretboard-panel.js?v=f32b54e1a3';
-  import { chordDisplayName } from './music-chords.js?v=f32b54e1a3';
+    parseBarRange, renderAlignedSegments } from './music-render.js?v=7fac15954c';
+  import { init as initFretboard } from './fretboard-panel.js?v=7fac15954c';
+  import { chordDisplayName } from './music-chords.js?v=7fac15954c';
   import { parseScript, describeStep, tempoForPass, COMMANDS, renameTagInScript, renamePhraseInScript,
-    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=f32b54e1a3';
-  import { safeHtml } from './music-richtext.js?v=f32b54e1a3';
-  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=f32b54e1a3';
-  import { savePieceKeyOverride } from './music-piece-key.js?v=f32b54e1a3';
-  import { buildChordQuery, buildMelodyQuery, matchSummary } from './music-search-ui.js?v=f32b54e1a3';
-  import { createMusicStore } from './music-local-store.js?v=f32b54e1a3';
-  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=f32b54e1a3';
-  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=f32b54e1a3';
-  import { createMetronome, downbeatAlignment } from './music-metronome.js?v=f32b54e1a3';
-  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=f32b54e1a3';
+    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=7fac15954c';
+  import { safeHtml } from './music-richtext.js?v=7fac15954c';
+  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=7fac15954c';
+  import { savePieceKeyOverride } from './music-piece-key.js?v=7fac15954c';
+  import { buildChordQuery, buildMelodyQuery, matchSummary } from './music-search-ui.js?v=7fac15954c';
+  import { createMusicStore } from './music-local-store.js?v=7fac15954c';
+  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=7fac15954c';
+  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=7fac15954c';
+  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=7fac15954c';
+  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=7fac15954c';
   import { buildSnapshot, buildVocabEntry, upsertVocab, uniqueVocabId, loadVocab, loadRemoteVocab, groupVocabByCategory,
-    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=f32b54e1a3';
+    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=7fac15954c';
   import { addTag as addTagReg, removeTag as removeTagReg, mergeRegistry,
-    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=f32b54e1a3';
-  import { renameTagInPhrases } from './music-phrase.js?v=f32b54e1a3';
-  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=f32b54e1a3';
-  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=f32b54e1a3';
-  import { generateCounterLines } from './music-counterpoint.js?v=f32b54e1a3';
-  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=f32b54e1a3';
-  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=f32b54e1a3';
-  import { splitSingleVoice } from './music-voice-split.js?v=f32b54e1a3';
-  import { encodeMusicXml, midiToName } from './music-encoding.js?v=f32b54e1a3';
-  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=f32b54e1a3';
-  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=f32b54e1a3';
+    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=7fac15954c';
+  import { renameTagInPhrases } from './music-phrase.js?v=7fac15954c';
+  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=7fac15954c';
+  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=7fac15954c';
+  import { generateCounterLines } from './music-counterpoint.js?v=7fac15954c';
+  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=7fac15954c';
+  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=7fac15954c';
+  import { splitSingleVoice } from './music-voice-split.js?v=7fac15954c';
+  import { encodeMusicXml, midiToName } from './music-encoding.js?v=7fac15954c';
+  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=7fac15954c';
+  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=7fac15954c';
 
   const system = getSystemFromUrl().name;
   document.getElementById('systemLabel').textContent = system;
@@ -2007,7 +2008,10 @@ Can you hear it?       &gt; ask()"></textarea>
   let midiPlaying = false;   // MIDI playback is active (drives the "on play" metronome)
   let metroPhase = 0;        // beat phase of the current playback start within its measure (0 = downbeat)
   let metroBeatOffset = 0;   // sub-beat delay (beats) so the first click lands on the beat grid
-  function ensureMetro() { if (!metro) metro = createMetronome({}); return metro; }
+  function ensureMetro() { if (!metro) { metro = createMetronome({}); metro.setVolume(loadMetronomeVolume()); } return metro; }
+  const metroVol = document.getElementById('metroVol');
+  metroVol.value = loadMetronomeVolume();
+  metroVol.addEventListener('input', () => { const v = saveMetronomeVolume(metroVol.value); if (metro) metro.setVolume(v); });
   function beatsPerMeasureFromSource() {
     try {
       const src = currentDetail && currentDetail.source;
@@ -7063,7 +7067,18 @@ Can you hear it?       &gt; ask()"></textarea>
     const entry = wantVocab ? vocab.find((v) => v.id === wantVocab) : null;
     // A vocab id that is gone still tells us which piece it belonged to — fall back to opening that.
     if (entry) { await openVocabEntry(entry); return; }
-    if (wantPiece && index.some((e) => e.id === wantPiece)) await openPreview(wantPiece);
+    if (wantPiece && index.some((e) => e.id === wantPiece)) {
+      await openPreview(wantPiece);
+      // ?bars=a-b (sequential bars, first bar is 1) shows just those bars; anything else is ignored.
+      const m = /^(\d+)-(\d+)$/.exec(q.get('bars') || '');
+      const a = m ? parseInt(m[1], 10) : 0, b = m ? parseInt(m[2], 10) : 0;
+      if (currentDetail && renderer && a >= 1 && b >= a && b <= totalMeasures) {
+        document.getElementById('segFrom').value = toPrintedMeasure(a);
+        document.getElementById('segTo').value = toPrintedMeasure(b);
+        renderer.showSegment([a, b]); renderer.highlightMeasures([a, b]);
+        onDrawnRangeChanged();
+      }
+    }
   }
 </script>
 </body>
