@@ -1,7 +1,7 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="language/word-maps.css?v=2c9deee7c7">
+    <link rel="stylesheet" href="language/word-maps.css?v=c7a598ead3">
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Cupitor</title>
@@ -16,12 +16,10 @@
     <script type="text/javascript" src="/vendor/split-type.js"></script>
     <script type="text/javascript" src="/vendor/pagination.min.js"></script>
     <script type="text/javascript" src="/vendor/bootstrap.min.js"></script>
-    <link href="/index.css?v=2c9deee7c7" rel="stylesheet"/>
+    <link href="/index.css?v=c7a598ead3" rel="stylesheet"/>
     <script type="text/javascript" src="/vendor/string-similarity.js"></script>
     <script type="text/javascript" src="/vendor/mediaelement.js"></script>
     <link href="/vendor/mediaelement-player.css" rel="stylesheet">
-    <script type="text/javascript" src="/vendor/mediaelement-plugins/speed/speed.min.js"></script>
-    <script type="text/javascript" src="/vendor/mediaelement-plugins/speed/speed-i18n.js"></script>
     <script type="text/javascript" src="/vendor/long-press-event.min.js"></script>
     <!-- GSAP core and its Observer plugin: the Practice card swipe. -->
     <script type="text/javascript" src="/vendor/gsap/minified/gsap.min.js"></script>
@@ -38,9 +36,9 @@
 
     <script src="/vendor/select2.min.js"></script>
     <script src="/vendor/lodash.js"></script>
-    <script src="/github-utils.js?v=2c9deee7c7"></script>
-    <script type="module" src="/data-structures.js?v=2c9deee7c7"></script>
-    <script type="module" src="/language/spanish.js?v=2c9deee7c7"></script>
+    <script src="/github-utils.js?v=c7a598ead3"></script>
+    <script type="module" src="/data-structures.js?v=c7a598ead3"></script>
+    <script type="module" src="/language/spanish.js?v=c7a598ead3"></script>
     <script>
       // The native Flutter lookup can arrive while deferred JavaScript imports
       // and document-ready handlers are still initializing. Hold the newest
@@ -54,12 +52,12 @@
         }
       });
     </script>
-    <script type="module" src="/language/language.js?v=2c9deee7c7"></script>
-    <script type="module" src="/language/page-find.js?v=2c9deee7c7"></script>
-    <script type="module" src="/language/countdown-timer.js?v=2c9deee7c7"></script>
-    <script type="module" src="/language/word-maps-entry.js?v=2c9deee7c7"></script>
-    <link href="/language.css?v=2c9deee7c7" rel="stylesheet"/>
-    <link href="/language/mobile-search.css?v=2c9deee7c7" rel="stylesheet"/>
+    <script type="module" src="/language/language.js?v=c7a598ead3"></script>
+    <script type="module" src="/language/page-find.js?v=c7a598ead3"></script>
+    <script type="module" src="/language/countdown-timer.js?v=c7a598ead3"></script>
+    <script type="module" src="/language/word-maps-entry.js?v=c7a598ead3"></script>
+    <link href="/language.css?v=c7a598ead3" rel="stylesheet"/>
+    <link href="/language/mobile-search.css?v=c7a598ead3" rel="stylesheet"/>
     <link rel="stylesheet" href="/vendor/fontawesome-all.css">
     <style>
 
@@ -764,12 +762,6 @@
                 <select id="vocabNewCategory"><option value=""></option></select>
             </div>
             <div class="vocab-dialog-toolbar">
-                <div class="vocab-dialog-tools" role="group" aria-label="Insert formatting">
-                    <button class="lang-tool-btn" type="button" onclick="insertIntoVocabSegment('|')" aria-label="Insert pipe">|</button>
-                    <button class="lang-tool-btn" type="button" onclick="insertIntoVocabSegment('(', ')')" aria-label="Insert parentheses">( )</button>
-                    <button class="lang-tool-btn" type="button" onclick="insertIntoVocabSegment('[', ']')" aria-label="Insert brackets">[ ]</button>
-                    <button class="lang-tool-btn" type="button" onclick="insertIntoVocabSegment('<*')" title="Expansion token (e.g. &lt;*jobba)" aria-label="Insert expansion token">&lt;*</button>
-                </div>
                 <div class="vocab-dialog-ai" role="group" aria-label="Ask AI">
                     <button type="button" id="vocabAskAiBtn" data-feature="ai" class="lang-tool-btn ask-ai-btn" onclick="openAskAi('vocabulary')" title="Ask AI to write vocabulary" aria-label="Ask AI to write vocabulary">
                         <i class="fas fa-magic" aria-hidden="true"></i><span class="ask-ai-btn-label">Ask AI to write vocabulary</span>
@@ -777,6 +769,12 @@
                     <button type="button" id="hintsAskAiBtn" data-feature="ai" class="lang-tool-btn ask-ai-btn" onclick="openAiHints()" title="Ask AI to write hints" aria-label="Ask AI to write hints">
                         <i class="fas fa-magic" aria-hidden="true"></i><span class="ask-ai-btn-label">Ask AI to write hints</span>
                     </button>
+                </div>
+                <div class="vocab-dialog-tools" role="group" aria-label="Insert formatting">
+                    <button class="lang-tool-btn" type="button" onclick="insertIntoVocabSegment('|')" aria-label="Insert pipe">|</button>
+                    <button class="lang-tool-btn" type="button" onclick="insertIntoVocabSegment('(', ')')" aria-label="Insert parentheses">( )</button>
+                    <button class="lang-tool-btn" type="button" onclick="insertIntoVocabSegment('[', ']')" aria-label="Insert brackets">[ ]</button>
+                    <button class="lang-tool-btn" type="button" onclick="insertIntoVocabSegment('<*')" title="Expansion token (e.g. &lt;*jobba)" aria-label="Insert expansion token">&lt;*</button>
                 </div>
             </div>
             <textarea id="vocabularySegmentTextarea" rows="5" aria-label="Vocabulary entries" placeholder="New words, one per line"></textarea>
@@ -826,6 +824,12 @@
         <div id="localMedia" style="float: left; margin-top: 1.5em;">
             <div id="localMediaHeader" style="display:none;">
                 <div class="local-media-title"><strong id="localMediaName"></strong>
+                    <label class="local-speed">Speed
+                        <select id="localSpeed">
+                            <option value="0.5">0.5×</option><option value="0.6">0.6×</option><option value="0.7">0.7×</option>
+                            <option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option>
+                            <option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+                        </select></label>
                     <button type="button" id="localClosePlayer" class="lang-tool-btn" aria-label="Minimize local player">−</button>
                 </div>
                 <div id="localSubtitleStatus" role="status"></div>
@@ -847,7 +851,8 @@
             </div>
             <div id="mediaChordRow" class="media-chord-row" hidden><button type="button" id="songScoreBtn" class="lang-tool-btn" aria-pressed="false" title="Show the song's score">Score</button>
               <div id="songChanges" class="song-changes" hidden>
-                <button type="button" id="songSaveBtn" class="lang-tool-btn" onclick="saveSongChanges()">Save changes (0)</button>
+                <button type="button" id="songSaveBtn" class="lang-tool-btn player-primary" onclick="saveSongChanges()">Save changes (0)</button>
+                <button type="button" id="songDiscardBtn" class="lang-tool-btn player-quiet" onclick="discardOpenSongChanges()" aria-label="Discard changes">Discard<span class="wide-only"> changes</span></button>
                 <span id="songConflict" hidden>This song changed on another device.
                   <button type="button" id="songReloadTheirsBtn" class="lang-tool-btn" onclick="reloadTheirSong()">Reload theirs</button>
                   <button type="button" id="songKeepMineBtn" class="lang-tool-btn" onclick="keepMySong()">Keep mine</button></span>
@@ -908,27 +913,28 @@
             <div id="chordTrack" class="chord-track" style="display: none;"><div id="chordNow"></div><div id="chordNext"></div></div>
             <div id="chordTools" class="chord-tools" style="display: none;">
                 <button type="button" id="tapChordsBtn" class="lang-tool-btn" onclick="startTapAlong()">Tap chords</button>
-                <button type="button" id="importChordsBtn" class="lang-tool-btn" onclick="$('#importChordsInput').click()">Import chords (.srt)</button>
+                <button type="button" id="importChordsBtn" class="lang-tool-btn" onclick="$('#importChordsInput').click()" aria-label="Import chords (.srt)">Import<span class="wide-only"> chords (.srt)</span></button>
+                <button type="button" id="exportChordsBtn" class="lang-tool-btn" onclick="exportChords()" title="Save the song's chords as an .srt file" aria-label="Export chords (.srt)">Export<span class="wide-only"> chords (.srt)</span></button>
                 <input type="file" id="importChordsInput" accept=".srt" style="display: none;">
-                <button type="button" id="clipFromHereBtn" class="lang-tool-btn" onclick="makeClipFromHere()" title="Clip from the chord line playing now to a few lines later">Make clip from here</button>
                 <div id="chordEditRow" hidden>
-                    <span class="chord-edit-name"></span> starts <span class="chord-edit-start"></span>
+                    <span class="chord-edit-name"></span> <span class="wide-only">starts</span> <span class="chord-edit-start"></span>
                     <button type="button" id="chordEarlierBtn" class="lang-tool-btn" aria-label="Start 0.05 s earlier" onclick="nudgeChordStart(-0.05)">−0.05 s</button>
                     <button type="button" id="chordLaterBtn" class="lang-tool-btn" aria-label="Start 0.05 s later" onclick="nudgeChordStart(0.05)">+0.05 s</button>
                     <button type="button" id="chordHereBtn" class="lang-tool-btn" title="Move the nearest chord start to here" onclick="chordStartHere()">Start here</button>
                     <button type="button" id="chordRenameBtn" class="lang-tool-btn" onclick="renameChordNow()">Change chord</button>
-                    <button type="button" id="chordDeleteBtn" class="lang-tool-btn" onclick="deleteChordNow()">Delete</button>
+                    <button type="button" id="chordDeleteBtn" class="lang-tool-btn player-danger" onclick="deleteChordNow()">Delete</button>
+                    <button type="button" id="chordClearBtn" class="lang-tool-btn player-danger" onclick="clearChords()" title="Remove every chord of this song">Clear all chords</button>
                 </div>
                 <div id="tapPanel" style="display: none;">
                     <input type="text" id="tapChord" placeholder="Chord, e.g. Am7" autocomplete="off" aria-label="Chord">
-                    <button type="button" class="lang-tool-btn" onclick="tapChordNow()">Tap (Space)</button>
+                    <button type="button" class="lang-tool-btn player-strong" onclick="tapChordNow()">Tap (Enter)</button>
                     <span id="tapPosition">starts <span id="tapStart">—</span>
                         <button type="button" id="tapEarlierBtn" class="lang-tool-btn" aria-label="Start 0.05 s earlier" onclick="nudgeTapStart(-0.05)">−0.05 s</button>
                         <button type="button" id="tapLaterBtn" class="lang-tool-btn" aria-label="Start 0.05 s later" onclick="nudgeTapStart(0.05)">+0.05 s</button>
                         <button type="button" id="tapHereBtn" class="lang-tool-btn" onclick="tapStartHere()">Start here</button></span>
                     <button type="button" id="tapUndoBtn" class="lang-tool-btn" onclick="undoLastTap()">Undo last tap</button>
-                    <button type="button" id="tapDoneBtn" class="lang-tool-btn" onclick="finishTapAlong()">Done</button>
-                    <button type="button" class="lang-tool-btn" onclick="cancelTapAlong()">Cancel</button>
+                    <button type="button" id="tapDoneBtn" class="lang-tool-btn player-primary" onclick="finishTapAlong()">Done</button>
+                    <button type="button" class="lang-tool-btn player-quiet" onclick="cancelTapAlong()">Cancel</button>
                     <div id="tapRecent"></div>
                     <div id="tapCount"></div>
                 </div>
@@ -1051,32 +1057,34 @@
             <p>A song's chords are shown big while it plays. The next two chords show beside the current one.</p>
             <p>You can make a chord track in three ways. Tap chords while the song plays. Use <strong>Import chords (.srt)</strong> to add a file of chords. Or use <strong>Fill chords from score</strong> once the song has a score with Bar 1 set. It lists the chords. Press <strong>Save</strong> to add them, then <strong>Save changes</strong> to save them.</p>
             <p>Imported and filled chords are only added after the end of the last chord.</p>
+            <p><strong>Export chords (.srt)</strong> saves the song's chords to a file, with the changes you have not saved yet.</p>
         </details>
         <details name="musicGuide" class="music-guide-topic">
             <summary>Tapping chords</summary>
             <ol>
                 <li>Play the song.</li>
                 <li>Type or pick a chord.</li>
-                <li>Press <strong>Tap</strong> (or Space) where the chord starts.</li>
+                <li>Press Enter, or <strong>Tap</strong>, where the chord starts.</li>
             </ol>
             <p>A chord lasts until the next one starts. A tap very close to a chord's start replaces that chord.</p>
             <p><strong>Undo last tap</strong> removes your last tap. Use <strong>−0.05 s</strong>, <strong>+0.05 s</strong> or <strong>Start here</strong> to move the chord you just tapped.</p>
-            <p>Press <strong>Done</strong> when you finish. Your taps wait as changes until you save.</p>
+            <p>Press <strong>Done</strong> when you finish. Space plays or pauses the song, except while you type in the chord box. You can tap while the song is paused too. Your taps wait as changes until you save.</p>
         </details>
         <details name="musicGuide" class="music-guide-topic">
             <summary>Fixing a chord</summary>
-            <p>Pause on a chord, or click a line in the line list. The edit row shows the chord and its start time.</p>
+            <p>Pause on a chord, or turn on ⏸ (<strong>Go to a line and stay paused</strong>) above the line list and click a line. The edit row shows the chord and its start time.</p>
             <ul>
                 <li><strong>−0.05 s</strong> and <strong>+0.05 s</strong> move the start.</li>
                 <li><strong>Start here</strong> moves the nearest chord's start to the current time.</li>
                 <li><strong>Change chord</strong> renames it.</li>
                 <li><strong>Delete</strong> removes it.</li>
+                <li><strong>Clear all chords</strong> asks first, then removes every chord of the song. The score stays.</li>
             </ul>
             <p>The edit row is hidden while you tap chords, when you are signed out, or when the song is from another library.</p>
         </details>
         <details name="musicGuide" class="music-guide-topic">
             <summary>Saving</summary>
-            <p>Chord and score changes wait on this device. Nothing goes to GitHub until you press <strong>Save changes (N)</strong> in the song player. N is the number of waiting changes. One press saves the chords and the score together.</p>
+            <p>Chord and score changes wait on this device. Nothing goes to GitHub until you press <strong>Save changes (N)</strong> in the song player. N is the number of waiting changes. One press saves the chords and the score together. <strong>Discard changes</strong>, next to it, drops them and keeps the song open.</p>
             <p>If the song changed on another device, nothing is written. You see "This song changed on another device." Choose one:</p>
             <ul>
                 <li><strong>Reload theirs</strong> drops your waiting changes and loads GitHub's version.</li>
@@ -1085,11 +1093,11 @@
         </details>
         <details name="musicGuide" class="music-guide-topic">
             <summary>Score and clips</summary>
-            <p>The <strong>Score</strong> button in the chord row shows the song's score. With no score, use it to import a MusicXML file or take bars from the music library.</p>
-            <p>To time the score to the video, play to where bar 1 begins and press <strong>Bar 1 starts here</strong>. Press <strong>Tap bar</strong> (or B) as each bar starts. Between marks the score moves evenly. After the last mark it follows the tempo. <strong>Clear marks</strong> removes all your bar marks. Bar 1 and the tempo stay. Then tap again. Set the tempo if it is wrong.</p>
+            <p>The <strong>Score</strong> button in the chord row shows the song's score. With no score, use it to import a MusicXML file or take bars from the music library. <strong>Change notation…</strong> replaces the score. <strong>Remove notation</strong> takes it off, with its Bar 1, marks and tempo.</p>
+            <p>To time the score to the video, play to where bar 1 begins and press <strong>Bar 1 starts here</strong>. While the song plays, press <strong>Tap bar</strong> (or B) as each bar starts. Each tap is the next bar, and a long gap skips bars. To start at a given bar, sync it with <strong>Sync here</strong>, then tap on. <strong>Backspace</strong> or <strong>Undo tap</strong> takes back the last tap. To fix a stretch, tap it again from its first bar. Between points the score moves evenly. After the last point it follows the tempo. Every point shows as a marker above its bar; click one to choose it, then move it with the nudge buttons or press <strong>Remove</strong>. With <strong>Sync on note click</strong> ticked, clicking a note puts it at the song's time now. With stay paused on, click a subtitle line and then its note to time the score from a correct SRT. To fine-tune, pause on a note, type its <strong>Bar</strong> and <strong>beat</strong> and press <strong>Sync here</strong>. For a repeated bar, also choose which time through. The <strong>−0.05 s</strong> and <strong>+0.05 s</strong> buttons move the chosen point; the text between them shows which one and its time. <strong>Clear marks</strong> removes every point but Bar 1; the tempo stays. Then tap again. The tempo follows the last bar you set; change it if it is wrong.</p>
             <p><strong>Play notation</strong> plays the score by itself. Tick <strong>Mute video</strong> to keep the video silent while the score plays.</p>
-            <p>On a phone, the less used score controls (the nudge buttons, Clear marks, Tempo, Mute video, Note names, Click volume, Change notation…, Fill chords from score and Open in score) are behind <strong>More…</strong>. Press <strong>Less</strong> to fold them away.</p>
-            <p>To make a clip in the YouTube player, press ☑ (<strong>Select lines</strong>), tick lines and press ⤴ (<strong>Send</strong>). Or use <strong>Make clip from here</strong>. Then pick a playlist.</p>
+            <p>On a phone, the less used score controls (Bar, beat and Sync here, the nudge buttons and Remove, Sync on note click, Clear marks, Tempo, Mute video, Note names, Click volume, Change notation…, Remove notation, Fill chords from score and Open in score) are behind <strong>More…</strong>. Press <strong>Less</strong> to fold them away.</p>
+            <p>To make a clip, press ☑ (<strong>Select lines</strong>), tick lines and press ⤴ (<strong>Send</strong>). Then pick a playlist.</p>
         </details>
         <details name="musicGuide" class="music-guide-topic">
             <summary>Metronome</summary>
