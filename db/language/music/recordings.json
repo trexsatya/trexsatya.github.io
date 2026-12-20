@@ -4,12 +4,24 @@
     {
       "name": "Default",
       "meta": {
-        "createdAt": 1797345297667,
-        "updatedAt": 1797355787290
+        "createdAt": 1797704261998,
+        "updatedAt": 1797704261998
+      },
+      "hasItems": true,
+      "parts": []
+    },
+    {
+      "name": "EarTraining_A",
+      "meta": {
+        "folder": "",
+        "createdAt": 1797704278559,
+        "updatedAt": 1797711820674,
+        "shared": false
       },
       "hasItems": true,
       "parts": [
-        "recordings/fa5ba1b16deb7a22147c2d299b5c2b775fe426c64f2a288410d24a029960a151.json"
+        "recordings/73bb2bf4eb0be2c23aa745c1c6373daa5151fc577716de259966a6c93f8163e4.json",
+        "recordings/b37097663867ca521f1de11dd8391b4868da55e42ccee2ee230dc448d92d8855.json"
       ]
     }
   ],
@@ -17,7 +29,8 @@
   "retiredParts": {
     "recordings/b5f4af66f36469f40dc6c1ae60686357408b6b74c0551e86be639eb85235b741.json": 1797350357679,
     "recordings/66d1df2a8f700181d0eeeb78878b917ca2e8efef02332bfdd17350f0538395a9.json": 1797351312228,
-    "recordings/fb2abb711a073d583ad20e359f5d7b78121e671d8b76cc2875a489d615d96ba1.json": 1797355841076
+    "recordings/fb2abb711a073d583ad20e359f5d7b78121e671d8b76cc2875a489d615d96ba1.json": 1797355841076,
+    "recordings/fa5ba1b16deb7a22147c2d299b5c2b775fe426c64f2a288410d24a029960a151.json": 1797775726145
   },
-  "partsScannedAt": 1797345951040
+  "partsScannedAt": 1797775726145
 }
