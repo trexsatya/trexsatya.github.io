@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Sequence Search</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="/github-utils.js?v=d349c2c8e2"></script>
+    <script src="/github-utils.js?v=3ddcacb91c"></script>
     <script src="/vendor/opensheetmusicdisplay.min.js"></script>
     <script src="/vendor/tone.js"></script>
-    <link rel="stylesheet" href="/music.css?v=d349c2c8e2">
+    <link rel="stylesheet" href="/music.css?v=3ddcacb91c">
     <script src="https://www.youtube.com/iframe_api"></script>
     <style>
         body {
@@ -1258,38 +1258,38 @@ Can you hear it?       &gt; ask()"></textarea>
 <button id="fabPlay" title="Play / pause" aria-label="Play or pause"><span id="fabIcon">▶</span><span id="fabTag" hidden></span></button>
 
 <script type="module">
-  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=d349c2c8e2';
-  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle } from './music-split.js?v=d349c2c8e2';
-  import { runQuery } from './music-query.js?v=d349c2c8e2';
+  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=3ddcacb91c';
+  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle } from './music-split.js?v=3ddcacb91c';
+  import { runQuery } from './music-query.js?v=3ddcacb91c';
   import { createMusicRenderer, resolveMatchMeasures, collapsedChordSpans, groupsInsideBars, formatMeasureRanges,
-    parseBarRange, renderAlignedSegments } from './music-render.js?v=d349c2c8e2';
-  import { init as initFretboard } from './fretboard-panel.js?v=d349c2c8e2';
-  import { chordDisplayName } from './music-chords.js?v=d349c2c8e2';
+    parseBarRange, renderAlignedSegments } from './music-render.js?v=3ddcacb91c';
+  import { init as initFretboard } from './fretboard-panel.js?v=3ddcacb91c';
+  import { chordDisplayName } from './music-chords.js?v=3ddcacb91c';
   import { parseScript, describeStep, tempoForPass, COMMANDS, renameTagInScript, renamePhraseInScript,
-    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=d349c2c8e2';
-  import { safeHtml } from './music-richtext.js?v=d349c2c8e2';
-  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=d349c2c8e2';
-  import { savePieceKeyOverride } from './music-piece-key.js?v=d349c2c8e2';
-  import { buildChordQuery, buildMelodyQuery, matchSummary } from './music-search-ui.js?v=d349c2c8e2';
-  import { createMusicStore } from './music-local-store.js?v=d349c2c8e2';
-  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=d349c2c8e2';
-  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=d349c2c8e2';
-  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=d349c2c8e2';
-  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=d349c2c8e2';
+    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=3ddcacb91c';
+  import { safeHtml } from './music-richtext.js?v=3ddcacb91c';
+  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=3ddcacb91c';
+  import { savePieceKeyOverride } from './music-piece-key.js?v=3ddcacb91c';
+  import { buildChordQuery, buildMelodyQuery, matchSummary } from './music-search-ui.js?v=3ddcacb91c';
+  import { createMusicStore } from './music-local-store.js?v=3ddcacb91c';
+  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=3ddcacb91c';
+  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=3ddcacb91c';
+  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=3ddcacb91c';
+  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=3ddcacb91c';
   import { buildSnapshot, buildVocabEntry, upsertVocab, uniqueVocabId, loadVocab, loadRemoteVocab, groupVocabByCategory,
-    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=d349c2c8e2';
+    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=3ddcacb91c';
   import { addTag as addTagReg, removeTag as removeTagReg, mergeRegistry,
-    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=d349c2c8e2';
-  import { renameTagInPhrases } from './music-phrase.js?v=d349c2c8e2';
-  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=d349c2c8e2';
-  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=d349c2c8e2';
-  import { generateCounterLines } from './music-counterpoint.js?v=d349c2c8e2';
-  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=d349c2c8e2';
-  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=d349c2c8e2';
-  import { splitSingleVoice } from './music-voice-split.js?v=d349c2c8e2';
-  import { encodeMusicXml, midiToName } from './music-encoding.js?v=d349c2c8e2';
-  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=d349c2c8e2';
-  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=d349c2c8e2';
+    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=3ddcacb91c';
+  import { renameTagInPhrases } from './music-phrase.js?v=3ddcacb91c';
+  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=3ddcacb91c';
+  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=3ddcacb91c';
+  import { generateCounterLines } from './music-counterpoint.js?v=3ddcacb91c';
+  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=3ddcacb91c';
+  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=3ddcacb91c';
+  import { splitSingleVoice } from './music-voice-split.js?v=3ddcacb91c';
+  import { encodeMusicXml, midiToName } from './music-encoding.js?v=3ddcacb91c';
+  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=3ddcacb91c';
+  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=3ddcacb91c';
 
   const system = getSystemFromUrl().name;
   document.getElementById('systemLabel').textContent = system;
