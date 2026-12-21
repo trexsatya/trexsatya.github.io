@@ -1,11 +1,29 @@
 {
+  "lastWeeklyUpdate": "2026-12-21",
+  "reminders": {
+    "enabled": true,
+    "slots": [
+      {
+        "time": "18:21",
+        "days": [
+          2,
+          4,
+          7
+        ]
+      }
+    ],
+    "updatedAt": 1794775590269
+  },
   "customItems": [
     "Reading",
     "Writing",
     "Listening",
     "Speaking",
     "Vocabulary",
-    "Grammar"
+    "Grammar",
+    "Laga en ny maträtt",
+    "Music - Ear training",
+    "Music - Chords training"
   ],
   "weeks": {
     "2026-W42": {
@@ -63,15 +81,23 @@
     "2026-W46": {
       "Reading": {
         "status": "in_progress",
-        "notes": "Tillåt mig tvivla"
+        "notes": "Tillåt mig tvivla",
+        "progress": 2,
+        "updatedAt": 1794775533545
       },
       "Writing": {
-        "status": "not_started",
-        "notes": "Hälsa och livslängd"
+        "status": "in_progress",
+        "notes": "Hälsa och livslängd",
+        "goal": " finputsade handfasta meningar och fraser m.t.p. Hälsa och livslängd;",
+        "progress": 58,
+        "updatedAt": 1794775500203
       },
       "Listening": {
-        "status": "not_started",
-        "notes": "Hälsa och livslängd"
+        "status": "in_progress",
+        "notes": "Hälsa och livslängd",
+        "goal": "Hälsa och livslängd",
+        "progress": 90,
+        "updatedAt": 1794775518119
       },
       "Speaking": {
         "status": "not_started",
@@ -88,44 +114,319 @@
     },
     "2026-W47": {
       "Reading": {
-        "status": "not_started",
-        "notes": ""
+        "status": "done",
+        "notes": "",
+        "goal": "Tillåt mig tvivla kap 6",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1795280839915,
+        "progress": 100
       },
       "Writing": {
-        "status": "not_started",
-        "notes": ""
+        "status": "done",
+        "notes": "",
+        "goal": "En essä och ordkarta om liv, ålder och död",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1795369280259,
+        "progress": 100
       },
       "Listening": {
-        "status": "not_started",
-        "notes": ""
+        "status": "done",
+        "notes": "",
+        "goal": "Sveriges radio: liv, hälsa och död",
+        "unit": "sessions",
+        "target": 4,
+        "updatedAt": 1795280890818,
+        "progress": 4
       },
       "Speaking": {
-        "status": "not_started",
-        "notes": ""
+        "status": "done",
+        "notes": "",
+        "goal": "Tala över klipp - 30m varje dag",
+        "unit": "minutes",
+        "target": 210,
+        "updatedAt": 1795378020458,
+        "progress": 210
       },
       "Vocabulary": {
-        "status": "not_started",
-        "notes": ""
+        "status": "done",
+        "notes": "",
+        "goal": "Synkron, diakron 20 ord",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1795382004269,
+        "progress": 100
       },
       "Grammar": {
         "status": "not_started",
         "notes": ""
       }
+    },
+    "2026-W48": {
+      "Reading": {
+        "goal": "Dr. Glas kapitel 1, 2",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1795381348021,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Writing": {
+        "goal": "Om mat och vaccinering",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1795515210728,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Listening": {
+        "goal": "Vaccinering (2), Mat sveriges radio (3)",
+        "notes": "",
+        "unit": "sessions",
+        "target": 5,
+        "updatedAt": 1795980964153,
+        "progress": 5,
+        "status": "done"
+      },
+      "Speaking": {
+        "goal": "30m varje dag",
+        "notes": "",
+        "unit": "minutes",
+        "target": 210,
+        "updatedAt": 1795977316152,
+        "progress": 210,
+        "status": "done"
+      },
+      "Vocabulary": {
+        "goal": "Taare zameen par (0-30m); ordkarta;",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1795969692451,
+        "progress": 50,
+        "status": "in_progress"
+      }
+    },
+    "2026-W49": {
+      "Reading": {
+        "goal": "Dr Glas kap 1, 2",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1796587148443,
+        "progress": 100,
+        "status": "done"
+      },
+      "Writing": {
+        "goal": "Mat relaterade meningar",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1796503027261,
+        "progress": 50,
+        "status": "in_progress"
+      },
+      "Listening": {
+        "goal": "Mat",
+        "notes": "",
+        "unit": "sessions",
+        "target": 5,
+        "updatedAt": 1796587169546,
+        "progress": 5,
+        "status": "done"
+      },
+      "Speaking": {
+        "goal": "30m varje dag",
+        "notes": "",
+        "unit": "sessions",
+        "target": 7,
+        "updatedAt": 1796587160454,
+        "progress": 7,
+        "status": "done"
+      }
+    },
+    "2026-W50": {
+      "Reading": {
+        "goal": "Peters kursmaterial",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1797191801343,
+        "progress": 100,
+        "status": "done"
+      },
+      "Writing": {
+        "goal": "Skriva om Dr Glas kap1, 2",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1796587269948,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Speaking": {
+        "goal": "30m varje dag",
+        "notes": "",
+        "unit": "sessions",
+        "target": 7,
+        "updatedAt": 1797191771219,
+        "progress": 7,
+        "status": "done"
+      },
+      "Laga en ny maträtt": {
+        "goal": "Ny rätt",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1797191794402,
+        "progress": 100,
+        "status": "done"
+      },
+      "Vocabulary": {
+        "goal": "Matlagning, konflikt",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1797191789804,
+        "progress": 80,
+        "status": "in_progress"
+      }
+    },
+    "2026-W51": {
+      "Speaking": {
+        "goal": "30m varje dag",
+        "notes": "",
+        "unit": "sessions",
+        "target": 7,
+        "updatedAt": 1797754703430,
+        "progress": 7,
+        "status": "done"
+      },
+      "Reading": {
+        "goal": "Dr Glas kap 3\nPeters kursmaterial",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1797791155274,
+        "progress": 100,
+        "status": "done"
+      },
+      "Writing": {
+        "goal": "Dr Glas",
+        "notes": "",
+        "unit": "pages",
+        "target": 3,
+        "updatedAt": 1797791161147,
+        "progress": 3,
+        "status": "done"
+      },
+      "Listening": {
+        "goal": "Radio program",
+        "notes": "",
+        "unit": "sessions",
+        "target": 4,
+        "updatedAt": 1797791168281,
+        "progress": 4,
+        "status": "done"
+      },
+      "Music - Ear training": {
+        "goal": "Build material for AE notes (guitar, piano)",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1797791202624,
+        "progress": 50,
+        "status": "in_progress"
+      },
+      "Music - Chords training": {
+        "goal": "A A# B baseline chords",
+        "notes": "",
+        "unit": "sessions",
+        "target": 2,
+        "updatedAt": 1797791182445,
+        "progress": 2,
+        "status": "done"
+      }
+    },
+    "2026-W52": {
+      "Reading": {
+        "goal": "Peters kursmaterial + Dr glas k4",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1797798290129,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Writing": {
+        "goal": "Dr. Glas k2 + essä",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1797798617351,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Listening": {
+        "goal": "Radio",
+        "notes": "",
+        "unit": "sessions",
+        "target": 4,
+        "updatedAt": 1797798704388,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Speaking": {
+        "goal": "30m sessions",
+        "notes": "",
+        "unit": "sessions",
+        "target": 7,
+        "updatedAt": 1797798731599,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Music - Ear training": {
+        "goal": "30m sessions",
+        "notes": "",
+        "unit": "sessions",
+        "target": 7,
+        "updatedAt": 1797798769759,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Music - Chords training": {
+        "goal": "7th chords Am",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1797830898327,
+        "progress": 0,
+        "status": "not_started"
+      }
     }
   },
   "historyRetainWeeks": 100,
-  "reminders": {
-    "enabled": true,
-    "slots": [
-      {
-        "time": "15:29",
-        "days": [
-          3,
-          4,
-          7
-        ]
-      }
-    ],
-    "updatedAt": 1794493618623
+  "activityEdits": {
+    "Laga en ny maträtt": {
+      "available": true,
+      "updatedAt": 1796587386924
+    },
+    "Music - Ear training": {
+      "available": true,
+      "updatedAt": 1797540109394
+    },
+    "Music - Chords training": {
+      "available": true,
+      "updatedAt": 1797540228476
+    }
+  },
+  "weekNotes": {
+    "2026-W48": {
+      "text": "1 dag miste pga att jag blev deppig av hörförståelse betyg. \n2 dag miste eftersom arbetet tog all min kraft.",
+      "updatedAt": 1795872077846
+    }
   }
 }
