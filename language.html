@@ -1,7 +1,7 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="language/word-maps.css?v=3ddcacb91c">
+    <link rel="stylesheet" href="language/word-maps.css?v=0df96d3250">
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Cupitor</title>
@@ -16,7 +16,7 @@
     <script type="text/javascript" src="/vendor/split-type.js"></script>
     <script type="text/javascript" src="/vendor/pagination.min.js"></script>
     <script type="text/javascript" src="/vendor/bootstrap.min.js"></script>
-    <link href="/index.css?v=3ddcacb91c" rel="stylesheet"/>
+    <link href="/index.css?v=0df96d3250" rel="stylesheet"/>
     <script type="text/javascript" src="/vendor/string-similarity.js"></script>
     <script type="text/javascript" src="/vendor/mediaelement.js"></script>
     <link href="/vendor/mediaelement-player.css" rel="stylesheet">
@@ -36,9 +36,9 @@
 
     <script src="/vendor/select2.min.js"></script>
     <script src="/vendor/lodash.js"></script>
-    <script src="/github-utils.js?v=3ddcacb91c"></script>
-    <script type="module" src="/data-structures.js?v=3ddcacb91c"></script>
-    <script type="module" src="/language/spanish.js?v=3ddcacb91c"></script>
+    <script src="/github-utils.js?v=0df96d3250"></script>
+    <script type="module" src="/data-structures.js?v=0df96d3250"></script>
+    <script type="module" src="/language/spanish.js?v=0df96d3250"></script>
     <script>
       // The native Flutter lookup can arrive while deferred JavaScript imports
       // and document-ready handlers are still initializing. Hold the newest
@@ -52,12 +52,13 @@
         }
       });
     </script>
-    <script type="module" src="/language/language.js?v=3ddcacb91c"></script>
-    <script type="module" src="/language/page-find.js?v=3ddcacb91c"></script>
-    <script type="module" src="/language/countdown-timer.js?v=3ddcacb91c"></script>
-    <script type="module" src="/language/word-maps-entry.js?v=3ddcacb91c"></script>
-    <link href="/language.css?v=3ddcacb91c" rel="stylesheet"/>
-    <link href="/language/mobile-search.css?v=3ddcacb91c" rel="stylesheet"/>
+    <script type="module" src="/language/language.js?v=0df96d3250"></script>
+    <script type="module" src="/language/page-find.js?v=0df96d3250"></script>
+    <script type="module" src="/language/countdown-timer.js?v=0df96d3250"></script>
+    <script type="module" src="/language/word-maps-entry.js?v=0df96d3250"></script>
+    <link href="/language.css?v=0df96d3250" rel="stylesheet"/>
+    <link href="/practice-overview.css?v=0df96d3250" rel="stylesheet"/>
+    <link href="/language/mobile-search.css?v=0df96d3250" rel="stylesheet"/>
     <link rel="stylesheet" href="/vendor/fontawesome-all.css">
     <style>
 
@@ -793,6 +794,7 @@
                 <button type="button" class="practice-log-tab" data-tab="current" aria-current="page">This week</button>
                 <button type="button" class="practice-log-tab" data-tab="next">Next week</button>
                 <button type="button" class="practice-log-tab" data-tab="history">History</button>
+                <button type="button" class="practice-log-tab" data-tab="overview">Overview</button>
             </nav>
             <section id="practiceReminderSettings" hidden></section>
             <section id="practiceLogPlanView" aria-label="Weekly goals">
@@ -810,6 +812,9 @@
                     </label>
                 </details>
                 <div id="practiceLogHistoryList"></div>
+            </section>
+            <section id="practiceLogOverviewView" aria-label="Overview" style="display:none;">
+                <div id="practiceLogOverview"></div>
             </section>
             <div class="practice-log-actions">
                 <div class="practice-log-save-state" role="status">
