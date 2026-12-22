@@ -6,7 +6,7 @@
       "meta": {
         "folder": "",
         "createdAt": 1795622591644,
-        "updatedAt": 1796885163619
+        "updatedAt": 1797954602071
       },
       "hasItems": true,
       "parts": [
@@ -41,7 +41,7 @@
       "name": "Demokrati",
       "meta": {
         "createdAt": 1791462047157,
-        "updatedAt": 1795371803179,
+        "updatedAt": 1797951999614,
         "folder": "General"
       },
       "hasItems": true,
@@ -110,18 +110,6 @@
       ]
     },
     {
-      "name": "Hur gammal vill du bli? | Listen to the Podcast on Spotify",
-      "meta": {
-        "folder": "Health/Liv och död",
-        "createdAt": 1795257442108,
-        "updatedAt": 1795338625812
-      },
-      "hasItems": true,
-      "parts": [
-        "recordings/b1a970d5628c18646bd08ccd58c0488b8b4e6cc38bee49474a6c9b435b3dc426.json"
-      ]
-    },
-    {
       "name": "Hälsa och Evigt Liv",
       "meta": {
         "folder": "General",
@@ -143,6 +131,18 @@
       "hasItems": true,
       "parts": [
         "recordings/2c3d6378f02748ff7f21d8bd340e348d30823a23993a67a939863102c61d0d4a.json"
+      ]
+    },
+    {
+      "name": "Hur gammal vill du bli? | Listen to the Podcast on Spotify",
+      "meta": {
+        "folder": "Health/Liv och död",
+        "createdAt": 1795257442108,
+        "updatedAt": 1795338625812
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/b1a970d5628c18646bd08ccd58c0488b8b4e6cc38bee49474a6c9b435b3dc426.json"
       ]
     },
     {
@@ -466,6 +466,18 @@
       ]
     },
     {
+      "name": "Välgörenhet eller välfärd? Om filantropi och demokrati | Lis",
+      "meta": {
+        "createdAt": 1792505467043,
+        "updatedAt": 1793437155363,
+        "folder": "General"
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/3fd5e0939d28fc00fab7270656b6f96cee253b4be35b7b65d6cca36037d07b36.json"
+      ]
+    },
+    {
       "name": "Verb och uttryck – lägga, ställa, sätta, ligga, stå, sitta",
       "meta": {
         "createdAt": 1792662313037,
@@ -478,15 +490,66 @@
       ]
     },
     {
-      "name": "Välgörenhet eller välfärd? Om filantropi och demokrati | Lis",
+      "name": "Vinlunch eller matlåda - 1 Practical",
       "meta": {
-        "createdAt": 1792505467043,
-        "updatedAt": 1793437155363,
-        "folder": "General"
+        "folder": "Vinlunch eller matlåda",
+        "createdAt": 1797954602123,
+        "updatedAt": 1797954607440,
+        "shared": false,
+        "aiMedia": {
+          "link": "https://open.spotify.com/episode/0uhIPzAi2ufCePIMylHZQ6",
+          "mediaLanguages": [
+            "swedish",
+            "english",
+            "french"
+          ]
+        }
       },
       "hasItems": true,
       "parts": [
-        "recordings/3fd5e0939d28fc00fab7270656b6f96cee253b4be35b7b65d6cca36037d07b36.json"
+        "recordings/dba406fa228dba201c89dd65a696996ccbb97c198d5efb8a3aea7ae916a4d6a8.json"
+      ]
+    },
+    {
+      "name": "Vinlunch eller matlåda - 2 Concepts",
+      "meta": {
+        "folder": "Vinlunch eller matlåda",
+        "createdAt": 1797954602208,
+        "updatedAt": 1797955190655,
+        "shared": false,
+        "aiMedia": {
+          "link": "https://open.spotify.com/episode/0uhIPzAi2ufCePIMylHZQ6",
+          "mediaLanguages": [
+            "swedish",
+            "english",
+            "french"
+          ]
+        }
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/6e4424c70810d82a7f5c370094ce62891b7f95b87007e3637d855a07a91a4dd9.json"
+      ]
+    },
+    {
+      "name": "Vinlunch eller matlåda - 3 Deep dive",
+      "meta": {
+        "folder": "Vinlunch eller matlåda",
+        "createdAt": 1797954602284,
+        "updatedAt": 1797954602616,
+        "shared": false,
+        "aiMedia": {
+          "link": "https://open.spotify.com/episode/0uhIPzAi2ufCePIMylHZQ6",
+          "mediaLanguages": [
+            "swedish",
+            "english",
+            "french"
+          ]
+        }
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/a5649334d0db7a489c5738811fa744b0a44c4d094941876bf098c33cb66099ee.json"
       ]
     }
   ],
@@ -530,12 +593,11 @@
     "Health/Food": {
       "updatedAt": 1795446677922,
       "deleted": false
+    },
+    "Vinlunch eller matlåda": {
+      "updatedAt": 1797954602055,
+      "deleted": false
     }
   },
-  "retiredParts": {
-    "recordings/fce17f11e942ffb1d5e5c6d781ef3988bc1232a99ff7ea110c1958642609c3c5.json": 1796898569986,
-    "recordings/8607d16e9fed930b6c940f5f75c403daf1204ed99a4ef37e6543ea135a88caf7.json": 1796898569986,
-    "recordings/2f5c261ef9ea4a26e35ec35e66cc30b4ff344b0fc182b2a0b62c5b37d78aad57.json": 1796898569986
-  },
-  "partsScannedAt": 1796898569986
+  "partsScannedAt": 1797956099885
 }
