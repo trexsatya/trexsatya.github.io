@@ -7,7 +7,7 @@
     },
     {
       "id": "63c029bf-5298-4078-be06-b8eb993f3445",
-      "path": "word-maps/1330b53b6b7ab95865d58d9f8608527fbb96fe1927dc9cea6b524e2f2cc52d79.json"
+      "path": "word-maps/1255841b38ba1dc5cc31d6ff5f49b492224ec6e1e3ba4b1ecb5c000eae512148.json"
     },
     {
       "id": "576bc732-4474-4866-99a4-b241bc00b71f",
@@ -23,6 +23,6 @@
     }
   ],
   "retiredParts": {
-    "word-maps/fe6fd4ad46cddd4a25cf7140b044e28118d66fb22c9aefc2c11d3d3d5c3d4205.json": 1796898576767
+    "word-maps/1330b53b6b7ab95865d58d9f8608527fbb96fe1927dc9cea6b524e2f2cc52d79.json": 1797924481704
   }
 }
