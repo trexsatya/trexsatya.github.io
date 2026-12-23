@@ -3,26 +3,55 @@
   "maps": [
     {
       "id": "9b910002-ba30-4d39-baaf-8c355b071578",
-      "path": "word-maps/fe44e1ab29c6c06060925b22d4d4861f91ef712d5156c597fc8019897aceab21.json"
+      "path": "word-maps/7a65d9f67ea126e5e551fb75a14f0a334e12f228b79eadbd83082adbae1b3603.json"
     },
     {
       "id": "63c029bf-5298-4078-be06-b8eb993f3445",
-      "path": "word-maps/1255841b38ba1dc5cc31d6ff5f49b492224ec6e1e3ba4b1ecb5c000eae512148.json"
+      "path": "word-maps/284955fb83f0c5e89186d1e994019c59890ee7ea48808e346c4985159a7af066.json"
     },
     {
       "id": "576bc732-4474-4866-99a4-b241bc00b71f",
-      "path": "word-maps/9efbaf006a2ae3f44b548f56f11e1f54ce5986372cf80f94ca5c485aad81a9f9.json"
+      "path": "word-maps/e0c0194c17c9c33ed4a1f127938dcb6afbf2b004f98d6ccc24d158046204efd5.json"
     },
     {
       "id": "8837da5b-1ca0-4f88-aba1-c383abd01b0e",
-      "path": "word-maps/49da2b4a86df977217eee844b766c2fa3dfad59f839be8d7d1528a27036ca428.json"
+      "path": "word-maps/6f81b195cc97b33c617e8ea3001fb4a6917224b00ae5f924996b220a6217508d.json"
     },
     {
-      "id": "7fd64a8c-7d21-4063-9625-781fbf4e314e",
-      "path": "word-maps/cdc29731951e714ae305c9795157ca21e420357bf9551d40bbdba621acdea261.json"
+      "id": "25b1a4d2-e2bb-49f3-a3d5-b45389f51a88",
+      "path": "word-maps/6228cb073696d1f1a23a1fdf7b5d6db0dbacd08bb41d77e53a98d5ba2905bc9a.json"
+    },
+    {
+      "id": "8ed07cff-b109-4e6c-8272-dae665aba9fa",
+      "path": "word-maps/9a822dad7edd7e7dffd1ff4263b2c0317bb0f0c986c2407ec8e6140286324442.json"
+    },
+    {
+      "id": "eb672168-22ab-4ce3-b91c-b9c934baadd3",
+      "path": "word-maps/518607330b39ec33b40be5064843b2357fb666e58983c96d1b250b16bea5cf80.json"
+    },
+    {
+      "id": "daa20768-f465-4c0a-8cb6-afba4b4da23c",
+      "path": "word-maps/91d76befff93ba64a1b853b61c34118d14d99062bd93698f4f8bf1f237954dc9.json"
+    },
+    {
+      "id": "37aedba5-cf86-4ad9-9196-53258bb4afea",
+      "path": "word-maps/9e51ec3b924e0879b537d85307871827dd417eaffb3995a76590b53cb7f4fe47.json"
+    },
+    {
+      "id": "64efdd76-cfca-42a6-b05b-b3c4844f1ab3",
+      "path": "word-maps/ba6fae73b445f7e1c157177d040817cdff1445d4eb8c1f1515be29add2aa6b38.json"
+    },
+    {
+      "id": "e6ff26bb-b751-4a6b-bd2b-475d636fcd69",
+      "path": "word-maps/db24c4dde2f2ee3dbc5c5c1653e41ad2992dc43841d8afd4d682c0dc170f22cb.json"
     }
   ],
   "retiredParts": {
-    "word-maps/1330b53b6b7ab95865d58d9f8608527fbb96fe1927dc9cea6b524e2f2cc52d79.json": 1797924481704
+    "word-maps/1330b53b6b7ab95865d58d9f8608527fbb96fe1927dc9cea6b524e2f2cc52d79.json": 1797924481704,
+    "word-maps/fe44e1ab29c6c06060925b22d4d4861f91ef712d5156c597fc8019897aceab21.json": 1798021144623,
+    "word-maps/1255841b38ba1dc5cc31d6ff5f49b492224ec6e1e3ba4b1ecb5c000eae512148.json": 1798021144623,
+    "word-maps/9efbaf006a2ae3f44b548f56f11e1f54ce5986372cf80f94ca5c485aad81a9f9.json": 1798021144623,
+    "word-maps/49da2b4a86df977217eee844b766c2fa3dfad59f839be8d7d1528a27036ca428.json": 1798021144623,
+    "word-maps/cdc29731951e714ae305c9795157ca21e420357bf9551d40bbdba621acdea261.json": 1798021144623
   }
 }
