@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Sequence Search</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="/github-utils.js?v=6f40dfa6b1"></script>
+    <script src="/github-utils.js?v=69617d60f8"></script>
     <script src="/vendor/opensheetmusicdisplay.min.js"></script>
     <script src="/vendor/tone.js"></script>
     <script>
@@ -17,8 +17,8 @@
         document.documentElement.dataset.theme = t;
       })();
     </script>
-    <link rel="stylesheet" href="/music.css?v=6f40dfa6b1">
-<link rel="stylesheet" href="/practice-overview.css?v=6f40dfa6b1">
+    <link rel="stylesheet" href="/music.css?v=69617d60f8">
+<link rel="stylesheet" href="/practice-overview.css?v=69617d60f8">
     <script src="https://www.youtube.com/iframe_api"></script>
     <style>
         body {
@@ -163,6 +163,11 @@
 
         /* Native fullscreen (#previewFullscreenBtn): give the pane a solid background and let it
            scroll, since the fullscreen element otherwise renders on a black, non-scrolling backdrop. */
+        #fingerPicker { position: fixed; z-index: 1300; display: flex; gap: 4px; padding: 6px;
+          background: var(--bg-fff); border: 1px solid #999; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+        #fingerPicker[hidden] { display: none; }
+        #fingerPicker button { min-width: 30px; padding: 4px 8px; cursor: pointer; }
+        #fingerPicker button.on { background: #1565c0; color: #fff; }
         #musicPreview:fullscreen { background: var(--bg-fff); overflow: auto; padding: 1rem; }
         #musicPreview:-webkit-full-screen { background: var(--bg-fff); overflow: auto; padding: 1rem; }
 
@@ -241,6 +246,9 @@
         #fretboardPanel .fb-controls[open]>summary::before{content:'▾ '}
         #fretboardPanel .fb-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;margin:8px 0}
         #fretboardPanel .fb-chip{border:1px solid var(--bd-1565c0);color:var(--fg-1565c0);border-radius:999px;padding:2px 10px;cursor:pointer;background:var(--bg-eef4ff)}
+        #fretboardPanel #fbLockList{display:flex;flex-direction:column;gap:2px;margin:4px 0 0 4px}
+        #fretboardPanel #fbLockList label{cursor:pointer}
+        #fretboardPanel .fb-lock-chip{margin-right:6px}
         #fretboardPanel .fb-chip.alt{border-color:var(--bd-bbb);color:var(--fg-555);background:var(--bg-fff)}
         #fretboardPanel .fb-btn{border:1px solid var(--bd-1565c0);border-radius:6px;padding:3px 12px;cursor:pointer}
         #fretboardPanel .fb-paths{margin:8px 0;font-size:13px}
@@ -699,6 +707,7 @@
       <div>
         <label><input type="radio" name="searchMode" value="chord" checked> Chord</label>
         <label><input type="radio" name="searchMode" value="melody"> Melody</label>
+        <label><input type="radio" name="searchMode" value="notes"> Notes</label>
       </div>
       <div id="chordMode">
         <div id="chips"></div>
@@ -717,6 +726,18 @@
         <div>
           <label><input type="checkbox" id="byInterval"> by interval</label>
           <label>tolerance <input id="pitchTol" type="number" min="0" value="0" style="width:3em"></label>
+        </div>
+      </div>
+      <div id="notesMode" style="display:none">
+        <div id="notesNoteButtons"></div>
+        <input id="notesTokens" type="text" placeholder="C D F#" aria-label="Note names" style="width:16em">
+        <div>
+          <button class="btn toggle" data-for="notesBeat" title="Notes may be spread over one beat, also across a bar line (broken chords). At least two of the query notes must sound together, so a one-voice arpeggio does not match. Off: all the notes must sound at the same moment."><span class="ic">🎼</span><span class="txt">within a beat</span></button>
+          <button class="btn toggle" data-for="notesExact" title="No other note names in that moment or beat"><span class="ic">🎯</span><span class="txt">exact</span></button>
+          <button class="btn toggle" data-for="notesAnyKey" title="Match the same intervals in any key"><span class="ic">🔀</span><span class="txt">any key</span></button>
+          <input type="checkbox" id="notesBeat" hidden>
+          <input type="checkbox" id="notesExact" hidden>
+          <input type="checkbox" id="notesAnyKey" hidden>
         </div>
       </div>
       <div>
@@ -1236,6 +1257,7 @@ Can you hear it?       &gt; ask()"></textarea>
         <button type="button" id="fbSrcWindow" class="fb-chip alt">Chord window</button>
         <button type="button" id="fbSrcMatched" class="fb-chip alt" title="Notes from the motifs' matched occurrences (run Find pattern first)">Motifs</button>
         <button type="button" id="fbSrcPhrases" class="fb-chip alt" title="Notes from all phrases (create phrases in the Phrases panel)">Phrases</button>
+        <button type="button" id="fbSrcFingering" class="fb-chip alt" title="Plan an easy guitar fingering for the whole piece">Fingering</button>
         <button type="button" class="btn toggle" data-for="fbSuppress" title="Include suppressed notes in the capture"><span class="ic">🔇</span><span class="txt">Suppressed</span></button>
         <button type="button" class="btn toggle" data-for="fbOctave" title="Place notes at their written octave (off = pitch-class shapes)"><span class="ic">🎯</span><span class="txt">Match octave</span></button>
         <button type="button" class="btn toggle" data-for="fbPlayable" title="Only physically playable voicings (fretted span ≤ 3)"><span class="ic">🖐️</span><span class="txt">Playable</span></button>
@@ -1248,6 +1270,18 @@ Can you hear it?       &gt; ask()"></textarea>
         <label>Ways to play <select id="fbPaths"></select></label>
         <label title="Mix the region shapes across chords — each chord can take its shape from a different position">Combinations <select id="fbCombos"></select></label>
       </div>
+      <div class="fb-paths" id="fbFingerRow" hidden>
+        <label>Fingering <select id="fbFingerOpts"></select></label>
+        <label><input type="checkbox" id="fbFingerSheet"> Fingering on sheet</label>
+        <label><input type="checkbox" id="fbFingerString" checked> String numbers</label>
+        <button type="button" id="fbFingerKeep" class="fb-btn">Keep this fingering</button>
+        <span id="fbFingerMsg"></span>
+      </div>
+      <div class="fb-paths fb-lock-row" id="fbLockRow" hidden>
+        <b id="fbLockLabel"></b>
+        <div id="fbLockList"></div>
+      </div>
+      <div class="fb-paths" id="fbLockChips" hidden></div>
       <!-- Transport / shape controls stay above the diagram; only Prev/Next sit below it. -->
       <div class="fb-step">
         <button type="button" id="fbReset" class="fb-chip alt">Reset</button>
@@ -1280,39 +1314,40 @@ Can you hear it?       &gt; ask()"></textarea>
 <button id="fabPlay" title="Play / pause" aria-label="Play or pause"><span id="fabIcon">▶</span><span id="fabTag" hidden></span></button>
 
 <script type="module">
-  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=6f40dfa6b1';
-  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle } from './music-split.js?v=6f40dfa6b1';
-  import { runQuery } from './music-query.js?v=6f40dfa6b1';
+  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, idsNeedingNoteTimeline, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=69617d60f8';
+  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle } from './music-split.js?v=69617d60f8';
+  import { runQuery } from './music-query.js?v=69617d60f8';
   import { createMusicRenderer, resolveMatchMeasures, collapsedChordSpans, groupsInsideBars, formatMeasureRanges,
-    parseBarRange, renderAlignedSegments } from './music-render.js?v=6f40dfa6b1';
-  import { init as initFretboard } from './fretboard-panel.js?v=6f40dfa6b1';
-  import { chordDisplayName } from './music-chords.js?v=6f40dfa6b1';
+    parseBarRange, renderAlignedSegments } from './music-render.js?v=69617d60f8';
+  import { init as initFretboard } from './fretboard-panel.js?v=69617d60f8';
+  import { noteCountOfXml } from './fingering-notes.js?v=69617d60f8';
+  import { chordDisplayName } from './music-chords.js?v=69617d60f8';
   import { parseScript, describeStep, tempoForPass, COMMANDS, renameTagInScript, renamePhraseInScript,
-    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=6f40dfa6b1';
-  import { safeHtml } from './music-richtext.js?v=6f40dfa6b1';
-  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=6f40dfa6b1';
-  import { savePieceKeyOverride } from './music-piece-key.js?v=6f40dfa6b1';
-  import { buildChordQuery, buildMelodyQuery, matchSummary } from './music-search-ui.js?v=6f40dfa6b1';
-  import { createMusicStore } from './music-local-store.js?v=6f40dfa6b1';
-  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=6f40dfa6b1';
-  import { overviewModel, fromMusicEntries, musicWeekAt, renderOverview } from './practice-overview.js?v=6f40dfa6b1';
-  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=6f40dfa6b1';
-  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=6f40dfa6b1';
-  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=6f40dfa6b1';
+    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=69617d60f8';
+  import { safeHtml } from './music-richtext.js?v=69617d60f8';
+  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=69617d60f8';
+  import { savePieceKeyOverride } from './music-piece-key.js?v=69617d60f8';
+  import { buildChordQuery, buildMelodyQuery, buildNotesQuery, matchSummary } from './music-search-ui.js?v=69617d60f8';
+  import { createMusicStore } from './music-local-store.js?v=69617d60f8';
+  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=69617d60f8';
+  import { overviewModel, fromMusicEntries, musicWeekAt, renderOverview } from './practice-overview.js?v=69617d60f8';
+  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=69617d60f8';
+  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=69617d60f8';
+  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=69617d60f8';
   import { buildSnapshot, buildVocabEntry, upsertVocab, uniqueVocabId, loadVocab, loadRemoteVocab, groupVocabByCategory,
-    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=6f40dfa6b1';
+    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=69617d60f8';
   import { addTag as addTagReg, removeTag as removeTagReg, mergeRegistry,
-    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=6f40dfa6b1';
-  import { renameTagInPhrases } from './music-phrase.js?v=6f40dfa6b1';
-  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=6f40dfa6b1';
-  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=6f40dfa6b1';
-  import { generateCounterLines } from './music-counterpoint.js?v=6f40dfa6b1';
-  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=6f40dfa6b1';
-  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=6f40dfa6b1';
-  import { splitSingleVoice } from './music-voice-split.js?v=6f40dfa6b1';
-  import { encodeMusicXml, midiToName } from './music-encoding.js?v=6f40dfa6b1';
-  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=6f40dfa6b1';
-  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=6f40dfa6b1';
+    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=69617d60f8';
+  import { renameTagInPhrases } from './music-phrase.js?v=69617d60f8';
+  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=69617d60f8';
+  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=69617d60f8';
+  import { generateCounterLines } from './music-counterpoint.js?v=69617d60f8';
+  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=69617d60f8';
+  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=69617d60f8';
+  import { splitSingleVoice } from './music-voice-split.js?v=69617d60f8';
+  import { encodeMusicXml, midiToName } from './music-encoding.js?v=69617d60f8';
+  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=69617d60f8';
+  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=69617d60f8';
 
   const system = getSystemFromUrl().name;
   document.getElementById('systemLabel').textContent = system;
@@ -1442,6 +1477,12 @@ Can you hear it?       &gt; ask()"></textarea>
     return `${detected} — ${e.keyConfidence} confidence`
       + (e.keyAmbiguous ? '; the signature is missing or disagrees with the notes, so this is a reading of the music' : '');
   }
+  // The key badge of a library entry (plus a trailing space), or '' when the piece has no detected key.
+  function keyBadgeHtml(e) {
+    if (!e || !e.guessedKey) return '';
+    const suffix = e.keyOverride ? ' · manual' : e.keyAmbiguous || (e.keyConfidence && e.keyConfidence !== 'high') ? ' ?' : '';
+    return `<span class="key-badge${e.keyOverride ? ' manual' : ''}" title="${esc(keyBadgeTitle(e))}">${esc(e.guessedKey)}${suffix}</span> `;
+  }
   let nameFilter = '';   // substring the library list is narrowed to (title or id)
   const matchesName = (e) => !nameFilter
     || String(e.title || '').toLowerCase().includes(nameFilter)
@@ -1453,7 +1494,7 @@ Can you hear it?       &gt; ask()"></textarea>
       .filter(matchesName);
     shown.forEach(e => rows.push(
       `<label style="display:block"><input type="checkbox" class="sel" data-id="${e.id}"> ${esc(e.title || e.id)} `
-      + `${e.guessedKey ? `<span class="key-badge${e.keyOverride ? ' manual' : ''}" title="${esc(keyBadgeTitle(e))}">${esc(e.guessedKey)}${e.keyOverride ? ' · manual' : e.keyAmbiguous || (e.keyConfidence && e.keyConfidence !== 'high') ? ' ?' : ''}</span> ` : ''}`
+      + keyBadgeHtml(e)
       + `<button class="previewBtn" data-id="${e.id}">Preview</button> `
       + `<input class="pieceTags" data-id="${e.id}" value="${esc((e.tags || []).join(', '))}" placeholder="tags…" style="width:10em;font-size:.85em"> `
       + `${e.pieceCount > 1 ? `<button class="pieceSplit" data-id="${e.id}" title="Split into ${e.pieceCount} separate pieces">✂️</button> ` : ''}`
@@ -1504,29 +1545,46 @@ Can you hear it?       &gt; ask()"></textarea>
 
   document.getElementById('rebuildBtn').onclick = async () => {
     const selectedIds = new Set(Array.from(document.querySelectorAll('.sel:checked')).map(c => c.dataset.id));
+    // Nothing ticked: also re-encode the pieces whose index entry has no note timeline yet (indexed before
+    // the Notes search), so one press of Rebuild makes the whole library searchable by notes.
+    const backfillIds = selectedIds.size ? new Set() : new Set(idsNeedingNoteTimeline(index));
     const reselected = index
-      .filter(e => selectedIds.has(e.id))
+      .filter(e => selectedIds.has(e.id) || backfillIds.has(e.id))
       .map(e => ({ id: e.id, title: e.title, format: e.format, source: null, key: e.key }));
     // For already-indexed pieces we need their source; prefer the local store, else fetch the detail file.
+    // A piece whose source cannot be read is skipped and named at the end; the rest still go through.
+    const unreadable = [];
+    const readable = [];
+    let fetched = 0;
     for (const r of reselected) {
-      let detail = await store.getDetail(system, r.id).catch(() => null);
-      if (!detail) detail = await fetch(`${getMusicResourceUrl(system)}/details/${r.id}.json`).then(x => x.json());
-      r.source = detail.source; r.format = detail.format;
+      setStatus(`Fetching ${++fetched}/${reselected.length}…`);
+      try {
+        let detail = await store.getDetail(system, r.id).catch(() => null);
+        if (!detail) detail = await fetch(`${getMusicResourceUrl(system)}/details/${r.id}.json`).then(x => { if (!x.ok) throw new Error(`HTTP ${x.status}`); return x.json(); });
+        r.source = detail.source; r.format = detail.format;
+        if (typeof r.source !== 'string') throw new Error('no source');
+        readable.push(r);
+      } catch (_) { unreadable.push(r.title || r.id); }
     }
-    const pieces = [...pending, ...reselected];
-    if (!pieces.length) { setStatus('Nothing selected.'); return; }
-    setStatus('Encoding…');
+    const pieces = [...pending, ...readable];
+    if (!pieces.length && !unreadable.length) { setStatus('Nothing selected.'); return; }
+    const adding = backfillIds.size ? `Adding the Notes search data to ${backfillIds.size} piece${backfillIds.size === 1 ? '' : 's'}… ` : '';
+    setStatus(`${adding}Encoding…`);
     try {
-      const { changed, changedPieces, index: nextIndex } = computeChanges({ system, pieces, currentIndex: index,
-        force: selectedIds.size > 0, updatedAt: new Date().toISOString().slice(0, 10) });
-      index = nextIndex; pending.length = 0;
+      const { changed, changedPieces, index: nextIndex, failed } = computeChanges({ system, pieces, currentIndex: index,
+        force: selectedIds.size > 0, forceIds: backfillIds, updatedAt: new Date().toISOString().slice(0, 10) });
+      failed.forEach(f => unreadable.push(f.title));
+      index = nextIndex;
+      const failedIds = new Set(failed.map(f => f.id));
+      pending.splice(0, pending.length, ...pending.filter(p => failedIds.has(p.id)));   // a piece that failed stays to be retried
       let localError = null;
       try { await store.putPieces(system, changedPieces); } catch (e) { localError = e.message; }
       changed.forEach(id => unpushedIds.add(id));
       render(); updatePushBtn();
-      setStatus(changed.length
+      const couldNot = unreadable.length ? ` ${unreadable.length} piece${unreadable.length === 1 ? '' : 's'} could not be rebuilt: ${unreadable.join(', ')}.` : '';
+      setStatus((changed.length
         ? `Encoded ${changed.length} piece(s) locally — click "Push changes" to publish.${localError ? ' (local save error: ' + localError + ')' : ''}`
-        : 'No changes.');
+        : 'No changes.') + couldNot);
     } catch (e) { setStatus('Error: ' + e.message); }
   };
 
@@ -1569,6 +1627,17 @@ Can you hear it?       &gt; ask()"></textarea>
         srcWindow: document.getElementById('fbSrcWindow'),
         srcMatched: document.getElementById('fbSrcMatched'),
         srcPhrases: document.getElementById('fbSrcPhrases'),
+        srcFingering: document.getElementById('fbSrcFingering'),
+        fingerRow: document.getElementById('fbFingerRow'),
+        fingerOpts: document.getElementById('fbFingerOpts'),
+        fingerSheet: document.getElementById('fbFingerSheet'),
+        fingerString: document.getElementById('fbFingerString'),
+        fingerKeep: document.getElementById('fbFingerKeep'),
+        fingerMsg: document.getElementById('fbFingerMsg'),
+        lockRow: document.getElementById('fbLockRow'),
+        lockLabel: document.getElementById('fbLockLabel'),
+        lockList: document.getElementById('fbLockList'),
+        lockChips: document.getElementById('fbLockChips'),
         suppressChk: document.getElementById('fbSuppress'),
         octaveChk: document.getElementById('fbOctave'),
         playableChk: document.getElementById('fbPlayable'),
@@ -1590,6 +1659,8 @@ Can you hear it?       &gt; ask()"></textarea>
         msg: document.getElementById('fbMsg'),
         svg: document.getElementById('fbSvg'),
       }, {
+        onFingeringChange: updateKeepEnabled,
+        onKeepFingering: keepFingering,
         // Sound the current step as it reads on the sheet (chords stack, melody plays in sequence),
         // through the same player/instrument as the transport. `events` is [{midi, beat, durBeats}].
         playSequence: (events) => {
@@ -1604,7 +1675,136 @@ Can you hear it?       &gt; ask()"></textarea>
         },
       });
     }
+    renderer.onFingeringClick(openFingerPicker);
     return renderer;
+  }
+
+  // ── Guitar fingering: locks, Keep ─────────────────────────────────────────────────────────────
+  // Locks (noteIdx → finger) are held here and handed to the panel, which re-plans around them.
+  let fingerLocks = {};
+  const KEEP_OFF_TITLE = 'Reset the transpose and combine to keep a fingering';
+
+  // Keep is only for the sheet as saved: the plan's noteIdx values must match the saved source.
+  function updateKeepEnabled() {
+    const btn = document.getElementById('fbFingerKeep');
+    if (!btn || !fbPanel) return;
+    const same = !!(renderer && pieceSavedDetail && renderer.getSourceXml() === pieceSavedDetail.source);
+    fbPanel.setKeepEnabled(same);
+    btn.title = same ? '' : KEEP_OFF_TITLE;
+  }
+
+  // The kept fingering of a detail: { assign, locks } for the plan and the locked fingers, or a message
+  // when it was saved for a different piece, or null when there is none.
+  function keptOf(detail) {
+    const k = detail && detail.fingering;
+    if (!k || !Array.isArray(k.notes)) return null;
+    if (k.noteCount !== noteCountOfXml(detail.source)) return { msg: 'Kept fingering no longer matches this piece' };
+    const assign = {}, locks = {};
+    k.notes.forEach(n => {
+      assign[n.noteIdx] = { string: n.string, fret: n.fret, finger: n.finger };
+      if (n.locked) locks[n.noteIdx] = n.finger;
+    });
+    const phraseLocks = Array.isArray(k.phraseLocks) ? k.phraseLocks.map(l => ({ ...l })) : [];   // fingerings kept before phrase locks have none
+    return { assign, locks, phraseLocks };
+  }
+
+  // Locks belong to the source they were made on: the saved source has the kept fingering's locks,
+  // any other source (transposed, combined) starts without.
+  function locksForSource(src) {
+    const kept = pieceSavedDetail && src === pieceSavedDetail.source ? keptOf(pieceSavedDetail) : null;
+    return kept && kept.locks ? { ...kept.locks } : {};
+  }
+
+  // The phrase locks follow the same rule: the saved source has the kept ones, any other source none.
+  function phraseLocksForSource(src) {
+    const kept = pieceSavedDetail && src === pieceSavedDetail.source ? keptOf(pieceSavedDetail) : null;
+    return kept && kept.phraseLocks ? kept.phraseLocks.map(l => ({ ...l })) : [];
+  }
+
+  // The sheet is about to load `src`: reset the locks for it and get the decorator that draws its marks in
+  // the same load (null when the sheet carries none).
+  function fingeringForSource(src) {
+    fingerLocks = locksForSource(src);
+    return fbPanel ? fbPanel.decoratorFor(src, { ...fingerLocks }, phraseLocksForSource(src)) : null;
+  }
+
+  // The kept fingering of a piece that was just opened (or none).
+  function loadKeptFingering(detail) {
+    fingerLocks = {};
+    const k = keptOf(detail);
+    if (!fbPanel) return;
+    if (!k) { fbPanel.setKept(null, {}, '', null, []); updateKeepEnabled(); return; }
+    if (k.msg) { fbPanel.setKept(null, {}, k.msg); updateKeepEnabled(); return; }
+    fingerLocks = { ...k.locks };
+    fbPanel.setKept(k.assign, { ...fingerLocks }, '', detail.source, k.phraseLocks);
+    updateKeepEnabled();
+  }
+
+  async function keepFingering({ plan, notes, phraseLocks }) {
+    if (!currentDetail || !currentPreviewId || !renderer || renderer.getSourceXml() !== (pieceSavedDetail && pieceSavedDetail.source)) return;
+    const id = currentPreviewId, detail = currentDetail, savedSystem = system;
+    const entry = index.find(e => e.id === id);
+    if (!entry) return;
+    const kept = { noteCount: noteCountOfXml(detail.source), notes: Object.keys(plan.assign).map(Number).sort((a, b) => a - b).map(noteIdx => {
+      const a = plan.assign[noteIdx];
+      return { noteIdx, string: a.string, fret: a.fret, finger: a.finger, locked: fingerLocks[noteIdx] != null && fingerLocks[noteIdx] === a.finger };
+    }) };
+    if (phraseLocks && phraseLocks.length) kept.phraseLocks = phraseLocks.map(l => ({ ...l }));
+    const msg = document.getElementById('fbFingerMsg');
+    try {
+      await store.putPieces(savedSystem, [{ entry, detail: { ...detail, fingering: kept } }]);
+      detail.fingering = kept;
+      if (pieceSavedDetail) pieceSavedDetail.fingering = structuredClone(kept);
+      unpushedIds.add(id); render(); updatePushBtn();
+      if (currentPreviewId === id && fbPanel) loadKeptFingering(detail);
+    } catch (e) {
+      if (currentPreviewId === id && msg) msg.textContent = 'Could not keep the fingering: ' + e.message;
+    }
+  }
+
+  // A small popover beside a clicked mark: pick the finger for that note, or clear its lock.
+  let fingerPickerEl = null;
+  function closeFingerPicker() { if (fingerPickerEl) fingerPickerEl.hidden = true; }
+  function openFingerPicker({ measureIndex, midi, beatInBar, x, y }) {
+    const f = fbPanel && fbPanel.marksShown() && fbPanel.getFingering();   // marks left on the sheet by another source do nothing
+    if (!f) return;
+    // The note of that bar and pitch at that place in the bar (ticks); a unison in two voices: the lowest noteIdx.
+    const tick = b => Math.round(b * 48);
+    const hit = f.notes.filter(n => n.measureIndex === measureIndex && n.midi === midi && !n.tieContinue && tick(n.beatInMeasure) === tick(beatInBar))
+      .sort((a, b) => a.noteIdx - b.noteIdx)[0];
+    if (!hit) return;
+    if (!fingerPickerEl) {
+      fingerPickerEl = document.createElement('div');
+      fingerPickerEl.id = 'fingerPicker';
+      fingerPickerEl.hidden = true;
+      document.body.appendChild(fingerPickerEl);
+      document.addEventListener('pointerdown', e => { if (!fingerPickerEl.hidden && !fingerPickerEl.contains(e.target)) closeFingerPicker(); }, true);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFingerPicker(); });
+    }
+    const el = fingerPickerEl;
+    el.innerHTML = '';
+    [0, 1, 2, 3, 4, 'Clear'].forEach(v => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = '' + v;
+      if (v !== 'Clear' && fingerLocks[hit.noteIdx] === v) b.classList.add('on');
+      b.onclick = () => {
+        if (v === 'Clear') delete fingerLocks[hit.noteIdx]; else fingerLocks[hit.noteIdx] = v;
+        closeFingerPicker();
+        fbPanel.setLocks({ ...fingerLocks });
+      };
+      el.appendChild(b);
+    });
+    el.hidden = false;
+    el.style.left = Math.max(4, Math.min(x - el.offsetWidth / 2, window.innerWidth - el.offsetWidth - 4)) + 'px';
+    el.style.top = Math.max(4, Math.min(y + 14, window.innerHeight - el.offsetHeight - 4)) + 'px';
+  }
+
+  // The chord window's bars (and first/last onset) are the selection a phrase lock applies to.
+  function syncFingerSelection() {
+    if (!fbPanel || !renderer) return;
+    const on = document.getElementById('chordWindowChk').checked;
+    const r = on && renderer.getWindowRange && renderer.getWindowRange();
+    fbPanel.setSelection(r ? { fromMeasure: r.fromMeasure, toMeasure: r.toMeasure, fromBeat: r.fromBeat, toBeat: r.toBeat } : null);
   }
 
   // ── Chord window (draggable selection over the staff) ──────────────────────────────────────
@@ -1621,6 +1821,7 @@ Can you hear it?       &gt; ask()"></textarea>
     const r = windowState.measureRange;   // sequential → show printed
     document.getElementById('windowRange').textContent = r ? `(m. ${toPrintedMeasure(r[0])}–${toPrintedMeasure(r[1])})` : '';
     syncWindowPinnedSpace();   // the chips just changed the pinned panel's height
+    syncFingerSelection();
   }
   function renderWindowChips() {
     const host = document.getElementById('windowChords');
@@ -2916,7 +3117,7 @@ Can you hear it?       &gt; ask()"></textarea>
     // (not the full piece) re-show that same measure window on the transposed score instead of showFull.
     const prev = renderer.getShownRange ? renderer.getShownRange() : null;
     const wasSegment = prev && (prev.from > 1 || (prev.total && prev.to < prev.total)) && prev.to >= prev.from;
-    await renderer.loadDetail(currentDetail);
+    await renderer.loadDetail(currentDetail, { decorator: fingeringForSource(src) });
     renderer.applyResponsiveZoom(document.getElementById('osmdPreview').clientWidth || window.innerWidth);
     if (wasSegment) renderer.showSegment([prev.from, prev.to]); else renderer.showFull();
     renderer.setShowChords(document.getElementById('chordChk').checked);
@@ -2951,7 +3152,7 @@ Can you hear it?       &gt; ask()"></textarea>
     const wasSegment = prev && (prev.from > 1 || (prev.total && prev.to < prev.total)) && prev.to >= prev.from;
     if (player) player.stop();
     midiPlaying = false; updateMetro(false);
-    const res = await renderer.loadDetail(currentDetail);
+    const res = await renderer.loadDetail(currentDetail, { decorator: fingeringForSource(newSource) });
     const g = renderer.guessBestKey ? renderer.guessBestKey() : null;
     pieceOriginalPc = g ? g.tonicPc : 0;
     pieceOriginalMode = g ? g.mode : 'major';
@@ -3111,6 +3312,7 @@ Can you hear it?       &gt; ask()"></textarea>
     if (player) player.setInstrument(document.getElementById('instrSel').value);
     document.getElementById('ytUrl').value = (detail.meta && detail.meta.youtube) || '';
     syncDependentControls();
+    loadKeptFingering(detail);
     document.getElementById('guessSec').value = '';
     document.getElementById('guessEndSec').value = '';
     document.getElementById('vocabNote').value = '';
@@ -3514,6 +3716,7 @@ Can you hear it?       &gt; ask()"></textarea>
     syncWindowPinnedSpace();   // mobile: the panel is pinned across the bottom — make room, lift the FAB
     if (!e.target.checked) { windowPicks.clear(); if (renderer) renderer.clearHighlight(); }
     if (renderer) renderer.setChordWindow(e.target.checked);
+    syncFingerSelection();
   };
   // ── Pattern tags ───────────────────────────────────────────────────────────────────────────
   let activeTagName = '';   // the tag clicked notes paint into; mirrored in the combobox input
@@ -4355,7 +4558,7 @@ Can you hear it?       &gt; ask()"></textarea>
   document.getElementById('phrasePanel').addEventListener('toggle', (e) => {
     const open = e.target.open;
     if (open) { document.getElementById('tagPanel').open = false; document.getElementById('rhythmPanel').open = false; }
-    if (open) { renderPhraseUI(); if (fbPanel) fbPanel.setSource('phrases'); }   // point the fretboard at phrases
+    if (open) { renderPhraseUI(); if (fbPanel && fbPanel.getSource() !== 'fingering') fbPanel.setSource('phrases'); }   // point the fretboard at phrases (a fingering stays: its marks are on the sheet)
     updatePatternControls();
   });
   document.getElementById('addPhraseBtn').onclick = () => {
@@ -6824,16 +7027,17 @@ Can you hear it?       &gt; ask()"></textarea>
       };
     });
   }
-  function buildNoteButtons() {
-    const box = document.getElementById('noteButtons');
-    const append = (tok) => { const t = document.getElementById('melodyTokens'); t.value = (t.value ? t.value + ' ' : '') + tok; };
-    [...NOTE_NAMES, '.'].forEach(tok => {
+  // Note buttons that type into a text box: the melody box also gets '.' (any note); the Notes box does not.
+  function buildNoteButtons(boxId = 'noteButtons', inputId = 'melodyTokens', withRest = true) {
+    const box = document.getElementById(boxId);
+    const append = (tok) => { const t = document.getElementById(inputId); t.value = (t.value ? t.value + ' ' : '') + tok; };
+    [...NOTE_NAMES, ...(withRest ? ['.'] : [])].forEach(tok => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = tok; b.onclick = () => append(tok);
       box.appendChild(b);
     });
     const clr = document.createElement('button');
-    clr.type = 'button'; clr.textContent = 'clear'; clr.onclick = () => { document.getElementById('melodyTokens').value = ''; };
+    clr.type = 'button'; clr.textContent = 'clear'; clr.onclick = () => { document.getElementById(inputId).value = ''; };
     box.appendChild(clr);
   }
   function currentMode() {
@@ -6852,6 +7056,14 @@ Can you hear it?       &gt; ask()"></textarea>
         max_results: maxResultsVal(),
       });
     }
+    if (currentMode() === 'notes') {
+      return buildNotesQuery(document.getElementById('notesTokens').value.trim().split(/[\s,]+/).filter(Boolean), {
+        together: document.getElementById('notesBeat').checked ? 'beat' : 'sounding',
+        exact: document.getElementById('notesExact').checked,
+        any_key: document.getElementById('notesAnyKey').checked,
+        max_results: maxResultsVal(),
+      });
+    }
     const tokens = document.getElementById('melodyTokens').value.trim().split(/\s+/).filter(Boolean);
     return buildMelodyQuery(tokens, {
       search_by_interval: document.getElementById('byInterval').checked,
@@ -6864,10 +7076,10 @@ Can you hear it?       &gt; ask()"></textarea>
     if (!results.length) { box.innerHTML = '<em>No matches.</em>'; return; }
     box.innerHTML = '';
     results.forEach(r => {
-      const title = (index.find(e => e.id === r.pieceId) || {}).title || r.pieceId;
+      const entry = index.find(e => e.id === r.pieceId) || {};
       const row = document.createElement('div');
       row.className = 'resultRow';
-      row.innerHTML = `<strong>${title}</strong><br><small>${matchSummary(r)}</small>`;
+      row.innerHTML = `<strong>${esc(entry.title || r.pieceId)}</strong> ${keyBadgeHtml(entry)}<br><small>${matchSummary(r)}</small>`;
       row.onclick = () => openResult(r);
       box.appendChild(row);
     });
@@ -6886,6 +7098,10 @@ Can you hear it?       &gt; ask()"></textarea>
       // the notes that formed that chord at its own measure(s), letting the user verify the match.
       const m = result.match;
       if (m.kind === 'chord' && (m.symbols || []).length) renderMatchedChords(m, mr);
+      if (m.kind === 'notes') {
+        document.getElementById('previewMsg').textContent = `Matched notes · measures ${toPrintedMeasure(mr[0])}–${toPrintedMeasure(mr[1])}`;
+        if (renderer) renderer.highlightNoteGroup(m.notes, mr, m.qpb);
+      }
     }
   }
   // Render "Matched: [chip] [chip] … · measures X–Y" into previewMsg. Each chip highlights the notes
@@ -7100,6 +7316,7 @@ Can you hear it?       &gt; ask()"></textarea>
     radio.onchange = () => {
       document.getElementById('chordMode').style.display = currentMode() === 'chord' ? '' : 'none';
       document.getElementById('melodyMode').style.display = currentMode() === 'melody' ? '' : 'none';
+      document.getElementById('notesMode').style.display = currentMode() === 'notes' ? '' : 'none';
     };
   });
   document.getElementById('addChipBtn').onclick = addChip;
@@ -7110,11 +7327,14 @@ Can you hear it?       &gt; ask()"></textarea>
     try { results = runQuery(query, filterByTags(index, tagFilter)); }
     catch (e) { document.getElementById('searchMsg').textContent = 'Invalid query: ' + e.message; return; }
     const tagNote = tagFilter.size ? ` (tags: ${[...tagFilter].join(', ')})` : '';
-    document.getElementById('searchMsg').textContent = `${results.length} match${results.length === 1 ? '' : 'es'}${tagNote}`;
+    // Pieces indexed before the note timeline existed cannot be searched by notes until they are rebuilt.
+    const skipNote = results.skipped ? ` · ${results.skipped} piece${results.skipped === 1 ? ' is' : 's are'} not searched yet: press Rebuild in Manage library with nothing ticked` : '';
+    document.getElementById('searchMsg').textContent = `${results.length} match${results.length === 1 ? '' : 'es'}${tagNote}${skipNote}`;
     renderResults(results);
   };
   addChip();            // start with one chord chip
   buildNoteButtons();   // populate the melody note-picker
+  buildNoteButtons('notesNoteButtons', 'notesTokens', false);   // …and the Notes one
 
   // ===== Weekly practice log (local-only) =====
   function savePractice() {
