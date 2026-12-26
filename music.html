@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Sequence Search</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="/github-utils.js?v=fe2694b370"></script>
+    <script src="/github-utils.js?v=1c36fc9270"></script>
     <script src="/vendor/opensheetmusicdisplay.min.js"></script>
     <script src="/vendor/tone.js"></script>
     <script>
@@ -17,8 +17,8 @@
         document.documentElement.dataset.theme = t;
       })();
     </script>
-    <link rel="stylesheet" href="/music.css?v=fe2694b370">
-<link rel="stylesheet" href="/practice-overview.css?v=fe2694b370">
+    <link rel="stylesheet" href="/music.css?v=1c36fc9270">
+<link rel="stylesheet" href="/practice-overview.css?v=1c36fc9270">
     <script src="https://www.youtube.com/iframe_api"></script>
     <style>
         body {
@@ -170,6 +170,7 @@
         #transport, #playbackBar .pb-menus, #playbackBar .pb-right { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
         #playbackBar #transport > * { margin: 0; }
         .pb-right { display: inline-flex; gap: .4rem; align-items: center; }   /* zoom and Fullscreen */
+        #phonePinBar { display: none; }   /* phones only */
         #playbackBar .pb-right { margin-left: auto; flex-wrap: nowrap; }
         #playMenu { width: max-content; max-width: min(27rem, 92vw); }
         #playMenu .pm-row { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin: .3rem 0; }
@@ -215,7 +216,7 @@
           #topBar .tb-spacer { display: none; }
           #appLayout, #appLayout.left-collapsed { display: block; }
           /* The playback bar scrolls with the sheet: it wraps onto several rows here, so pinning it would leave no room
-             for the score. Play stays within reach through the floating button, and the piece header (below) stays pinned.
+             for the score. Play, Pause, zoom, Fullscreen and Close sit in the pinned row (#phonePinBar, below).
              The Playback menu spans the bar, so it never runs off the side of the screen. */
           #playbackBar { position: relative; top: auto; z-index: auto; }
           #playbackBar .play-wrap { position: static; }
@@ -269,16 +270,43 @@
         #tagFilterBar { margin: .3rem 0; }
         #tagFilterBar:empty, #keyFilterBar:empty { display: none; }
         .lib-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; padding: 2px 0; border-bottom: 1px solid var(--bd-ddd); }
-        .lib-main { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 6px; cursor: pointer; }
-        .lib-title { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+        .lib-main, .lib-view { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; cursor: pointer; }
+        .lib-title { flex: 0 1 auto; min-width: 0; max-width: calc(100% - 2em); overflow-wrap: anywhere; }
         .lib-row .key-badge { flex: none; }
-        .lib-row button { flex: none; padding: 1px 6px; line-height: 1.3; }
-        .lib-unpushed { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg-c00); font-weight: 600; font-size: .85em; }
+        .lib-row button { flex: none; padding: 1px 3px; line-height: 1.3; }
+        .lib-unpushed { flex: none; width: 4.2em; line-height: 1.1; text-align: center; color: var(--fg-c00); font-weight: 600; font-size: .75em; }
         .lib-pending { color: var(--fg-a06000); }
         .lib-tags { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px; padding-left: 1.6em; }
-        .tagPill { border: 1px solid var(--bd-bbb); border-radius: 10px; padding: 0 8px; font-size: .8em; background: var(--bg-fff); color: inherit; cursor: pointer; }
+        .tagPill, .tagLabel { border: 1px solid var(--bd-bbb); border-radius: 10px; padding: 0 8px; font-size: .8em; background: var(--bg-fff); color: inherit; cursor: pointer; }
         .pieceTags { flex-basis: 100%; box-sizing: border-box; font-size: .85em; margin-left: 1.6em; max-width: calc(100% - 1.6em); }
         .pieceTags[hidden] { display: none; }
+        .lib-folderhead { display: flex; align-items: center; gap: 4px; padding: 2px 0; border-bottom: 1px solid var(--bd-ddd); }
+        .lib-folderhead.current { background: var(--bg-e8f0ff); }
+        .folderToggle { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 1px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+        .folderToggle::before { content: "▸"; flex: none; width: 1em; text-align: center; }
+        .folderToggle[aria-expanded="true"]::before { content: "▾"; }
+        .lib-foldername { min-width: 0; overflow-wrap: anywhere; }
+        .lib-foldercount { flex: none; font-weight: 400; font-size: .85em; color: var(--fg-777); }
+        .folderRename { flex: none; padding: 1px 6px; line-height: 1.3; }
+        .lib-folderbody { padding-left: .9em; }
+        #currentFolderChip { min-width: 0; max-width: 100%; font-size: .85em; overflow-wrap: anywhere; }
+        .lib-picker { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0; }
+        .lib-picker input { flex: 1 1 10em; min-width: 0; padding: 3px 6px; border: 1px solid var(--bd-ccc); border-radius: 5px; }
+        #libEditBtn[aria-pressed="true"] { background: var(--bg-dbe7ff); border-color: var(--bd-1565c0); color: var(--fg-1565c0); }
+        /* A library row has two title lines: the label that ticks the piece (edit mode) and the button that opens it (read mode). */
+        .lib-view { cursor: default; }
+        .lib-row .lib-open { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow-wrap: anywhere; border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+        /* Read mode shows the library without the controls that change it. A tag is then a plain label. */
+        .lib-view, .tagLabel { display: none; }
+        #managerSection.lib-read .lib-view { display: flex; }
+        #managerSection.lib-read .lib-row:not(.lib-pending) > .lib-main { display: none; }
+        #managerSection.lib-read .lib-pending > .lib-main { cursor: default; }
+        #managerSection.lib-read :is(.sel, #addXmlBtn, #addTextBtn, #rebuildBtn, #moveTickedBtn, #currentFolderChip, #textInput,
+          .previewBtn, .pieceTagsBtn, .pieceMove, .pieceSplit, .pieceDel, .pieceRevert, .folderRename, .pieceTags, .lib-picker,
+          button.tagPill) { display: none !important; }
+        #managerSection.lib-read .tagLabel { display: inline; }
+        #managerSection.lib-read .lib-tags { padding-left: 0; }
+        #managerSection.lib-read .lib-folderhead.current { background: none; }
 
         /* Native fullscreen (#previewFullscreenBtn): give the pane a solid background and let it
            scroll, since the fullscreen element otherwise renders on a black, non-scrolling backdrop. */
@@ -326,14 +354,21 @@
           /* The score can be wider than the screen; let it scroll horizontally on its own so the
              page body never has to. */
           #osmdPreview { overflow-x: auto; }
-          /* Keep the piece header (title, Close) reachable at the top while scrolling the score. */
-          #musicPreview > div:first-child {
+          /* One row that stays at the top while the piece scrolls. It reaches over the preview's 1rem padding, so
+             nothing shows above or beside it. */
+          #phonePinBar {
+            display: flex;
+            align-items: center;
+            gap: .3rem;
             position: sticky;
-            top: 0;
+            top: -1rem;
+            margin: -1rem -1rem .4rem;
+            padding: .4rem .5rem;
             background: var(--bg-fff);
-            padding-bottom: .4rem;
-            z-index: 1;
+            border-bottom: 1px solid var(--bd-ddd);
+            z-index: 90;
           }
+          #phonePinBar .pb-right { margin-left: auto; gap: .3rem; }
           /* Chord window: pin its controls to the bottom of the screen. Dragging the window means
              scrolling down the score, and the nudge buttons / chord chips / Capture sat back up at the
              top — so every adjustment cost a scroll up and back. `fixed`, not `sticky`: sticky only
@@ -817,13 +852,16 @@
   <div id="practiceList"></div>
   </div>
 </details>
-<details id="managerSection">
+<details id="managerSection" class="lib-read">
   <summary>Manage library (add / rebuild / push pieces)</summary>
   <div class="controls">
+    <button id="libEditBtn" type="button" aria-pressed="false" aria-label="Edit the library" title="Show the controls that change the library">✎ Edit</button>
     <button id="addXmlBtn" title="Add MusicXML files to the library" aria-label="Add MusicXML files">+ MusicXML</button>
     <input type="file" id="xmlFile" accept=".xml,.musicxml,application/xml,text/xml" style="display:none" multiple>
     <button id="addTextBtn" title="Add a piece written as note-text" aria-label="Add a piece as note-text">+ note-text</button>
+    <span id="currentFolderChip" hidden><span></span> <button type="button">✕</button></span>
     <button id="rebuildBtn" title="Rebuild the selected and new pieces (local)" aria-label="Rebuild the selected and new pieces">⟳ Rebuild</button>
+    <button id="moveTickedBtn" title="Move the ticked pieces to a folder" style="display:none"></button>
     <button id="retryBtn" style="display:none"></button>
     <span id="status"></span>
   </div>
@@ -895,6 +933,7 @@
 </aside>
 <div id="pieceArea">
 <div id="musicPreview" style="display:none;border-top:1px solid var(--bd-ddd);padding-top:1rem">
+  <div id="phonePinBar"></div>
   <div id="pieceHeader" style="margin-bottom:.5rem" class="previewControls">
     <div><strong id="previewTitle"></strong> <button type="button" id="pieceKeyBadge" class="key-badge" style="display:none" aria-controls="pieceKeyPanel"></button></div>
     <details id="pieceKeyPanel" class="note-panel">
@@ -1518,45 +1557,46 @@ Can you hear it?       &gt; ask()"></textarea>
 <button id="fabPlay" title="Play / pause" aria-label="Play or pause"><span id="fabIcon">▶</span><span id="fabTag" hidden></span></button>
 
 <script type="module">
-  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, idsNeedingNoteTimeline, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=fe2694b370';
-  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle, numberUnnumberedBars } from './music-split.js?v=fe2694b370';
-  import { runQuery } from './music-query.js?v=fe2694b370';
-  import { createMenu } from './music-menu.js?v=fe2694b370';
-  import { openModal } from './music-modal.js?v=fe2694b370';
-  import { initPracticeTimer } from './music-timer.js?v=fe2694b370';
-  import { createDrawer } from './music-drawer.js?v=fe2694b370';
+  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, idsNeedingNoteTimeline, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=1c36fc9270';
+  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle, numberUnnumberedBars } from './music-split.js?v=1c36fc9270';
+  import { runQuery } from './music-query.js?v=1c36fc9270';
+  import { createMenu } from './music-menu.js?v=1c36fc9270';
+  import { openModal } from './music-modal.js?v=1c36fc9270';
+  import { initPracticeTimer } from './music-timer.js?v=1c36fc9270';
+  import { createDrawer } from './music-drawer.js?v=1c36fc9270';
   import { createMusicRenderer, resolveMatchMeasures, collapsedChordSpans, groupsInsideBars, formatMeasureRanges,
     parseBarRange, renderAlignedSegments, clampSheetZoom, stepSheetZoom, readSheetZoom, writeSheetZoom, wheelZoomSteps,
-    SHEET_ZOOM_MIN, SHEET_ZOOM_MAX, SHEET_ZOOM_KEY } from './music-render.js?v=fe2694b370';
-  import { init as initFretboard } from './fretboard-panel.js?v=fe2694b370';
-  import { noteCountOfXml } from './fingering-notes.js?v=fe2694b370';
-  import { chordDisplayName } from './music-chords.js?v=fe2694b370';
+    SHEET_ZOOM_MIN, SHEET_ZOOM_MAX, SHEET_ZOOM_KEY } from './music-render.js?v=1c36fc9270';
+  import { init as initFretboard } from './fretboard-panel.js?v=1c36fc9270';
+  import { noteCountOfXml } from './fingering-notes.js?v=1c36fc9270';
+  import { chordDisplayName } from './music-chords.js?v=1c36fc9270';
   import { parseScript, describeStep, tempoForPass, COMMANDS, renameTagInScript, renamePhraseInScript,
-    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=fe2694b370';
-  import { safeHtml } from './music-richtext.js?v=fe2694b370';
-  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=fe2694b370';
-  import { savePieceKeyOverride } from './music-piece-key.js?v=fe2694b370';
-  import { buildChordQuery, buildMelodyQuery, buildNotesQuery, matchSummary } from './music-search-ui.js?v=fe2694b370';
-  import { createMusicStore } from './music-local-store.js?v=fe2694b370';
-  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=fe2694b370';
-  import { overviewModel, fromMusicEntries, musicWeekAt, renderOverview } from './practice-overview.js?v=fe2694b370';
-  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=fe2694b370';
-  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=fe2694b370';
-  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=fe2694b370';
+    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=1c36fc9270';
+  import { safeHtml } from './music-richtext.js?v=1c36fc9270';
+  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=1c36fc9270';
+  import { savePieceKeyOverride } from './music-piece-key.js?v=1c36fc9270';
+  import { buildChordQuery, buildMelodyQuery, buildNotesQuery, matchSummary } from './music-search-ui.js?v=1c36fc9270';
+  import { createMusicStore } from './music-local-store.js?v=1c36fc9270';
+  import { normalizeFolder, buildFolderTree, renameFolder, folderPaths } from './music-folders.js?v=1c36fc9270';
+  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=1c36fc9270';
+  import { overviewModel, fromMusicEntries, musicWeekAt, renderOverview } from './practice-overview.js?v=1c36fc9270';
+  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=1c36fc9270';
+  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=1c36fc9270';
+  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=1c36fc9270';
   import { buildSnapshot, buildVocabEntry, upsertVocab, uniqueVocabId, loadVocab, loadRemoteVocab, groupVocabByCategory,
-    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=fe2694b370';
+    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=1c36fc9270';
   import { addTag as addTagReg, removeTag as removeTagReg, mergeRegistry,
-    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=fe2694b370';
-  import { renameTagInPhrases } from './music-phrase.js?v=fe2694b370';
-  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=fe2694b370';
-  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=fe2694b370';
-  import { generateCounterLines } from './music-counterpoint.js?v=fe2694b370';
-  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=fe2694b370';
-  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=fe2694b370';
-  import { splitSingleVoice } from './music-voice-split.js?v=fe2694b370';
-  import { encodeMusicXml, midiToName } from './music-encoding.js?v=fe2694b370';
-  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=fe2694b370';
-  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=fe2694b370';
+    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=1c36fc9270';
+  import { renameTagInPhrases } from './music-phrase.js?v=1c36fc9270';
+  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=1c36fc9270';
+  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=1c36fc9270';
+  import { generateCounterLines } from './music-counterpoint.js?v=1c36fc9270';
+  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=1c36fc9270';
+  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=1c36fc9270';
+  import { splitSingleVoice } from './music-voice-split.js?v=1c36fc9270';
+  import { encodeMusicXml, midiToName } from './music-encoding.js?v=1c36fc9270';
+  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=1c36fc9270';
+  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=1c36fc9270';
 
   const system = getSystemFromUrl().name;
   document.getElementById('systemLabel').textContent = system;
@@ -1575,7 +1615,41 @@ Can you hear it?       &gt; ask()"></textarea>
   let practiceDraft = [];        // custom fields being composed in the form: [{name,value,status}]
   let practiceEditId = null;     // id of the entry currently loaded into the form (null = new)
   const store = createMusicStore();
-  const pending = [];  // newly added pieces not yet pushed: {id,title,format,source,key}
+  const pending = [];  // newly added pieces not yet pushed: {id,title,format,source,key,folder?}
+  // Library folders. Which ones are open is kept on this device. The current one (new pieces go into it) lasts for this
+  // visit only.
+  const OPEN_FOLDERS_KEY = 'cupitor:music:libOpenFolders';
+  try { window.localStorage.removeItem('cupitor:music:libCurrentFolder'); } catch (_) {}   // no longer stored
+  const readPref = (key) => { try { return window.localStorage.getItem(key); } catch (_) { return null; } };
+  const writePref = (key, value) => {
+    try { if (value) window.localStorage.setItem(key, value); else window.localStorage.removeItem(key); } catch (_) {}
+  };
+  let openFolders = new Set();
+  try { openFolders = new Set(JSON.parse(readPref(OPEN_FOLDERS_KEY)) || []); } catch (_) {}
+  let currentFolder = '';
+  function saveOpenFolders() { writePref(OPEN_FOLDERS_KEY, JSON.stringify([...openFolders])); }
+  // Also keeps the "Adding to" chip and the highlighted header in step, without redrawing the list.
+  function setCurrentFolder(path) {
+    currentFolder = path;
+    const chip = document.getElementById('currentFolderChip');
+    chip.hidden = !path;
+    chip.firstElementChild.textContent = path ? `Adding to: ${path}` : '';
+    chip.querySelector('button').setAttribute('aria-label', `Stop adding to folder ${path}`);
+    document.querySelectorAll('#pieceList .folderToggle').forEach(b => b.parentElement.classList.toggle('current', b.dataset.path === path));
+  }
+  document.querySelector('#currentFolderChip button').onclick = () => {
+    setCurrentFolder('');
+    document.getElementById('addTextBtn').focus();   // the chip is gone, so focus moves to its neighbour
+  };
+  // Opens a folder and every folder above it.
+  function openFolder(path) {
+    path.split('/').filter(Boolean).forEach((_, i, names) => openFolders.add(names.slice(0, i + 1).join('/')));
+    saveOpenFolders();
+  }
+  function addPending(piece) {
+    if (currentFolder) { piece.folder = currentFolder; openFolder(currentFolder); }
+    pending.push(piece);
+  }
 
   // Pattern-tag registry: the GLOBAL list of tags [{name,color}], shared across all pieces and
   // synced via a pushed tags.json (like vocab.json). Per-piece note assignments live in each
@@ -1696,33 +1770,162 @@ Can you hear it?       &gt; ask()"></textarea>
   const matchesName = (e) => !nameFilter
     || String(e.title || '').toLowerCase().includes(nameFilter)
     || String(e.id || '').toLowerCase().includes(nameFilter);
+  const isFiltering = () => !!(nameFilter || keyFilter || tagFilter.size);
+  function pieceRowHtml(e) {
+    const tags = e.tags || [];
+    const name = esc(e.title || e.id);
+    return `<div class="lib-row"><label class="lib-main"><input type="checkbox" class="sel" data-id="${e.id}" aria-label="${name}">`
+      + `<span class="lib-title" title="${name}">${name}</span>${keyBadgeHtml(e)}</label>`
+      + `<div class="lib-view"><button type="button" class="lib-open" data-id="${e.id}" title="${name}" aria-label="${name}">${name}</button>${keyBadgeHtml(e)}</div>`
+      + `<button class="previewBtn" data-id="${e.id}" title="Preview" aria-label="Preview ${name}">▶</button>`
+      + `<button class="pieceTagsBtn" data-id="${e.id}" title="Edit tags" aria-label="Edit tags of ${name}">🏷</button>`
+      + `<button class="pieceMove" data-id="${e.id}" title="Move to folder" aria-label="Move ${name} to a folder">📁</button>`
+      + `${e.pieceCount > 1 ? `<button class="pieceSplit" data-id="${e.id}" title="Split into ${e.pieceCount} separate pieces" aria-label="Split ${name} into ${e.pieceCount} separate pieces">✂️</button>` : ''}`
+      + `<button class="pieceDel" data-id="${e.id}" title="Delete piece + its vocab" aria-label="Delete ${name} and its vocab">🗑</button>`
+      + `${unpushedIds.has(e.id) ? `<span class="lib-unpushed">● not pushed</span><button class="pieceRevert" data-id="${e.id}" title="Discard the local edits to this piece and go back to the published version" aria-label="Revert ${name} to the published version">↩</button>` : ''}`
+      + (tags.length ? `<div class="lib-tags">${tags.map(t => `<button class="tagPill" data-id="${e.id}" title="Edit tags" aria-label="Edit tags: ${esc(t)}">${esc(t)}</button><span class="tagLabel">${esc(t)}</span>`).join('')}</div>` : '')
+      + `<input class="pieceTags" data-id="${e.id}" value="${esc(tags.join(', '))}" placeholder="tags, comma separated" aria-label="Tags of ${name}" hidden></div>`;
+  }
+  function pendingRowHtml(p) {
+    return `<div class="lib-row lib-pending"><label class="lib-main"><input type="checkbox" class="sel" data-id="${p.id}" checked disabled>`
+      + `<span class="lib-title" title="${esc(p.title)}">${esc(p.title)}</span></label><small style="flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">(new — Push to publish)</small></div>`;
+  }
+  // The folders of a tree node, then its pieces. A filter shows every folder it lists as open.
+  function folderTreeHtml(node) {
+    const folders = node.folders.map(f => {
+      const open = isFiltering() || openFolders.has(f.path);
+      return `<div class="lib-folder"><div class="lib-folderhead${f.path === currentFolder ? ' current' : ''}">`
+        + `<button class="folderToggle" data-path="${esc(f.path)}" aria-expanded="${open}"><span class="lib-foldername">${esc(f.name)}</span><span class="lib-foldercount">${f.count}</span></button>`
+        + `<button class="folderRename" data-path="${esc(f.path)}" title="Rename folder" aria-label="Rename folder ${esc(f.path)}">✎</button></div>`
+        + `<div class="lib-folderbody"${open ? '' : ' hidden'}>${folderTreeHtml(f)}</div></div>`;
+    });
+    return folders.join('') + node.pieces.map(e => pending.includes(e) ? pendingRowHtml(e) : pieceRowHtml(e)).join('');
+  }
   function render() {
-    const rows = [];
+    if (currentFolder && !folderPaths([...index, ...pending]).includes(currentFolder)) setCurrentFolder('');
     const shown = filterByTags(index, tagFilter)
       .filter(e => !keyFilter || e.guessedKey === keyFilter)
       .filter(matchesName);
-    shown.forEach(e => {
-      const tags = e.tags || [];
-      const name = esc(e.title || e.id);
-      rows.push(`<div class="lib-row"><label class="lib-main"><input type="checkbox" class="sel" data-id="${e.id}">`
-        + `<span class="lib-title" title="${name}">${name}</span>${keyBadgeHtml(e)}</label>`
-        + `<button class="previewBtn" data-id="${e.id}" title="Preview" aria-label="Preview ${name}">▶</button>`
-        + `<button class="pieceTagsBtn" data-id="${e.id}" title="Edit tags" aria-label="Edit tags of ${name}">🏷</button>`
-        + `${e.pieceCount > 1 ? `<button class="pieceSplit" data-id="${e.id}" title="Split into ${e.pieceCount} separate pieces" aria-label="Split ${name} into ${e.pieceCount} separate pieces">✂️</button>` : ''}`
-        + `<button class="pieceDel" data-id="${e.id}" title="Delete piece + its vocab" aria-label="Delete ${name} and its vocab">🗑</button>`
-        + `${unpushedIds.has(e.id) ? `<span class="lib-unpushed">● not pushed</span><button class="pieceRevert" data-id="${e.id}" title="Discard the local edits to this piece and go back to the published version" aria-label="Revert ${name} to the published version">↩</button>` : ''}`
-        + (tags.length ? `<div class="lib-tags">${tags.map(t => `<button class="tagPill" data-id="${e.id}" title="Edit tags" aria-label="Edit tags: ${esc(t)}">${esc(t)}</button>`).join('')}</div>` : '')
-        + `<input class="pieceTags" data-id="${e.id}" value="${esc(tags.join(', '))}" placeholder="tags, comma separated" aria-label="Tags of ${name}" hidden></div>`);
-    });
-    pending.forEach(p => rows.push(
-      `<div class="lib-row lib-pending"><label class="lib-main"><input type="checkbox" class="sel" data-id="${p.id}" checked disabled>`
-      + `<span class="lib-title" title="${esc(p.title)}">${esc(p.title)}</span></label><small style="flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">(new — Push to publish)</small></div>`));
-    document.getElementById('pieceList').innerHTML = rows.join('') || '<em>No pieces match.</em>';
+    document.getElementById('pieceList').innerHTML = folderTreeHtml(buildFolderTree([...shown, ...pending])) || '<em>No pieces match.</em>';
     const count = document.getElementById('nameFilterCount');
     if (count) count.textContent = nameFilter ? `${shown.length} of ${index.length}` : '';
+    updateMoveTicked();
     renderTagFilter();
     renderKeyFilter();
   }
+  function updateMoveTicked() {
+    const n = document.querySelectorAll('#pieceList .sel:checked').length;
+    const btn = document.getElementById('moveTickedBtn');
+    btn.style.display = n ? '' : 'none';
+    btn.textContent = `📁 Move ticked (${n})`;
+  }
+  let noteTextKept = false;   // the note-text box holds text from before the last switch to read mode
+  // The Library starts in read mode; edit mode shows the controls that change it. The mode is kept on this device.
+  const EDIT_MODE_KEY = 'cupitor:music:libEditMode';
+  const isReading = () => document.getElementById('managerSection').classList.contains('lib-read');
+  function setEditMode(on) {
+    document.getElementById('managerSection').classList.toggle('lib-read', !on);
+    document.getElementById('libEditBtn').setAttribute('aria-pressed', String(on));
+  }
+  // Closes the tag box, folder picker and note-text box without saving. The note-text box keeps its text.
+  function cancelLibraryEditors() {
+    document.querySelectorAll('#managerSection .lib-picker').forEach(f => f.remove());
+    document.querySelectorAll('#pieceList .pieceTags:not([hidden])').forEach(b => { b.value = b.defaultValue; b.hidden = true; });
+    const noteText = document.getElementById('textInput');
+    noteTextKept = !!noteText.value.trim();
+    noteText.style.display = 'none';
+  }
+  // Pressing the toggle leaves the focus in a tag or note-text box, so the box does not commit on blur.
+  document.getElementById('libEditBtn').onmousedown = (ev) => {
+    if (document.activeElement && document.activeElement.matches('.pieceTags, #textInput')) ev.preventDefault();
+  };
+  document.getElementById('libEditBtn').onclick = () => {
+    const on = isReading();
+    if (!on) cancelLibraryEditors();
+    setEditMode(on);
+    writePref(EDIT_MODE_KEY, on ? '1' : '');
+    if (on && noteTextKept) document.getElementById('textInput').style.display = 'block';
+    document.getElementById('libEditBtn').focus();
+  };
+  setEditMode(readPref(EDIT_MODE_KEY) === '1');
+  // A click on a folder header opens or closes it, and in edit mode makes it current. The body is only hidden, so ticks stay.
+  function toggleFolder(button) {
+    const path = button.dataset.path;
+    if (!isReading()) setCurrentFolder(path);
+    if (isFiltering()) return;   // a filter holds every folder open
+    const open = !openFolders.has(path);
+    if (open) openFolders.add(path); else openFolders.delete(path);
+    saveOpenFolders();
+    button.setAttribute('aria-expanded', String(open));
+    button.closest('.lib-folder').querySelector(':scope > .lib-folderbody').hidden = !open;   // a picker may sit between
+  }
+  // The inline folder box: pick a folder or type a path. Enter or OK saves, Escape or Cancel leaves things as they are.
+  function openFolderPicker({ place, opener, label, value = '', onSave }) {
+    document.querySelectorAll('.lib-picker').forEach(f => f.remove());
+    const form = document.createElement('form');
+    form.className = 'lib-picker';
+    form.innerHTML = `<input list="libFolderList" aria-label="${esc(label)}" placeholder="Folder/Subfolder, empty = top" autocomplete="off">`
+      + `<datalist id="libFolderList">${folderPaths([...index, ...pending]).map(f => `<option value="${esc(f)}"></option>`).join('')}</datalist>`
+      + '<button type="submit">OK</button><button type="button" class="pickerCancel">Cancel</button>';
+    const input = form.querySelector('input');
+    input.value = value;
+    const cancel = () => { form.remove(); opener.focus(); };
+    form.querySelector('.pickerCancel').onclick = cancel;
+    form.onkeydown = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); cancel(); } };
+    form.onsubmit = async (ev) => {
+      ev.preventDefault();
+      form.querySelector('[type="submit"]').disabled = true;
+      await onSave(normalizeFolder(input.value));
+      form.remove();
+    };
+    place(form);
+    input.focus(); input.select();
+  }
+  // Puts library entries and pending pieces into folders ([{ item, folder }]). A moved entry is a local edit, like its
+  // tags: it stands and can be pushed even when this device cannot save it, and the status line says so.
+  async function fileInto(moves) {
+    const records = [];
+    let saveError = null;
+    const failed = (e) => { saveError = e; return null; };
+    for (const { item, folder } of moves) {
+      if (normalizeFolder(item.folder) === folder) continue;
+      if (folder) item.folder = folder; else delete item.folder;
+      if (!pending.includes(item)) records.push({ entry: item, detail: await store.getDetail(system, item.id).catch(failed) });
+    }
+    if (records.length) {
+      await store.putPieces(system, records).catch(failed);
+      records.forEach(r => unpushedIds.add(r.entry.id));
+    }
+    render(); updatePushBtn();
+    if (!records.length) return;
+    setStatus(saveError
+      ? `Moved ${records.length} piece(s), but the change could not be saved on this device: ${saveError.message}. Click "Push changes" to publish it.`
+      : `Moved ${records.length} piece(s) — click "Push changes" to publish.`);
+  }
+  function movePieces(items, folder) {
+    openFolder(folder);
+    return fileInto(items.map(item => ({ item, folder })));
+  }
+  function renameLibraryFolder(from, to) {
+    const moves = [index, pending].flatMap(list => {
+      const byId = new Map(list.map(item => [item.id, item]));
+      return renameFolder(list, from, to).map(({ id, folder }) => ({ item: byId.get(id), folder }));
+    });
+    const renamed = (p) => p === from || p.startsWith(`${from}/`) ? normalizeFolder(to + p.slice(from.length)) : p;
+    openFolders = new Set([...openFolders].map(renamed).filter(Boolean));
+    openFolder(to.split('/').slice(0, -1).join('/'));
+    setCurrentFolder(renamed(currentFolder));
+    return fileInto(moves);
+  }
+  document.getElementById('moveTickedBtn').onclick = (ev) => {
+    const btn = ev.currentTarget;
+    openFolderPicker({ opener: btn, label: 'Folder for the ticked pieces', place: form => btn.parentElement.after(form),
+      onSave: folder => {
+        const ids = new Set([...document.querySelectorAll('#pieceList .lib-row:not(.lib-pending) .sel:checked')].map(c => c.dataset.id));
+        return movePieces([...index.filter(e => ids.has(e.id)), ...pending], folder);   // pending rows are always ticked
+      } });
+  };
+  document.getElementById('pieceList').addEventListener('change', (ev) => { if (ev.target.closest('.sel')) updateMoveTicked(); });
   document.getElementById('nameFilter').addEventListener('input', (e) => {
     nameFilter = e.target.value.trim().toLowerCase();
     render();
@@ -1746,7 +1949,7 @@ Can you hear it?       &gt; ask()"></textarea>
       if (split && split.pieces.length > 1) {
         await openSplitDialog(split, defPrefix);   // pushes the chosen pieces into `pending`
       } else {
-        pending.push({ id: base, title: base, format: 'musicxml', source });
+        addPending({ id: base, title: base, format: 'musicxml', source });
       }
     }
     render();
@@ -1754,11 +1957,21 @@ Can you hear it?       &gt; ask()"></textarea>
   document.getElementById('addTextBtn').onclick = () => {
     const ta = document.getElementById('textInput'); ta.style.display = 'block'; ta.focus();
   };
-  document.getElementById('textInput').onchange = (ev) => {
-    const text = ev.target.value.trim(); if (!text) return;
+  // Adds what is in the note-text box as a new piece. Read mode adds nothing.
+  function addNoteText() {
+    const box = document.getElementById('textInput');
+    if (isReading()) return;
+    noteTextKept = false;
+    const text = box.value.trim(); if (!text) return;
     const title = text.split('\n')[0].slice(0, 60);
-    pending.push({ id: idFromName(title), title, format: 'note-text', source: text, key: 'C' });
-    ev.target.value = ''; ev.target.style.display = 'none'; render();
+    addPending({ id: idFromName(title), title, format: 'note-text', source: text, key: 'C' });
+    box.value = ''; box.style.display = 'none'; render();
+  }
+  document.getElementById('textInput').onchange = addNoteText;
+  // Text kept from an earlier visit to edit mode raises no change event until it is edited, so leaving the box adds it.
+  // A blur with the box still focused is the window losing focus.
+  document.getElementById('textInput').onblur = (ev) => {
+    if (noteTextKept && document.activeElement !== ev.target) addNoteText();
   };
 
   document.getElementById('rebuildBtn').onclick = async () => {
@@ -3200,12 +3413,17 @@ Can you hear it?       &gt; ask()"></textarea>
   let currentPreviewId = null;
   // A phone is narrower than 700 px (the page's CSS media queries use the same width).
   const PHONE_QUERY = '(max-width: 699.98px)';
-  // Sheet zoom and Fullscreen sit in the row that stays pinned: the piece header on a phone, the playback bar otherwise.
-  (function pinSheetButtons() {
-    const phone = window.matchMedia(PHONE_QUERY), group = document.querySelector('.pb-right');
+  // On a phone Play, Pause, sheet zoom, Fullscreen and Close share the pinned row. On a wider window each sits in its own
+  // place, which a comment node marks.
+  (function pinPhoneControls() {
+    const phone = window.matchMedia(PHONE_QUERY), bar = document.getElementById('phonePinBar');
+    const controls = ['#playBtn', '#pauseBtn', '.pb-right', '#previewCloseBtn'].map((selector) => {
+      const el = document.querySelector(selector), home = document.createComment(selector);
+      el.before(home);
+      return { el, home };
+    });
     const place = () => {
-      if (phone.matches) document.getElementById('pieceHeader').insertBefore(group, document.getElementById('previewCloseBtn'));
-      else document.getElementById('playbackBar').appendChild(group);
+      for (const { el, home } of controls) { if (phone.matches) bar.appendChild(el); else home.after(el); }
     };
     phone.addEventListener('change', place);
     place();
@@ -3729,6 +3947,22 @@ Can you hear it?       &gt; ask()"></textarea>
     try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (_) {}
   }
   document.getElementById('pieceList').addEventListener('click', (ev) => {
+    const folder = ev.target.closest('.folderToggle');
+    if (folder) { toggleFolder(folder); return; }
+    const ren = ev.target.closest('.folderRename');
+    if (ren) {
+      const path = ren.dataset.path;
+      openFolderPicker({ opener: ren, label: `New path of folder ${path}`, value: path,
+        place: form => ren.parentElement.after(form), onSave: to => renameLibraryFolder(path, to) });
+      return;
+    }
+    const mv = ev.target.closest('.pieceMove');
+    if (mv) {
+      const entry = index.find(e => e.id === mv.dataset.id);
+      openFolderPicker({ opener: mv, label: `Folder of ${entry.title || entry.id}`, place: form => mv.closest('.lib-row').append(form),
+        onSave: to => movePieces([entry], to) });
+      return;
+    }
     const prev = ev.target.closest('.previewBtn');
     if (prev) { ev.preventDefault(); openPreview(prev.dataset.id); return; }
     const spl = ev.target.closest('.pieceSplit');
@@ -3738,7 +3972,9 @@ Can you hear it?       &gt; ask()"></textarea>
     const del = ev.target.closest('.pieceDel');
     if (del) { ev.preventDefault(); deletePiece(del.dataset.id); return; }
     const tagBtn = ev.target.closest('.pieceTagsBtn, .tagPill');
-    if (tagBtn) { ev.preventDefault(); openTagEditor(tagBtn.dataset.id); }
+    if (tagBtn) { ev.preventDefault(); openTagEditor(tagBtn.dataset.id); return; }
+    const title = ev.target.closest('.lib-open');
+    if (title) openPreview(title.dataset.id);
   });
   // Shows and focuses the tag box of a library row; Escape puts the old value back and returns to the row's tag button.
   function tagBoxOf(id) { return document.querySelector(`#pieceList .pieceTags[data-id="${CSS.escape(id)}"]`); }
@@ -3966,7 +4202,7 @@ Can you hear it?       &gt; ask()"></textarea>
           if (!cb.checked) return;
           const title = titleFor(piece);
           const id = uniquePieceId(idFromName(title));
-          pending.push({ id, title, format: 'musicxml', source: piece.source });
+          addPending({ id, title, format: 'musicxml', source: piece.source });
           n += 1;
         });
         render();

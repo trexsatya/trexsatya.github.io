@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "3415473073ca4d1c28d579cc4982dc08ae1f2511",
+  "sourceRevision": "26c279bd9ddfe0b75038c8e1a3f3dc3a65346043",
   "files": [
     ".nojekyll",
     "DOCS.MD",
@@ -338,6 +338,7 @@
     "music-embellish-xml.js",
     "music-embellish.js",
     "music-encoding.js",
+    "music-folders.js",
     "music-index.js",
     "music-key.js",
     "music-local-store.js",
@@ -388,7 +389,7 @@
     "practice-overview.css",
     "practice-overview.js",
     "practice-words.html",
-    "precache-manifest.bf3d166ba8ffebdac3a018f293bf1108.js",
+    "precache-manifest.1763ac074c25486f67f3d959cd1007cf.js",
     "robots.txt",
     "sample-anim-script.js",
     "scientists.html",
