@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Sequence Search</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="/github-utils.js?v=9c7e30d45f"></script>
+    <script src="/github-utils.js?v=fe2694b370"></script>
     <script src="/vendor/opensheetmusicdisplay.min.js"></script>
     <script src="/vendor/tone.js"></script>
     <script>
@@ -17,8 +17,8 @@
         document.documentElement.dataset.theme = t;
       })();
     </script>
-    <link rel="stylesheet" href="/music.css?v=9c7e30d45f">
-<link rel="stylesheet" href="/practice-overview.css?v=9c7e30d45f">
+    <link rel="stylesheet" href="/music.css?v=fe2694b370">
+<link rel="stylesheet" href="/practice-overview.css?v=fe2694b370">
     <script src="https://www.youtube.com/iframe_api"></script>
     <style>
         body {
@@ -149,7 +149,8 @@
         }
 
         /* Page shell: a top bar, then the left column (Library or Search) beside the piece area. */
-        body { padding-top: 0; }
+        /* No spacing above or below the page: the top bar and the docked Fretboard strip sit flush with the window edges. */
+        body { padding-top: 0; padding-bottom: 0; margin-bottom: 0; }
         #topBar { position: sticky; top: 0; z-index: 1100; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap;
           margin: 0 -1rem .75rem; padding: .4rem 1rem; background: var(--bg-fff); border-bottom: 1px solid var(--bd-ddd); }
         #topBar .tb-title { font-size: 1.1rem; font-weight: 700; margin: 0; }
@@ -164,8 +165,17 @@
         body[data-left-view="search"] #managerSection { display: none; }
         #musicPreview { min-width: 0; }
         /* Piece header, then the playback bar that stays in view while the sheet scrolls under the top bar. */
-        #playbackBar { position: sticky; top: var(--top-bar-h, 0px); z-index: 90; background: var(--bg-fff); border-bottom: 1px solid var(--bd-ddd); padding-bottom: .25rem; }
-        #playbackBar .pb-menus { display: flex; flex-wrap: wrap; gap: .4rem; align-items: flex-start; margin: .25rem 0; }
+        #playbackBar { position: sticky; top: var(--top-bar-h, 0px); z-index: 90; background: var(--bg-fff); border-bottom: 1px solid var(--bd-ddd);
+          display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .4rem 0; }
+        #transport, #playbackBar .pb-menus, #playbackBar .pb-right { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+        #playbackBar #transport > * { margin: 0; }
+        .pb-right { display: inline-flex; gap: .4rem; align-items: center; }   /* zoom and Fullscreen */
+        #playbackBar .pb-right { margin-left: auto; flex-wrap: nowrap; }
+        #playMenu { width: max-content; max-width: min(27rem, 92vw); }
+        #playMenu .pm-row { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin: .3rem 0; }
+        #playMenu .pm-row > * { margin: 0; }
+        /* The mark of a playback setting that differs from its default. */
+        #playMenuBtn.has-active::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2563eb; }
         .menu-wrap { position: relative; display: inline-block; }
         .menu-panel { position: absolute; top: 100%; left: 0; z-index: 95; margin-top: .25rem; padding: .5rem .6rem; min-width: 12rem; max-width: min(40rem, 92vw);
           background: var(--bg-fff); color: var(--fg-222); border: 1px solid var(--bd-bbb); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
@@ -204,9 +214,12 @@
           #topBar .tb-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 0; font-size: .95rem; }
           #topBar .tb-spacer { display: none; }
           #appLayout, #appLayout.left-collapsed { display: block; }
-          /* The playback bar scrolls with the sheet: it is as tall as the transport row, so pinning it would leave no room
-             for the score. Play stays within reach through the floating button, and the piece header (below) stays pinned. */
-          #playbackBar { position: static; }
+          /* The playback bar scrolls with the sheet: it wraps onto several rows here, so pinning it would leave no room
+             for the score. Play stays within reach through the floating button, and the piece header (below) stays pinned.
+             The Playback menu spans the bar, so it never runs off the side of the screen. */
+          #playbackBar { position: relative; top: auto; z-index: auto; }
+          #playbackBar .play-wrap { position: static; }
+          #playMenu { width: auto; max-width: none; right: 0; }
           /* The tool drawer is a bottom sheet: full width, at most 70% of the height, with a drag handle on its top edge.
              The floating Play button (z-index 1200) sits above it and is lifted clear of it (positionFab). */
           #toolDock { position: static; }
@@ -257,7 +270,7 @@
         #tagFilterBar:empty, #keyFilterBar:empty { display: none; }
         .lib-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; padding: 2px 0; border-bottom: 1px solid var(--bd-ddd); }
         .lib-main { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 6px; cursor: pointer; }
-        .lib-title { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .lib-title { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
         .lib-row .key-badge { flex: none; }
         .lib-row button { flex: none; padding: 1px 6px; line-height: 1.3; }
         .lib-unpushed { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg-c00); font-weight: 600; font-size: .85em; }
@@ -313,7 +326,7 @@
           /* The score can be wider than the screen; let it scroll horizontally on its own so the
              page body never has to. */
           #osmdPreview { overflow-x: auto; }
-          /* Keep the piece header (title, Close, Fullscreen) reachable at the top while scrolling the score. */
+          /* Keep the piece header (title, Close) reachable at the top while scrolling the score. */
           #musicPreview > div:first-child {
             position: sticky;
             top: 0;
@@ -900,49 +913,17 @@
       <summary id="pieceNoteSummary">📝 Notes</summary>
       <textarea id="pieceNote" rows="4" placeholder="What to work on in this piece — fingering, tempo, the bars that keep going wrong…"></textarea>
     </details>
-    <span id="sheetZoom" class="sheet-zoom" role="group" aria-label="Sheet zoom">
-      <button id="sheetZoomOutBtn" class="btn" title="Make the sheet smaller (Ctrl or Cmd + wheel)" aria-label="Make the sheet smaller">−</button>
-      <button id="sheetZoomResetBtn" class="btn" title="Sheet zoom. Click for 100%" aria-label="Sheet zoom 100%. Click for 100%">100%</button>
-      <button id="sheetZoomInBtn" class="btn" title="Make the sheet larger (Ctrl or Cmd + wheel)" aria-label="Make the sheet larger">+</button>
-    </span>
     <button id="pieceTimerBtn" type="button" class="btn timer-btn" aria-expanded="false" aria-label="Practice timer" title="Practice timer"><span aria-hidden="true">⏱</span><span class="tb-timer-left" hidden></span></button>
-    <button id="previewFullscreenBtn" class="btn" title="Toggle fullscreen"><span class="ic">⛶</span><span class="txt">Fullscreen</span></button>
     <button id="previewCloseBtn" class="btn" title="Close"><span class="ic">✕</span><span class="txt">Close</span></button>
     <span id="previewMsg"></span>
   </div>
   <div id="playbackBar">
-    <div id="transport" style="margin:.5rem 0" class="previewControls">
-      <select id="srcSel"><option value="midi">MIDI</option><option value="youtube">YouTube</option></select>
+    <div id="transport" class="previewControls">
       <button id="playBtn" class="btn" title="Play from the start"><span class="ic">▶</span><span class="txt">▶ Play</span></button>
       <button id="pauseBtn" class="btn" title="Pause / Resume"><span class="ic">⏸</span><span class="txt">⏸ Pause</span></button>
-      <button class="btn toggle" data-for="loopChk" title="Loop the segment" aria-pressed="false"><span class="ic">🔁</span><span class="txt">🔁 Loop segment</span></button>
+      <button class="btn toggle" data-for="loopChk" title="Loop the segment" aria-pressed="false"><span class="ic">🔁</span><span class="txt">🔁 Loop</span></button>
       <input type="checkbox" id="loopChk" hidden>   <!-- loop state; toggled by the button above -->
-      <label class="play-delay" title="Seconds of quiet after you press Play, before it starts. A countdown shows the seconds left; Pause cancels the start.">Start delay <input id="startDelaySec" type="number" min="0" max="60" step="0.5" value="0" style="width:3.2em"> s</label>
-      <label class="play-delay" title="Seconds of quiet between repeats while Loop is on">Gap between repeats <input id="loopGapSec" type="number" min="0" max="60" step="0.5" value="0" style="width:3.2em"> s</label>
-      <button class="btn toggle" data-for="followChk" title="Follow the play cursor: scroll the score so the bars being played stay in view" aria-pressed="true"><span class="ic">👁</span><span class="txt">👁 Follow</span></button>
-      <input type="checkbox" id="followChk" checked hidden>   <!-- scroll-to-cursor; on by default -->
-      <button class="btn toggle" data-for="metroChk" title="Metronome: a steady click at the tempo now — accents the downbeat from the time signature. Independent of playback." aria-pressed="false"><span class="ic">🎵</span><span class="txt">🎵 Metronome</span></button>
-      <input type="checkbox" id="metroChk" hidden>   <!-- standalone metronome on/off -->
-      <button class="btn toggle" data-for="metroPlayChk" title="Click on play: metronome runs only while the piece/segment plays — starts on the first beat, stops at the end, and repeats with Loop." aria-pressed="false"><span class="ic">🎵</span><span class="txt">🎵 on play</span></button>
-      <input type="checkbox" id="metroPlayChk" hidden>   <!-- click-along-with-playback on/off -->
-      <label class="metro-vol" title="Metronome click volume">Click volume <input type="range" id="metroVol" min="0" max="100" step="1"></label>
-
       <label> <input id="tempoInput" type="number" min="20" max="300" style="width:4em"></label>
-      <label>
-        <select id="instrSel">
-          <option value="piano">Piano</option>
-          <option value="guitar">Guitar (nylon)</option>
-          <option value="guitar_steel">Guitar (steel)</option>
-          <option value="strings">Strings</option>
-          <option value="flute">Flute</option>
-          <option value="organ">Organ</option>
-          <option value="synth">Synth</option>
-        </select>
-      </label>
-      <label title="Transpose the whole piece — updates the sheet, chords, fretboard, and playback">
-        <select id="transposeKey"></select>
-      </label>
-      <button id="combineBtn" type="button" style="display:none" title="Combine several instrument parts onto one staff">Combine…</button>
       <!-- Transport feedback used to sit here as an inline pill; it is a toast now (setTransportMsg), so it
            is seen wherever you are scrolled to instead of only when this row is on screen. -->
     </div>
@@ -982,6 +963,42 @@
       </div>
         </div>
       </span>
+      <span class="menu-wrap play-wrap">
+        <button id="playMenuBtn" type="button" class="btn" title="Playback settings: start delay, loop gap, follow, metronome, instrument, transpose"><span class="ic">⚙</span><span class="txt">Playback</span> ▾</button>
+        <div id="playMenu" class="menu-panel previewControls" hidden aria-label="Playback settings">
+          <div class="pm-row">
+            <button class="btn toggle" data-for="followChk" title="Follow the play cursor: scroll the score so the bars being played stay in view" aria-pressed="true"><span class="ic">👁</span><span class="txt">👁 Follow</span></button>
+            <input type="checkbox" id="followChk" checked hidden>   <!-- scroll-to-cursor; on by default -->
+            <button class="btn toggle" data-for="metroChk" title="Metronome: a steady click at the tempo now — accents the downbeat from the time signature. Independent of playback." aria-pressed="false"><span class="ic">🎵</span><span class="txt">🎵 Metronome</span></button>
+            <input type="checkbox" id="metroChk" hidden>   <!-- standalone metronome on/off -->
+            <button class="btn toggle" data-for="metroPlayChk" title="Click on play: metronome runs only while the piece/segment plays — starts on the first beat, stops at the end, and repeats with Loop." aria-pressed="false"><span class="ic">🎵</span><span class="txt">🎵 on play</span></button>
+            <input type="checkbox" id="metroPlayChk" hidden>   <!-- click-along-with-playback on/off -->
+            <label class="metro-vol" title="Metronome click volume">Click volume <input type="range" id="metroVol" min="0" max="100" step="1"></label>
+          </div>
+          <div class="pm-row">
+            <select id="srcSel"><option value="midi">MIDI</option><option value="youtube">YouTube</option></select>
+            <label>
+              <select id="instrSel">
+                <option value="piano">Piano</option>
+                <option value="guitar">Guitar (nylon)</option>
+                <option value="guitar_steel">Guitar (steel)</option>
+                <option value="strings">Strings</option>
+                <option value="flute">Flute</option>
+                <option value="organ">Organ</option>
+                <option value="synth">Synth</option>
+              </select>
+            </label>
+            <label title="Transpose the whole piece — updates the sheet, chords, fretboard, and playback">
+              <select id="transposeKey"></select>
+            </label>
+            <button id="combineBtn" type="button" style="display:none" title="Combine several instrument parts onto one staff">Combine…</button>
+          </div>
+          <div class="pm-row">
+            <label class="play-delay" title="Seconds of quiet after you press Play, before it starts. A countdown shows the seconds left; Pause cancels the start.">Start delay <input id="startDelaySec" type="number" min="0" max="60" step="0.5" value="0" style="width:3.2em"> s</label>
+            <label class="play-delay" title="Seconds of quiet between repeats while Loop is on">Gap between repeats <input id="loopGapSec" type="number" min="0" max="60" step="0.5" value="0" style="width:3.2em"> s</label>
+          </div>
+        </div>
+      </span>
       <span class="menu-wrap">
         <button id="mediaMenuBtn" type="button" class="btn" title="YouTube link, guess times and vocabulary"><span class="ic">🎬</span><span class="txt">Media &amp; vocab</span> ▾</button>
         <div id="mediaMenu" class="menu-panel" hidden aria-label="Media and vocabulary">
@@ -1002,6 +1019,14 @@
       </span>
       <button id="toolsBtn" type="button" class="btn" title="Chords, Motifs, Phrases, Rhythm, Script and Variations"><span class="ic">🧰</span><span class="txt">Tools</span> ▾</button>
     </div>
+    <span class="pb-right">
+      <span id="sheetZoom" class="sheet-zoom" role="group" aria-label="Sheet zoom">
+        <button id="sheetZoomOutBtn" class="btn" title="Make the sheet smaller (Ctrl or Cmd + wheel)" aria-label="Make the sheet smaller">−</button>
+        <button id="sheetZoomResetBtn" class="btn" title="Sheet zoom. Click for 100%" aria-label="Sheet zoom 100%. Click for 100%">100%</button>
+        <button id="sheetZoomInBtn" class="btn" title="Make the sheet larger (Ctrl or Cmd + wheel)" aria-label="Make the sheet larger">+</button>
+      </span>
+      <button id="previewFullscreenBtn" class="btn" title="Toggle fullscreen"><span class="ic">⛶</span><span class="txt">Fullscreen</span></button>
+    </span>
   </div>
   <!-- The tool drawer: Chords, Motifs, Phrases, Rhythm, Script and Variations as tabs over one panel. It slides
        over the right side of the sheet (never changes the sheet's width) and stops above the Fretboard strip.
@@ -1431,7 +1456,7 @@ Can you hear it?       &gt; ask()"></textarea>
           <button type="button" class="btn toggle" data-for="fbSuppress" title="Include suppressed notes in the capture"><span class="ic">🔇</span><span class="txt">Suppressed</span></button>
           <button type="button" class="btn toggle" data-for="fbOctave" title="Place notes at their written octave (off = pitch-class shapes)"><span class="ic">🎯</span><span class="txt">Match octave</span></button>
           <button type="button" class="btn toggle" data-for="fbPlayable" title="Only physically playable voicings (fretted span ≤ 3)"><span class="ic">🖐️</span><span class="txt">Playable</span></button>
-          <button type="button" class="btn toggle" data-for="fbNoteName" title="Label the dots with note names (off = fret numbers)"><span class="ic">🔤</span><span class="txt">Note names</span></button>
+          <button type="button" class="btn toggle" data-for="fbNoteName" title="Label the dots with note names (off = fret numbers, or finger numbers with Fingering)"><span class="ic">🔤</span><span class="txt">Note names</span></button>
           <button type="button" class="btn toggle" data-for="fbAutoPlayChk" title="Automatically sound each step as you move Prev/Next"><span class="ic">🎧</span><span class="txt">Auto-play</span></button>
           <input type="checkbox" id="fbSuppress" hidden>
           <input type="checkbox" id="fbOctave" checked hidden>
@@ -1448,7 +1473,8 @@ Can you hear it?       &gt; ask()"></textarea>
       <label title="Mix the region shapes across chords — each chord can take its shape from a different position">Combinations <select id="fbCombos"></select></label>
     </div>
     <div class="fb-paths" id="fbFingerRow" hidden>
-      <label>Fingering <select id="fbFingerOpts"></select></label>
+      <label>Fingering <select id="fbFingerOpts" title="In fullscreen, keys 1–4 pick an option."></select></label>
+      <label title="Show every fingering option on the neck at once, one colour each"><input type="checkbox" id="fbFingerAll"> All fingerings</label>
       <label><input type="checkbox" id="fbFingerSheet"> On sheet</label>
       <button type="button" id="fbFingerKeep" class="fb-btn">Keep this fingering</button>
     </div>
@@ -1492,45 +1518,45 @@ Can you hear it?       &gt; ask()"></textarea>
 <button id="fabPlay" title="Play / pause" aria-label="Play or pause"><span id="fabIcon">▶</span><span id="fabTag" hidden></span></button>
 
 <script type="module">
-  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, idsNeedingNoteTimeline, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=9c7e30d45f';
-  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle, numberUnnumberedBars } from './music-split.js?v=9c7e30d45f';
-  import { runQuery } from './music-query.js?v=9c7e30d45f';
-  import { createMenu } from './music-menu.js?v=9c7e30d45f';
-  import { openModal } from './music-modal.js?v=9c7e30d45f';
-  import { initPracticeTimer } from './music-timer.js?v=9c7e30d45f';
-  import { createDrawer } from './music-drawer.js?v=9c7e30d45f';
+  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, idsNeedingNoteTimeline, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=fe2694b370';
+  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle, numberUnnumberedBars } from './music-split.js?v=fe2694b370';
+  import { runQuery } from './music-query.js?v=fe2694b370';
+  import { createMenu } from './music-menu.js?v=fe2694b370';
+  import { openModal } from './music-modal.js?v=fe2694b370';
+  import { initPracticeTimer } from './music-timer.js?v=fe2694b370';
+  import { createDrawer } from './music-drawer.js?v=fe2694b370';
   import { createMusicRenderer, resolveMatchMeasures, collapsedChordSpans, groupsInsideBars, formatMeasureRanges,
     parseBarRange, renderAlignedSegments, clampSheetZoom, stepSheetZoom, readSheetZoom, writeSheetZoom, wheelZoomSteps,
-    SHEET_ZOOM_MIN, SHEET_ZOOM_MAX, SHEET_ZOOM_KEY } from './music-render.js?v=9c7e30d45f';
-  import { init as initFretboard } from './fretboard-panel.js?v=9c7e30d45f';
-  import { noteCountOfXml } from './fingering-notes.js?v=9c7e30d45f';
-  import { chordDisplayName } from './music-chords.js?v=9c7e30d45f';
+    SHEET_ZOOM_MIN, SHEET_ZOOM_MAX, SHEET_ZOOM_KEY } from './music-render.js?v=fe2694b370';
+  import { init as initFretboard } from './fretboard-panel.js?v=fe2694b370';
+  import { noteCountOfXml } from './fingering-notes.js?v=fe2694b370';
+  import { chordDisplayName } from './music-chords.js?v=fe2694b370';
   import { parseScript, describeStep, tempoForPass, COMMANDS, renameTagInScript, renamePhraseInScript,
-    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=9c7e30d45f';
-  import { safeHtml } from './music-richtext.js?v=9c7e30d45f';
-  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=9c7e30d45f';
-  import { savePieceKeyOverride } from './music-piece-key.js?v=9c7e30d45f';
-  import { buildChordQuery, buildMelodyQuery, buildNotesQuery, matchSummary } from './music-search-ui.js?v=9c7e30d45f';
-  import { createMusicStore } from './music-local-store.js?v=9c7e30d45f';
-  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=9c7e30d45f';
-  import { overviewModel, fromMusicEntries, musicWeekAt, renderOverview } from './practice-overview.js?v=9c7e30d45f';
-  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=9c7e30d45f';
-  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=9c7e30d45f';
-  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=9c7e30d45f';
+    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=fe2694b370';
+  import { safeHtml } from './music-richtext.js?v=fe2694b370';
+  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=fe2694b370';
+  import { savePieceKeyOverride } from './music-piece-key.js?v=fe2694b370';
+  import { buildChordQuery, buildMelodyQuery, buildNotesQuery, matchSummary } from './music-search-ui.js?v=fe2694b370';
+  import { createMusicStore } from './music-local-store.js?v=fe2694b370';
+  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=fe2694b370';
+  import { overviewModel, fromMusicEntries, musicWeekAt, renderOverview } from './practice-overview.js?v=fe2694b370';
+  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=fe2694b370';
+  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=fe2694b370';
+  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=fe2694b370';
   import { buildSnapshot, buildVocabEntry, upsertVocab, uniqueVocabId, loadVocab, loadRemoteVocab, groupVocabByCategory,
-    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=9c7e30d45f';
+    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=fe2694b370';
   import { addTag as addTagReg, removeTag as removeTagReg, mergeRegistry,
-    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=9c7e30d45f';
-  import { renameTagInPhrases } from './music-phrase.js?v=9c7e30d45f';
-  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=9c7e30d45f';
-  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=9c7e30d45f';
-  import { generateCounterLines } from './music-counterpoint.js?v=9c7e30d45f';
-  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=9c7e30d45f';
-  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=9c7e30d45f';
-  import { splitSingleVoice } from './music-voice-split.js?v=9c7e30d45f';
-  import { encodeMusicXml, midiToName } from './music-encoding.js?v=9c7e30d45f';
-  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=9c7e30d45f';
-  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=9c7e30d45f';
+    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=fe2694b370';
+  import { renameTagInPhrases } from './music-phrase.js?v=fe2694b370';
+  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=fe2694b370';
+  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=fe2694b370';
+  import { generateCounterLines } from './music-counterpoint.js?v=fe2694b370';
+  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=fe2694b370';
+  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=fe2694b370';
+  import { splitSingleVoice } from './music-voice-split.js?v=fe2694b370';
+  import { encodeMusicXml, midiToName } from './music-encoding.js?v=fe2694b370';
+  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=fe2694b370';
+  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=fe2694b370';
 
   const system = getSystemFromUrl().name;
   document.getElementById('systemLabel').textContent = system;
@@ -1808,7 +1834,7 @@ Can you hear it?       &gt; ask()"></textarea>
   const practiceTimer = initPracticeTimer({ button: document.getElementById('tbTimer'), moreButtons: [document.getElementById('pieceTimerBtn')], openModal,
     storage: (() => { try { return window.localStorage; } catch (_) { return null; } })() });
   // Sheet zoom: one level for this device, on top of the size that fits the sheet's width. The −, 100%
-  // and + buttons in the piece header change it, and so does a wheel over the sheet with Ctrl or Cmd held.
+  // and + buttons in the playback bar change it, and so does a wheel over the sheet with Ctrl or Cmd held.
   const sheetZoomStore = () => { try { return window.localStorage; } catch (_) { return null; } };
   let sheetZoom = readSheetZoom(sheetZoomStore());
   function showSheetZoom() {
@@ -1862,6 +1888,7 @@ Can you hear it?       &gt; ask()"></textarea>
         srcFingering: document.getElementById('fbSrcFingering'),
         fingerRow: document.getElementById('fbFingerRow'),
         fingerOpts: document.getElementById('fbFingerOpts'),
+        fingerAll: document.getElementById('fbFingerAll'),
         fingerSheet: document.getElementById('fbFingerSheet'),
         fingerString: document.getElementById('fbFingerString'),
         fingerTab: document.getElementById('fbFingerTab'),
@@ -2615,7 +2642,17 @@ Can you hear it?       &gt; ask()"></textarea>
     $('loopGapSec').closest('label').hidden = !$('loopChk').checked;
     document.querySelector('.metro-vol').hidden = !($('metroChk').checked || $('metroPlayChk').checked);
     $('previewSegBtn').hidden = !($('segFrom').value && $('segTo').value);
+    markPlayMenu();
   }
+  // The Playback button is marked while a setting inside its menu differs from the default.
+  function markPlayMenu() {
+    const $ = (id) => document.getElementById(id);
+    const key = $('transposeKey').selectedOptions[0];
+    $('playMenuBtn').classList.toggle('has-active', $('metroChk').checked || $('metroPlayChk').checked || !$('followChk').checked
+      || delaySeconds('startDelaySec') > 0 || $('loopChk').checked && delaySeconds('loopGapSec') > 0 || !!key && !key.textContent.endsWith('(original)'));
+  }
+  // The toggle buttons reach it through syncDependentControls; the fields and the key picker report here.
+  ['input', 'change'].forEach((ev) => document.getElementById('playMenu').addEventListener(ev, markPlayMenu));
   function syncToggles() { document.querySelectorAll('.btn.toggle').forEach(syncToggle); }
   document.querySelectorAll('.btn.toggle').forEach((btn) => {
     btn.onclick = () => {
@@ -3163,6 +3200,16 @@ Can you hear it?       &gt; ask()"></textarea>
   let currentPreviewId = null;
   // A phone is narrower than 700 px (the page's CSS media queries use the same width).
   const PHONE_QUERY = '(max-width: 699.98px)';
+  // Sheet zoom and Fullscreen sit in the row that stays pinned: the piece header on a phone, the playback bar otherwise.
+  (function pinSheetButtons() {
+    const phone = window.matchMedia(PHONE_QUERY), group = document.querySelector('.pb-right');
+    const place = () => {
+      if (phone.matches) document.getElementById('pieceHeader').insertBefore(group, document.getElementById('previewCloseBtn'));
+      else document.getElementById('playbackBar').appendChild(group);
+    };
+    phone.addEventListener('change', place);
+    place();
+  })();
   let restoreToolDrawer = () => {};   // set once the drawer exists; re-opens the saved tab after the first piece renders
   let openToolPanel = () => {};       // set once the drawer exists; opens the drawer on the tab of a panel id
   // Vocab item the URL should name. Kept apart from `currentVocabEntry` because a saved *variation*
@@ -3331,6 +3378,7 @@ Can you hear it?       &gt; ask()"></textarea>
       if (effective) {
         document.getElementById('transposeKey').value = `${effective.tonicPc}:${effective.mode}`;
         document.getElementById('patKey').value = `${effective.tonicPc}:${effective.mode}`;
+        markPlayMenu();
       }
       if (fbPanel) fbPanel.capture();
       status.textContent = choice ? 'Key saved locally · Push changes to sync.' : 'Automatic key restored · Push changes to sync.';
@@ -3357,6 +3405,7 @@ Can you hear it?       &gt; ask()"></textarea>
       sel.appendChild(opt);
     }));
     sel.value = `${pieceOriginalPc}:${pieceOriginalMode}`;
+    markPlayMenu();
   }
 
   // Transpose the whole piece to target pitch class `targetPc` / `mode`. Always computed from the ORIGINAL
@@ -7886,11 +7935,11 @@ Can you hear it?       &gt; ask()"></textarea>
     measure();
     window.addEventListener('resize', measure);
   })();
-  // Playback bar menus: Bars, View and Media & vocab each open a panel holding controls that keep their own listeners.
+  // Playback bar menus: Bars, View, Playback and Media & vocab each open a panel holding controls that keep their own listeners.
   // The Bars button shows the range in the from/to fields. Those fields are also set from code (a search result, the
   // arrows, Full), so their value setter refreshes the label.
   (function playbackMenus() {
-    for (const name of ['seg', 'view', 'media']) {
+    for (const name of ['seg', 'view', 'play', 'media']) {
       createMenu({ button: document.getElementById(name + 'MenuBtn'), panel: document.getElementById(name + 'Menu') });
     }
     const from = document.getElementById('segFrom'), to = document.getElementById('segTo');
