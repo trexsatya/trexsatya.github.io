@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "39eddc2211932f008fb327afb0884deca435b765",
+  "sourceRevision": "5eb31328a8a00504804b9e799c78f3e724859bfe",
   "files": [
     ".nojekyll",
     "DOCS.MD",
@@ -63,6 +63,7 @@
     "fretboard-core.js",
     "fretboard-panel.js",
     "fretboard-render.js",
+    "fretboard-voice.js",
     "github-utils.js",
     "groundless-ground-assets/adult.png",
     "groundless-ground-assets/child.png",
@@ -389,7 +390,7 @@
     "practice-overview.css",
     "practice-overview.js",
     "practice-words.html",
-    "precache-manifest.d234c37ef124828a8ca04c060f1d68cb.js",
+    "precache-manifest.8b1915b5d20f44f6be7eae2af39290ec.js",
     "robots.txt",
     "sample-anim-script.js",
     "scientists.html",
