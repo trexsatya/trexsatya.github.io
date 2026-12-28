@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Sequence Search</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="/github-utils.js?v=0b05162ac9"></script>
+    <script src="/github-utils.js?v=efdba2e7cc"></script>
     <script src="/vendor/opensheetmusicdisplay.min.js"></script>
     <script src="/vendor/tone.js"></script>
     <script>
@@ -17,8 +17,8 @@
         document.documentElement.dataset.theme = t;
       })();
     </script>
-    <link rel="stylesheet" href="/music.css?v=0b05162ac9">
-<link rel="stylesheet" href="/practice-overview.css?v=0b05162ac9">
+    <link rel="stylesheet" href="/music.css?v=efdba2e7cc">
+<link rel="stylesheet" href="/practice-overview.css?v=efdba2e7cc">
     <script src="https://www.youtube.com/iframe_api"></script>
     <style>
         body {
@@ -416,8 +416,15 @@
         #fretboardPanel .fb-transport .fb-shapes{margin-left:8px}
         #fretboardPanel .fb-transport .menu-wrap{margin-left:auto}
         #fretboardPanel .fb-step-lbl{white-space:nowrap}
-        #fbVoiceBtn[hidden], #fretboardPanel .fb-voice-status:empty{display:none}
+        #fbVoiceBtn[hidden], #fbTeachVoice[hidden], #fretboardPanel .fb-voice-status:empty{display:none}
         #fretboardPanel .fb-voice-status{font-size:12px;color:var(--fg-555)}
+        /* The Teach voice dialog: a timer-popup whose box scrolls on a short screen. */
+        #voiceTeach[hidden]{display:none}
+        #voiceTeach .timer-popup-box{max-height:100%;overflow:auto;width:28em}
+        #voiceTeach .voice-teach-row{display:flex;gap:8px;align-items:center;margin:6px 0}
+        #voiceTeach .voice-teach-name{flex:1 1 auto;min-width:0}
+        #voiceTeach .voice-teach-count{font-size:12px;color:var(--fg-555);white-space:nowrap}
+        #voiceTeachStatus{font-weight:600;min-height:1.45em}
         /* The middle of the strip scrolls when the strip is bounded (the page sets --fb-scroll-max); the top and transport rows stay in view. */
         #fretboardPanel .fb-scroll{max-height:var(--fb-scroll-max,none);overflow:auto}
         /* Movement arrows: dashes march toward the arrowhead (up = right, down = left); the
@@ -1491,6 +1498,7 @@ Can you hear it?       &gt; ask()"></textarea>
           <button type="button" class="btn toggle" data-for="fbOctave" title="Place notes at their written octave (off = pitch-class shapes)"><span class="ic">🎯</span><span class="txt">Match octave</span></button>
           <button type="button" class="btn toggle" data-for="fbPlayable" title="Only physically playable voicings (fretted span ≤ 3)"><span class="ic">🖐️</span><span class="txt">Playable</span></button>
           <button type="button" class="btn toggle" data-for="fbNoteName" title="Label the dots with note names (off = fret numbers, or finger numbers with Fingering)"><span class="ic">🔤</span><span class="txt">Note names</span></button>
+          <button type="button" id="fbTeachVoice" class="btn" title="Teach the voice commands your own words"><span class="ic">🎓</span><span class="txt">Teach voice…</span></button>
           <input type="checkbox" id="fbSuppress" hidden>
           <input type="checkbox" id="fbOctave" checked hidden>
           <input type="checkbox" id="fbPlayable" checked hidden>
@@ -1553,48 +1561,66 @@ Can you hear it?       &gt; ask()"></textarea>
 </div>
 </div>
 
+<!-- Teach voice: records the user's own words for the fretboard voice commands. -->
+<div id="voiceTeach" class="timer-popup" role="dialog" aria-modal="true" aria-labelledby="voiceTeachTitle" tabindex="-1" hidden>
+  <div class="timer-popup-box">
+    <h2 id="voiceTeachTitle">Teach voice</h2>
+    <p>For each command, say any short word or phrase you like, one or two words. Record takes 8 in a row.</p>
+    <p>Only the commands you record here are heard. Recording Other talk keeps ordinary speech from being taken for a command.</p>
+    <div id="voiceTeachRows"></div>
+    <p id="voiceTeachStatus" role="status" aria-live="polite"></p>
+    <p id="voiceTeachNeed"></p>
+    <div class="timer-popup-buttons">
+      <button type="button" class="btn" id="voiceTeachForget">Forget all</button>
+      <button type="button" class="btn" id="voiceTeachClose">Close</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
-  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, idsNeedingNoteTimeline, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=0b05162ac9';
-  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle, numberUnnumberedBars } from './music-split.js?v=0b05162ac9';
-  import { runQuery } from './music-query.js?v=0b05162ac9';
-  import { createMenu } from './music-menu.js?v=0b05162ac9';
-  import { openModal } from './music-modal.js?v=0b05162ac9';
-  import { initPracticeTimer } from './music-timer.js?v=0b05162ac9';
-  import { createDrawer } from './music-drawer.js?v=0b05162ac9';
+  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, idsNeedingNoteTimeline, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=efdba2e7cc';
+  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle, numberUnnumberedBars } from './music-split.js?v=efdba2e7cc';
+  import { runQuery } from './music-query.js?v=efdba2e7cc';
+  import { createMenu } from './music-menu.js?v=efdba2e7cc';
+  import { openModal } from './music-modal.js?v=efdba2e7cc';
+  import { initPracticeTimer } from './music-timer.js?v=efdba2e7cc';
+  import { createDrawer } from './music-drawer.js?v=efdba2e7cc';
   import { createMusicRenderer, resolveMatchMeasures, collapsedChordSpans, groupsInsideBars, formatMeasureRanges,
     parseBarRange, renderAlignedSegments, clampSheetZoom, stepSheetZoom, readSheetZoom, writeSheetZoom, wheelZoomSteps,
-    SHEET_ZOOM_MIN, SHEET_ZOOM_MAX, SHEET_ZOOM_KEY } from './music-render.js?v=0b05162ac9';
-  import { init as initFretboard } from './fretboard-panel.js?v=0b05162ac9';
-  import { createVoiceControl } from './fretboard-voice.js?v=0b05162ac9';
-  import { noteCountOfXml } from './fingering-notes.js?v=0b05162ac9';
-  import { chordDisplayName } from './music-chords.js?v=0b05162ac9';
+    SHEET_ZOOM_MIN, SHEET_ZOOM_MAX, SHEET_ZOOM_KEY } from './music-render.js?v=efdba2e7cc';
+  import { init as initFretboard } from './fretboard-panel.js?v=efdba2e7cc';
+  import { createVoiceControl, describeSupport } from './fretboard-voice.js?v=efdba2e7cc';
+  import { createSpotterControl, missingLabels, voiceErrorMessage, COMMAND_WORDS, REQUIRED_WORDS, NOISE_LABEL, OTHER_LABEL } from './fretboard-spotter.js?v=efdba2e7cc';
+  import { createSpotterEngine } from './fretboard-spotter-engine.js?v=efdba2e7cc';
+  import { noteCountOfXml } from './fingering-notes.js?v=efdba2e7cc';
+  import { chordDisplayName } from './music-chords.js?v=efdba2e7cc';
   import { parseScript, describeStep, tempoForPass, COMMANDS, renameTagInScript, renamePhraseInScript,
-    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=0b05162ac9';
-  import { safeHtml } from './music-richtext.js?v=0b05162ac9';
-  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=0b05162ac9';
-  import { savePieceKeyOverride } from './music-piece-key.js?v=0b05162ac9';
-  import { buildChordQuery, buildMelodyQuery, buildNotesQuery, matchSummary } from './music-search-ui.js?v=0b05162ac9';
-  import { createMusicStore } from './music-local-store.js?v=0b05162ac9';
-  import { normalizeFolder, buildFolderTree, renameFolder, folderPaths } from './music-folders.js?v=0b05162ac9';
-  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=0b05162ac9';
-  import { overviewModel, fromMusicEntries, musicWeekAt, renderOverview } from './practice-overview.js?v=0b05162ac9';
-  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=0b05162ac9';
-  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=0b05162ac9';
-  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=0b05162ac9';
+    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=efdba2e7cc';
+  import { safeHtml } from './music-richtext.js?v=efdba2e7cc';
+  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=efdba2e7cc';
+  import { savePieceKeyOverride } from './music-piece-key.js?v=efdba2e7cc';
+  import { buildChordQuery, buildMelodyQuery, buildNotesQuery, matchSummary } from './music-search-ui.js?v=efdba2e7cc';
+  import { createMusicStore } from './music-local-store.js?v=efdba2e7cc';
+  import { normalizeFolder, buildFolderTree, renameFolder, folderPaths } from './music-folders.js?v=efdba2e7cc';
+  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=efdba2e7cc';
+  import { overviewModel, fromMusicEntries, musicWeekAt, renderOverview } from './practice-overview.js?v=efdba2e7cc';
+  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=efdba2e7cc';
+  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=efdba2e7cc';
+  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=efdba2e7cc';
   import { buildSnapshot, buildVocabEntry, upsertVocab, uniqueVocabId, loadVocab, loadRemoteVocab, groupVocabByCategory,
-    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=0b05162ac9';
+    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=efdba2e7cc';
   import { addTag as addTagReg, removeTag as removeTagReg, mergeRegistry,
-    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=0b05162ac9';
-  import { renameTagInPhrases } from './music-phrase.js?v=0b05162ac9';
-  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=0b05162ac9';
-  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=0b05162ac9';
-  import { generateCounterLines } from './music-counterpoint.js?v=0b05162ac9';
-  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=0b05162ac9';
-  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=0b05162ac9';
-  import { splitSingleVoice } from './music-voice-split.js?v=0b05162ac9';
-  import { encodeMusicXml, midiToName } from './music-encoding.js?v=0b05162ac9';
-  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=0b05162ac9';
-  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=0b05162ac9';
+    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=efdba2e7cc';
+  import { renameTagInPhrases } from './music-phrase.js?v=efdba2e7cc';
+  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=efdba2e7cc';
+  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=efdba2e7cc';
+  import { generateCounterLines } from './music-counterpoint.js?v=efdba2e7cc';
+  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=efdba2e7cc';
+  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=efdba2e7cc';
+  import { splitSingleVoice } from './music-voice-split.js?v=efdba2e7cc';
+  import { encodeMusicXml, midiToName } from './music-encoding.js?v=efdba2e7cc';
+  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=efdba2e7cc';
+  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=efdba2e7cc';
 
   const system = getSystemFromUrl().name;
   document.getElementById('systemLabel').textContent = system;
@@ -8180,36 +8206,245 @@ Can you hear it?       &gt; ask()"></textarea>
     document.addEventListener('fullscreenchange', measure);
   })();
   // Fretboard voice commands: each command clicks the step row's button. The screen stays awake while it listens.
+  // A device that was taught the user's words listens for those; otherwise the browser's speech recognition does.
   // Listening ends when the page is hidden and when the strip stops showing (collapsed, or its sheet, tab or
   // preview closed).
   (function fretboardVoice() {
     const byId = (id) => document.getElementById(id);
     const button = byId('fbVoiceBtn'), check = byId('fbVoiceChk'), status = byId('fbVoiceStatus'), strip = byId('fretboardPanel');
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!Recognition) { button.hidden = true; return; }
+    const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+    byId('fbTeachVoice').hidden = !canRecord;
+    if (!Recognition && !canRecord) { button.hidden = true; return; }
+    const engine = createSpotterEngine();
     const press = (id) => byId(id).click();
     const playing = () => !!fbPanel && fbPanel.isPlaying();
     const commands = {
       next: () => press('fbNext'), back: () => press('fbPrev'), again: () => press('fbPlayStep'), first: () => press('fbFirst'),
       play: () => { if (!playing()) press('fbPlay'); }, stop: () => { if (playing()) press('fbPlay'); },
     };
-    const voice = createVoiceControl({
+    // Trials, by address: ?voicebias=1 biases recognition towards the command words, ?voicelocal=1 recognises
+    // on the device, fetching the language pack if needed.
+    const params = new URLSearchParams(location.search);
+    const local = params.has('voicelocal');
+    // With ?voicelog=1 in the address, the last speech events show at the top of the screen.
+    function voiceLog() {
+      if (!params.has('voicelog')) return undefined;
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147483647;max-height:40vh;overflow:auto;'
+        + 'background:rgba(0,0,0,.8);color:#fff;pointer-events:none';
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.id = 'voiceLogCopy';
+      copy.textContent = 'Copy log';
+      copy.style.cssText = 'position:sticky;top:0;float:right;margin:4px;pointer-events:auto';
+      const pre = document.createElement('pre');
+      pre.id = 'voiceLog';
+      pre.style.cssText = 'margin:0;padding:4px;font:11px/1.3 monospace;white-space:pre-wrap';
+      box.append(copy, pre);
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(pre.textContent); copy.textContent = 'Copied'; }
+        catch (_) {
+          // No clipboard access: select the text so the phone's own Copy can take it.
+          pre.style.userSelect = 'text';
+          getSelection().selectAllChildren(pre);
+          copy.textContent = 'Selected: copy it';
+        }
+        setTimeout(() => { copy.textContent = 'Copy log'; }, 2000);
+      });
+      (document.fullscreenElement || document.body).appendChild(box);
+      document.addEventListener('fullscreenchange', () => (document.fullscreenElement || document.body).appendChild(box));
+      const lines = [];
+      return (line) => {
+        const t = new Date();
+        lines.push(`${String(t.getSeconds()).padStart(2, '0')}.${String(t.getMilliseconds()).padStart(3, '0')} ${line}`);
+        if (lines.length > 40) lines.shift();
+        pre.textContent = lines.join('\n');
+        box.scrollTop = box.scrollHeight;
+      };
+    }
+    const log = voiceLog();
+    const onCommand = (command) => {
+      if (log) {
+        const id = { next: 'fbNext', back: 'fbPrev', again: 'fbPlayStep', first: 'fbFirst', play: 'fbPlay', stop: 'fbPlay' }[command];
+        log(`  page: ${command} → #${id}${byId(id).disabled ? ' (disabled)' : ''}, step label "${(byId('fbStepLabel') || {}).textContent || ''}"`);
+      }
+      commands[command]();
+    };
+    const showState = (listening) => ({ on, heard, error, loading }) => {
+      check.checked = on;
+      syncToggle(button);
+      status.textContent = error || (!on ? '' : loading ? 'Getting voice ready…'
+        : `🎤 ${listening}…` + (heard ? ' · heard: ' + heard : ''));
+    };
+    const shared = { wakeLock: navigator.wakeLock, onLog: log, onCommand };
+    const webSpeech = Recognition && createVoiceControl({
+      ...shared,
       Recognition,
-      wakeLock: navigator.wakeLock,
-      onCommand: (command) => commands[command](),
-      onState: ({ on, heard, error }) => {
-        check.checked = on;
-        syncToggle(button);
-        status.textContent = error || (on ? '🎤 Listening…' + (heard ? ' · heard: ' + heard : '') : '');
-      },
+      Phrase: params.has('voicebias') ? window.SpeechRecognitionPhrase : undefined,
+      local,
+      onState: showState('Listening'),
     });
-    stopVoice = (why) => voice.stop(why);
-    check.addEventListener('change', () => { if (check.checked) voice.start(); else voice.stop(); });
-    const stopIfGone = () => { if (!strip.open || !strip.getClientRects().length) voice.stop(); };
+    const spotter = createSpotterControl({ ...shared, engine, onState: showState('Listening for your words') });
+    let voice = spotter;   // the one last turned on
+    let askedToTeach = false;
+    // Also takes back a turn-on that is still waiting to start.
+    const stop = (why = '') => {
+      if (voice.isOn()) { voice.stop(why); return; }
+      if (!check.checked) return;
+      check.checked = false;
+      syncToggle(button);
+      status.textContent = why;
+    };
+    stopVoice = stop;
+    // The language pack can only be fetched from a tap, so this runs before anything else waits.
+    async function installLocal() {
+      if (typeof Recognition.install !== 'function') return;
+      const getting = 'Getting on-device speech…';
+      status.textContent = getting;
+      let outcome;
+      try { outcome = await Recognition.install({ langs: ['en-US'], processLocally: true }); }
+      catch (e) { outcome = `failed, ${e.name}`; }
+      if (status.textContent === getting) status.textContent = '';
+      if (log) log(`install(): ${outcome}`);
+    }
+    check.addEventListener('change', async () => {
+      if (!check.checked) { stop(); return; }
+      if (canRecord && engine.wasTaught()) {
+        voice = spotter;
+        if (log) log(navigator.userAgent);
+        voice.start();
+        return;
+      }
+      if (!webSpeech) {
+        check.checked = false;
+        openTeach(button);
+        return;
+      }
+      // Asked once per visit: teach, or go on with the browser's speech recognition.
+      if (canRecord && !askedToTeach) {
+        askedToTeach = true;
+        if (confirm('Voice hears you better once you teach it your own words.\n\nTeach it now?')) {
+          openTeach(button);
+          return;
+        }
+      }
+      voice = webSpeech;
+      if (local) await installLocal();
+      if (log) {
+        log(navigator.userAgent);
+        describeSupport(Recognition, window.SpeechRecognitionPhrase).then((lines) => lines.forEach(log));
+      }
+      if (check.checked) voice.start();
+    });
+
+    // The Teach voice dialog. It only loads the engine once a recording starts.
+    const EXAMPLES_PER_TAKE = 8, PAUSE_MS = 700;
+    const dialog = byId('voiceTeach'), teachStatus = byId('voiceTeachStatus'), forget = byId('voiceTeachForget');
+    let recording = false, take = 0, releaseModal = null, opener = null;
+    const nameOf = (label) => (label === NOISE_LABEL ? 'Background' : label === OTHER_LABEL ? 'Other talk'
+      : label[0].toUpperCase() + label.slice(1));
+    const notes = { [NOISE_LABEL]: 'the room or guitar, no talking', [OTHER_LABEL]: 'anything else you say aloud' };
+    const rows = [...COMMAND_WORDS, NOISE_LABEL, OTHER_LABEL].map((label) => {
+      const row = document.createElement('div');
+      row.className = 'voice-teach-row';
+      row.dataset.label = label;
+      const name = document.createElement('span');
+      name.className = 'voice-teach-name';
+      const needed = REQUIRED_WORDS.includes(label) || label === NOISE_LABEL;
+      name.textContent = nameOf(label) + (notes[label] ? `: ${notes[label]}` : '') + (needed ? ' (needed)' : '');
+      const count = document.createElement('span');
+      count.className = 'voice-teach-count';
+      const record = document.createElement('button');
+      record.type = 'button';
+      record.className = 'btn';
+      record.textContent = 'Record';
+      record.setAttribute('aria-label', `Record ${nameOf(label)}`);
+      record.addEventListener('click', () => recordTake(label));
+      row.append(name, count, record);
+      byId('voiceTeachRows').appendChild(row);
+      return { label, count, record };
+    });
+    const problem = (e) => voiceErrorMessage(e).replace(/^Voice stopped/, 'That did not work');
+    function showCounts() {
+      const counts = engine.counts();
+      for (const { label, count, record } of rows) {
+        count.textContent = `${counts[label] || 0} recorded`;
+        record.disabled = recording;
+      }
+      forget.disabled = recording;
+      const missing = missingLabels(counts);
+      byId('voiceTeachNeed').textContent = missing.length
+        ? `Still needed before it can be used: ${missing.map((l) => nameOf(l).toLowerCase()).join(', ')} (at least 4 recordings each).`
+        : 'Ready. Turn on 🎤 Voice to use your words.';
+    }
+    async function recordTake(label) {
+      if (recording) return;
+      recording = true;
+      const mine = ++take;
+      const going = () => mine === take && !document.hidden;
+      showCounts();
+      // A disabled button drops the focus; it stays in the dialog.
+      dialog.focus();
+      try {
+        teachStatus.textContent = 'Getting voice ready…';
+        await engine.prepare();
+        for (let n = 1; n <= EXAMPLES_PER_TAKE && going(); n++) {
+          teachStatus.textContent = `Get ready (${n} of ${EXAMPLES_PER_TAKE})`;
+          await new Promise((done) => setTimeout(done, PAUSE_MS));
+          if (!going()) break;
+          teachStatus.textContent = `${label === NOISE_LABEL ? 'Listening to the room' : 'Say it now'} (${n} of ${EXAMPLES_PER_TAKE})`;
+          await engine.collect(label);
+          showCounts();
+        }
+        teachStatus.textContent = going() ? `${nameOf(label)} recorded.` : 'Recording stopped.';
+      } catch (e) {
+        if (log) log(`teach failed: ${e && e.name} ${e && e.message}`);
+        teachStatus.textContent = problem(e);
+      }
+      recording = false;
+      showCounts();
+    }
+    // In fullscreen only the fullscreen element is drawn, so the dialog goes inside it.
+    const placeDialog = () => (document.fullscreenElement || document.body).appendChild(dialog);
+    function openTeach(from) {
+      stop();
+      opener = from;
+      placeDialog();
+      if (!recording) teachStatus.textContent = '';
+      showCounts();
+      dialog.hidden = false;
+      releaseModal = openModal(dialog, { close: closeTeach });
+      (rows.find((r) => !r.record.disabled)?.record || byId('voiceTeachClose')).focus();
+    }
+    function closeTeach() {
+      take++;
+      dialog.hidden = true;
+      releaseModal();
+      opener.focus();
+    }
+    // The settings menu closes on a click; in the tool drawer its items are always shown and it has no button.
+    byId('fbTeachVoice').addEventListener('click', () => {
+      const settings = byId('fbSettingsMenuBtn');
+      openTeach(settings.getClientRects().length ? settings : byId('fbTeachVoice'));
+    });
+    byId('voiceTeachClose').addEventListener('click', closeTeach);
+    forget.addEventListener('click', async () => {
+      if (!window.confirm('Forget all your voice recordings on this device?')) return;
+      try {
+        await engine.forget();
+        teachStatus.textContent = 'All recordings forgotten.';
+      } catch (e) { teachStatus.textContent = problem(e); }
+      showCounts();
+    });
+    // Typing in the dialog does not reach the page's keyboard shortcuts.
+    dialog.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key.length === 1) e.stopPropagation(); });
+    document.addEventListener('fullscreenchange', () => { if (!dialog.hidden) placeDialog(); });
+    const stopIfGone = () => { if (!strip.open || !strip.getClientRects().length) stop(); };
     strip.addEventListener('toggle', stopIfGone);
     // A strip inside something that is closed has no box, which a ResizeObserver reports.
     if (window.ResizeObserver) new ResizeObserver(stopIfGone).observe(strip);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) voice.stop('Voice stopped: the page was hidden'); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop('Voice stopped: the page was hidden'); });
   })();
   // Tool drawer: the Chords, Motifs, Phrases, Rhythm, Script and Variations panels as tabs over the sheet's right side.
   // --pb-h is the playback bar's height, which the drawer hangs below.
