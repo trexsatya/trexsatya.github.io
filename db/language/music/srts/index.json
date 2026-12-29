@@ -8,5 +8,10 @@
     "link": "local:AE_piano-1",
     "name": "On this device || AE_piano-1 || local-0d120cc0",
     "source": "local"
+  },
+  {
+    "link": "local:SaPaSa-1",
+    "name": "On this device || SaPaSa-1 || local-b8346e34",
+    "source": "local"
   }
 ]
