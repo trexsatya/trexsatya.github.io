@@ -1,5 +1,5 @@
 {
-  "lastWeeklyUpdate": "2026-12-21",
+  "lastWeeklyUpdate": "2026-12-28",
   "reminders": {
     "enabled": true,
     "slots": [
@@ -357,52 +357,108 @@
         "notes": "",
         "unit": "",
         "target": null,
-        "updatedAt": 1797798290129,
-        "progress": 0,
-        "status": "not_started"
+        "updatedAt": 1798405823897,
+        "progress": 100,
+        "status": "done"
       },
       "Writing": {
         "goal": "Dr. Glas k2 + essä",
         "notes": "",
         "unit": "",
         "target": null,
-        "updatedAt": 1797798617351,
-        "progress": 0,
-        "status": "not_started"
+        "updatedAt": 1798405828447,
+        "progress": 76,
+        "status": "in_progress"
       },
       "Listening": {
         "goal": "Radio",
         "notes": "",
         "unit": "sessions",
         "target": 4,
-        "updatedAt": 1797798704388,
-        "progress": 0,
-        "status": "not_started"
+        "updatedAt": 1798405834392,
+        "progress": 3,
+        "status": "in_progress"
       },
       "Speaking": {
         "goal": "30m sessions",
         "notes": "",
         "unit": "sessions",
         "target": 7,
-        "updatedAt": 1797798731599,
-        "progress": 0,
-        "status": "not_started"
+        "updatedAt": 1798405841104,
+        "progress": 7,
+        "status": "done"
       },
       "Music - Ear training": {
         "goal": "30m sessions",
         "notes": "",
         "unit": "sessions",
         "target": 7,
-        "updatedAt": 1797798769759,
-        "progress": 0,
-        "status": "not_started"
+        "updatedAt": 1798405857981,
+        "progress": 6,
+        "status": "in_progress"
       },
       "Music - Chords training": {
         "goal": "7th chords Am",
         "notes": "",
         "unit": "",
         "target": null,
-        "updatedAt": 1797830898327,
+        "updatedAt": 1798405862003,
+        "progress": 100,
+        "status": "done"
+      }
+    },
+    "2026-W53": {
+      "Reading": {
+        "goal": "Peters kursmaterial",
+        "notes": "",
+        "unit": "",
+        "target": null,
+        "updatedAt": 1798466718421,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Writing": {
+        "goal": "Mat och hälsa",
+        "notes": "",
+        "unit": "pages",
+        "target": 4,
+        "updatedAt": 1798466766471,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Listening": {
+        "goal": "Mat och hälsa",
+        "notes": "",
+        "unit": "sessions",
+        "target": 3,
+        "updatedAt": 1798466793573,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Speaking": {
+        "goal": "Speak over",
+        "notes": "",
+        "unit": "sessions",
+        "target": 7,
+        "updatedAt": 1798466821010,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Music - Ear training": {
+        "goal": "AE piano",
+        "notes": "",
+        "unit": "sessions",
+        "target": 7,
+        "updatedAt": 1798466847602,
+        "progress": 0,
+        "status": "not_started"
+      },
+      "Music - Chords training": {
+        "goal": "C/Am 7th \n30m sessions",
+        "notes": "",
+        "unit": "sessions",
+        "target": 7,
+        "updatedAt": 1798466895959,
         "progress": 0,
         "status": "not_started"
       }
@@ -427,6 +483,10 @@
     "2026-W48": {
       "text": "1 dag miste pga att jag blev deppig av hörförståelse betyg. \n2 dag miste eftersom arbetet tog all min kraft.",
       "updatedAt": 1795872077846
+    },
+    "2026-W52": {
+      "text": "Kom inte i mål pga att sträcktittated på 3-body problem serie",
+      "updatedAt": 1798537681481
     }
   }
 }
