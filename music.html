@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Sequence Search</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="/github-utils.js?v=efdba2e7cc"></script>
+    <script src="/github-utils.js?v=d2a398378d"></script>
     <script src="/vendor/opensheetmusicdisplay.min.js"></script>
     <script src="/vendor/tone.js"></script>
     <script>
@@ -17,8 +17,8 @@
         document.documentElement.dataset.theme = t;
       })();
     </script>
-    <link rel="stylesheet" href="/music.css?v=efdba2e7cc">
-<link rel="stylesheet" href="/practice-overview.css?v=efdba2e7cc">
+    <link rel="stylesheet" href="/music.css?v=d2a398378d">
+<link rel="stylesheet" href="/practice-overview.css?v=d2a398378d">
     <script src="https://www.youtube.com/iframe_api"></script>
     <style>
         body {
@@ -1571,6 +1571,7 @@ Can you hear it?       &gt; ask()"></textarea>
     <p id="voiceTeachStatus" role="status" aria-live="polite"></p>
     <p id="voiceTeachNeed"></p>
     <div class="timer-popup-buttons">
+      <button type="button" class="btn" id="voiceTeachSave">Save to file</button>
       <button type="button" class="btn" id="voiceTeachForget">Forget all</button>
       <button type="button" class="btn" id="voiceTeachClose">Close</button>
     </div>
@@ -1578,49 +1579,50 @@ Can you hear it?       &gt; ask()"></textarea>
 </div>
 
 <script type="module">
-  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, idsNeedingNoteTimeline, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=efdba2e7cc';
-  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle, numberUnnumberedBars } from './music-split.js?v=efdba2e7cc';
-  import { runQuery } from './music-query.js?v=efdba2e7cc';
-  import { createMenu } from './music-menu.js?v=efdba2e7cc';
-  import { openModal } from './music-modal.js?v=efdba2e7cc';
-  import { initPracticeTimer } from './music-timer.js?v=efdba2e7cc';
-  import { createDrawer } from './music-drawer.js?v=efdba2e7cc';
+  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, computeChanges, idsNeedingNoteTimeline, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=d2a398378d';
+  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle, numberUnnumberedBars } from './music-split.js?v=d2a398378d';
+  import { runQuery } from './music-query.js?v=d2a398378d';
+  import { createMenu } from './music-menu.js?v=d2a398378d';
+  import { openModal } from './music-modal.js?v=d2a398378d';
+  import { initPracticeTimer } from './music-timer.js?v=d2a398378d';
+  import { createDrawer } from './music-drawer.js?v=d2a398378d';
   import { createMusicRenderer, resolveMatchMeasures, collapsedChordSpans, groupsInsideBars, formatMeasureRanges,
     parseBarRange, renderAlignedSegments, clampSheetZoom, stepSheetZoom, readSheetZoom, writeSheetZoom, wheelZoomSteps,
-    SHEET_ZOOM_MIN, SHEET_ZOOM_MAX, SHEET_ZOOM_KEY } from './music-render.js?v=efdba2e7cc';
-  import { init as initFretboard } from './fretboard-panel.js?v=efdba2e7cc';
-  import { createVoiceControl, describeSupport } from './fretboard-voice.js?v=efdba2e7cc';
-  import { createSpotterControl, missingLabels, voiceErrorMessage, COMMAND_WORDS, REQUIRED_WORDS, NOISE_LABEL, OTHER_LABEL } from './fretboard-spotter.js?v=efdba2e7cc';
-  import { createSpotterEngine } from './fretboard-spotter-engine.js?v=efdba2e7cc';
-  import { noteCountOfXml } from './fingering-notes.js?v=efdba2e7cc';
-  import { chordDisplayName } from './music-chords.js?v=efdba2e7cc';
+    SHEET_ZOOM_MIN, SHEET_ZOOM_MAX, SHEET_ZOOM_KEY } from './music-render.js?v=d2a398378d';
+  import { init as initFretboard } from './fretboard-panel.js?v=d2a398378d';
+  import { createVoiceControl, describeSupport } from './fretboard-voice.js?v=d2a398378d';
+  import { createSpotterControl, missingLabels, voiceErrorMessage, COMMAND_WORDS, REQUIRED_WORDS, NOISE_LABEL, OTHER_LABEL } from './fretboard-spotter.js?v=d2a398378d';
+  import { createSpotterEngine } from './fretboard-spotter-engine.js?v=d2a398378d';
+  import { createAppRecognition, hasAppSpeech } from './fretboard-app-speech.js?v=d2a398378d';
+  import { noteCountOfXml } from './fingering-notes.js?v=d2a398378d';
+  import { chordDisplayName } from './music-chords.js?v=d2a398378d';
   import { parseScript, describeStep, tempoForPass, COMMANDS, renameTagInScript, renamePhraseInScript,
-    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=efdba2e7cc';
-  import { safeHtml } from './music-richtext.js?v=efdba2e7cc';
-  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=efdba2e7cc';
-  import { savePieceKeyOverride } from './music-piece-key.js?v=efdba2e7cc';
-  import { buildChordQuery, buildMelodyQuery, buildNotesQuery, matchSummary } from './music-search-ui.js?v=efdba2e7cc';
-  import { createMusicStore } from './music-local-store.js?v=efdba2e7cc';
-  import { normalizeFolder, buildFolderTree, renameFolder, folderPaths } from './music-folders.js?v=efdba2e7cc';
-  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=efdba2e7cc';
-  import { overviewModel, fromMusicEntries, musicWeekAt, renderOverview } from './practice-overview.js?v=efdba2e7cc';
-  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=efdba2e7cc';
-  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=efdba2e7cc';
-  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=efdba2e7cc';
+    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=d2a398378d';
+  import { safeHtml } from './music-richtext.js?v=d2a398378d';
+  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=d2a398378d';
+  import { savePieceKeyOverride } from './music-piece-key.js?v=d2a398378d';
+  import { buildChordQuery, buildMelodyQuery, buildNotesQuery, matchSummary } from './music-search-ui.js?v=d2a398378d';
+  import { createMusicStore } from './music-local-store.js?v=d2a398378d';
+  import { normalizeFolder, buildFolderTree, renameFolder, folderPaths } from './music-folders.js?v=d2a398378d';
+  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=d2a398378d';
+  import { overviewModel, fromMusicEntries, musicWeekAt, renderOverview } from './practice-overview.js?v=d2a398378d';
+  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=d2a398378d';
+  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=d2a398378d';
+  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=d2a398378d';
   import { buildSnapshot, buildVocabEntry, upsertVocab, uniqueVocabId, loadVocab, loadRemoteVocab, groupVocabByCategory,
-    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=efdba2e7cc';
+    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=d2a398378d';
   import { addTag as addTagReg, removeTag as removeTagReg, mergeRegistry,
-    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=efdba2e7cc';
-  import { renameTagInPhrases } from './music-phrase.js?v=efdba2e7cc';
-  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=efdba2e7cc';
-  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=efdba2e7cc';
-  import { generateCounterLines } from './music-counterpoint.js?v=efdba2e7cc';
-  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=efdba2e7cc';
-  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=efdba2e7cc';
-  import { splitSingleVoice } from './music-voice-split.js?v=efdba2e7cc';
-  import { encodeMusicXml, midiToName } from './music-encoding.js?v=efdba2e7cc';
-  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=efdba2e7cc';
-  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=efdba2e7cc';
+    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=d2a398378d';
+  import { renameTagInPhrases } from './music-phrase.js?v=d2a398378d';
+  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=d2a398378d';
+  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=d2a398378d';
+  import { generateCounterLines } from './music-counterpoint.js?v=d2a398378d';
+  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=d2a398378d';
+  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=d2a398378d';
+  import { splitSingleVoice } from './music-voice-split.js?v=d2a398378d';
+  import { encodeMusicXml, midiToName } from './music-encoding.js?v=d2a398378d';
+  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=d2a398378d';
+  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=d2a398378d';
 
   const system = getSystemFromUrl().name;
   document.getElementById('systemLabel').textContent = system;
@@ -8206,14 +8208,17 @@ Can you hear it?       &gt; ask()"></textarea>
     document.addEventListener('fullscreenchange', measure);
   })();
   // Fretboard voice commands: each command clicks the step row's button. The screen stays awake while it listens.
-  // A device that was taught the user's words listens for those; otherwise the browser's speech recognition does.
+  // Inside the native app its speech recognition listens. Elsewhere a device that was taught the user's words
+  // listens for those; otherwise the browser's speech recognition does.
   // Listening ends when the page is hidden and when the strip stops showing (collapsed, or its sheet, tab or
   // preview closed).
   (function fretboardVoice() {
     const byId = (id) => document.getElementById(id);
     const button = byId('fbVoiceBtn'), check = byId('fbVoiceChk'), status = byId('fbVoiceStatus'), strip = byId('fretboardPanel');
-    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+    // Inside the native app its speech recognition listens, and nothing is taught.
+    const inApp = hasAppSpeech(window);
+    const Recognition = inApp ? createAppRecognition(window) : window.SpeechRecognition || window.webkitSpeechRecognition;
+    const canRecord = !inApp && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
     byId('fbTeachVoice').hidden = !canRecord;
     if (!Recognition && !canRecord) { button.hidden = true; return; }
     const engine = createSpotterEngine();
@@ -8281,8 +8286,8 @@ Can you hear it?       &gt; ask()"></textarea>
     const webSpeech = Recognition && createVoiceControl({
       ...shared,
       Recognition,
-      Phrase: params.has('voicebias') ? window.SpeechRecognitionPhrase : undefined,
-      local,
+      Phrase: !inApp && params.has('voicebias') ? window.SpeechRecognitionPhrase : undefined,
+      local: !inApp && local,
       onState: showState('Listening'),
     });
     const spotter = createSpotterControl({ ...shared, engine, onState: showState('Listening for your words') });
@@ -8297,6 +8302,8 @@ Can you hear it?       &gt; ask()"></textarea>
       status.textContent = why;
     };
     stopVoice = stop;
+    // The native app says so when it closes the view this page is in; the page itself stays loaded.
+    window.addEventListener('cupitorDialog1Closed', () => stop());
     // The language pack can only be fetched from a tap, so this runs before anything else waits.
     async function installLocal() {
       if (typeof Recognition.install !== 'function') return;
@@ -8330,6 +8337,11 @@ Can you hear it?       &gt; ask()"></textarea>
         }
       }
       voice = webSpeech;
+      if (inApp) {
+        if (log) log(`${navigator.userAgent}\nthe app's speech recognition`);
+        voice.start();
+        return;
+      }
       if (local) await installLocal();
       if (log) {
         log(navigator.userAgent);
@@ -8340,7 +8352,7 @@ Can you hear it?       &gt; ask()"></textarea>
 
     // The Teach voice dialog. It only loads the engine once a recording starts.
     const EXAMPLES_PER_TAKE = 8, PAUSE_MS = 700;
-    const dialog = byId('voiceTeach'), teachStatus = byId('voiceTeachStatus'), forget = byId('voiceTeachForget');
+    const dialog = byId('voiceTeach'), teachStatus = byId('voiceTeachStatus'), forget = byId('voiceTeachForget'), save = byId('voiceTeachSave');
     let recording = false, take = 0, releaseModal = null, opener = null;
     const nameOf = (label) => (label === NOISE_LABEL ? 'Background' : label === OTHER_LABEL ? 'Other talk'
       : label[0].toUpperCase() + label.slice(1));
@@ -8373,6 +8385,7 @@ Can you hear it?       &gt; ask()"></textarea>
         record.disabled = recording;
       }
       forget.disabled = recording;
+      save.disabled = recording;
       const missing = missingLabels(counts);
       byId('voiceTeachNeed').textContent = missing.length
         ? `Still needed before it can be used: ${missing.map((l) => nameOf(l).toLowerCase()).join(', ')} (at least 4 recordings each).`
@@ -8436,6 +8449,19 @@ Can you hear it?       &gt; ask()"></textarea>
         teachStatus.textContent = 'All recordings forgotten.';
       } catch (e) { teachStatus.textContent = problem(e); }
       showCounts();
+    });
+    // Saves the recordings as a file, to keep or to move to another device.
+    save.addEventListener('click', async () => {
+      try {
+        const bytes = await engine.saved();
+        if (!bytes) { teachStatus.textContent = 'Nothing recorded yet.'; return; }
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
+        link.download = 'voice-recordings.bin';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+        teachStatus.textContent = 'Saved as voice-recordings.bin.';
+      } catch (e) { teachStatus.textContent = problem(e); }
     });
     // Typing in the dialog does not reach the page's keyboard shortcuts.
     dialog.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key.length === 1) e.stopPropagation(); });

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "04ef0937099306e7e3adb5b29aba40ef96aa694a",
+  "sourceRevision": "5579842e244ac1597efb8bad6bf42bda313b415b",
   "files": [
     ".nojekyll",
     "DOCS.MD",
@@ -60,6 +60,7 @@
     "fingering-notes.js",
     "fingering-plan.js",
     "fingering-xml.js",
+    "fretboard-app-speech.js",
     "fretboard-core.js",
     "fretboard-panel.js",
     "fretboard-render.js",
@@ -392,7 +393,7 @@
     "practice-overview.css",
     "practice-overview.js",
     "practice-words.html",
-    "precache-manifest.9bca8fd3b02f2dcf8c4a3ffc8b082b30.js",
+    "precache-manifest.015fef163b9878ab14f3138ec0b464a3.js",
     "robots.txt",
     "sample-anim-script.js",
     "scientists.html",
