@@ -6,7 +6,7 @@
       "meta": {
         "folder": "",
         "createdAt": 1795622591644,
-        "updatedAt": 1797954602071
+        "updatedAt": 1797595872894
       },
       "hasItems": true,
       "parts": [
@@ -38,15 +38,63 @@
       ]
     },
     {
-      "name": "Demokrati",
+      "name": "Bryt dina mönstee - 1 Practical",
       "meta": {
-        "createdAt": 1791462047157,
-        "updatedAt": 1797951999614,
-        "folder": "General"
+        "folder": "General/Bryt dina mönster",
+        "createdAt": 1798127637790,
+        "updatedAt": 1798127687395,
+        "shared": false,
+        "aiMedia": {
+          "link": "https://open.spotify.com/episode/061MiTeyK96eBzE28RlHvS",
+          "mediaLanguages": [
+            "swedish",
+            "english"
+          ]
+        }
       },
       "hasItems": true,
       "parts": [
-        "recordings/3de9c6f42fc4f8c8def867b7a7c06eecca491f7b8a67e3e09942cba772419bd5.json"
+        "recordings/6115d38c5b5a16ec5523dbd44ff4369bde2f7051e0aaa08dca86e09e215455ee.json"
+      ]
+    },
+    {
+      "name": "Bryt dina mönstee - 2 Concepts",
+      "meta": {
+        "folder": "General/Bryt dina mönster",
+        "createdAt": 1798127637917,
+        "updatedAt": 1798182656893,
+        "shared": false,
+        "aiMedia": {
+          "link": "https://open.spotify.com/episode/061MiTeyK96eBzE28RlHvS",
+          "mediaLanguages": [
+            "swedish",
+            "english"
+          ]
+        }
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/01730c10c8a8f220f5b6f5e4cdbfdc0b5a510a8aae2d640d86af909a2ab74aab.json"
+      ]
+    },
+    {
+      "name": "Bryt dina mönstee - 3 Deep dive",
+      "meta": {
+        "folder": "General/Bryt dina mönster",
+        "createdAt": 1798127638029,
+        "updatedAt": 1798261969915,
+        "shared": false,
+        "aiMedia": {
+          "link": "https://open.spotify.com/episode/061MiTeyK96eBzE28RlHvS",
+          "mediaLanguages": [
+            "swedish",
+            "english"
+          ]
+        }
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/7d873dfafc364b8ecff68406b58acd325567fb1deb36b6e154b7418325fa99d3.json"
       ]
     },
     {
@@ -62,11 +110,25 @@
       ]
     },
     {
+      "name": "Dr Glas - 1,2",
+      "meta": {
+        "folder": "",
+        "createdAt": 1797172772717,
+        "updatedAt": 1797263391936,
+        "shared": false
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/3f632ac38f50c0106e25f20871a197272e851a55f950afe5ceba96fa94355949.json"
+      ]
+    },
+    {
       "name": "Dödsföredelser",
       "meta": {
         "folder": "Health/Liv och död",
         "createdAt": 1794858225071,
-        "updatedAt": 1795338584262
+        "updatedAt": 1797263403654,
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -101,8 +163,9 @@
       "name": "Globalisering",
       "meta": {
         "createdAt": 1790242074650,
-        "updatedAt": 1795376192096,
-        "folder": "General"
+        "updatedAt": 1797263409289,
+        "folder": "General",
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -110,15 +173,29 @@
       ]
     },
     {
+      "name": "Hur gammal vill du bli? | Listen to the Podcast on Spotify",
+      "meta": {
+        "folder": "Health/Liv och död",
+        "createdAt": 1795257442108,
+        "updatedAt": 1797263414029,
+        "shared": false
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/b1a970d5628c18646bd08ccd58c0488b8b4e6cc38bee49474a6c9b435b3dc426.json"
+      ]
+    },
+    {
       "name": "Hälsa och Evigt Liv",
       "meta": {
         "folder": "General",
         "createdAt": 1794638028194,
-        "updatedAt": 1795338281955
+        "updatedAt": 1797263419213,
+        "shared": false
       },
       "hasItems": true,
       "parts": [
-        "recordings/6a4d3b04ccc8631bda6f35f215b09d4e277a458b428fbef8a5d6635041c3412a.json"
+        "recordings/1a326820a9b0fcdd00c15dd00d717afe85b5b928f5795ca1b50a4be6e4527376.json"
       ]
     },
     {
@@ -131,18 +208,6 @@
       "hasItems": true,
       "parts": [
         "recordings/2c3d6378f02748ff7f21d8bd340e348d30823a23993a67a939863102c61d0d4a.json"
-      ]
-    },
-    {
-      "name": "Hur gammal vill du bli? | Listen to the Podcast on Spotify",
-      "meta": {
-        "folder": "Health/Liv och död",
-        "createdAt": 1795257442108,
-        "updatedAt": 1795338625812
-      },
-      "hasItems": true,
-      "parts": [
-        "recordings/b1a970d5628c18646bd08ccd58c0488b8b4e6cc38bee49474a6c9b435b3dc426.json"
       ]
     },
     {
@@ -174,7 +239,8 @@
       "meta": {
         "folder": "Health/Liv och död",
         "createdAt": 1794494654275,
-        "updatedAt": 1795338608178
+        "updatedAt": 1797407289066,
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -198,7 +264,7 @@
       "meta": {
         "folder": "",
         "createdAt": 1796491051132,
-        "updatedAt": 1796564776159
+        "updatedAt": 1797263439575
       },
       "hasItems": true,
       "parts": [
@@ -209,8 +275,9 @@
       "name": "Muntlig interaktion - 4",
       "meta": {
         "createdAt": 1789890911512,
-        "updatedAt": 1793436866615,
-        "folder": "Books"
+        "updatedAt": 1797263451870,
+        "folder": "Books",
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -221,8 +288,9 @@
       "name": "Muntlig interaktion i akademiska sammanhang - 3",
       "meta": {
         "createdAt": 1789188815044,
-        "updatedAt": 1793436873197,
-        "folder": "Books"
+        "updatedAt": 1797263455473,
+        "folder": "Books",
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -233,8 +301,9 @@
       "name": "Muntlig interaktion i akademiska sammanhang – 2",
       "meta": {
         "createdAt": 1789050960797,
-        "updatedAt": 1793436879379,
-        "folder": "Books"
+        "updatedAt": 1797263458889,
+        "folder": "Books",
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -246,7 +315,8 @@
       "meta": {
         "folder": "Swedish Language",
         "createdAt": 1794673766547,
-        "updatedAt": 1794675943091
+        "updatedAt": 1797263463842,
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -258,7 +328,8 @@
       "meta": {
         "folder": "Films & Series",
         "createdAt": 1794330972104,
-        "updatedAt": 1794809487244
+        "updatedAt": 1797263468467,
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -270,12 +341,13 @@
       "meta": {
         "folder": "",
         "createdAt": 1796208457886,
-        "updatedAt": 1796834149777,
-        "random": true
+        "updatedAt": 1798538921339,
+        "random": true,
+        "shared": false
       },
       "hasItems": true,
       "parts": [
-        "recordings/97be36fed35f5038d250998f8861c8287146d3c79553f0f58b3c44003c822d67.json"
+        "recordings/d444144552ce6f1e942b629aad448a14df5bc5cc338d249f087d532f580b7c84.json"
       ]
     },
     {
@@ -300,6 +372,19 @@
       ]
     },
     {
+      "name": "REPRIS: Kaffe – hot eller bot för hälsan?",
+      "meta": {
+        "folder": "",
+        "createdAt": 1798388761862,
+        "updatedAt": 1798390647441,
+        "shared": false
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/086e5a6ed251d266a296a328f0d23198e0ffe1b37027e79819f821c2636742bd.json"
+      ]
+    },
+    {
       "name": "REPRIS: Kaffe – hot eller bot för hälsan? | Listen to the Po",
       "meta": {
         "folder": "Health/Food",
@@ -316,7 +401,7 @@
       "meta": {
         "folder": "Swedish Language",
         "createdAt": 1794127006180,
-        "updatedAt": 1794144353390
+        "updatedAt": 1797263486320
       },
       "hasItems": true,
       "parts": [
@@ -327,8 +412,9 @@
       "name": "SAS-1",
       "meta": {
         "createdAt": 1788184441734,
-        "updatedAt": 1793437089495,
-        "folder": "Swedish Language"
+        "updatedAt": 1797263501352,
+        "folder": "Swedish Language",
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -336,11 +422,38 @@
       ]
     },
     {
+      "name": "Satsschema",
+      "meta": {
+        "folder": "Swedish Language",
+        "createdAt": 1797595907422,
+        "updatedAt": 1797599510726,
+        "shared": false
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/dacfe8f75be2415b7f3428d2b2897faaa61488bd1740d1ae91257416b188286c.json"
+      ]
+    },
+    {
+      "name": "Satsschema Fras",
+      "meta": {
+        "folder": "Swedish Language",
+        "createdAt": 1797596070113,
+        "updatedAt": 1797596091081,
+        "shared": false
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/cd049cb920a050aed306011ee51a9e5b9c9a66292ae53cee6f365e7d93c89cc6.json"
+      ]
+    },
+    {
       "name": "Scener",
       "meta": {
         "createdAt": 1791530923654,
-        "updatedAt": 1793437102132,
-        "folder": "General"
+        "updatedAt": 1797263536268,
+        "folder": "General",
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -351,8 +464,9 @@
       "name": "Skilsmässobarn",
       "meta": {
         "createdAt": 1791888502179,
-        "updatedAt": 1793436660648,
-        "folder": "Films & Series"
+        "updatedAt": 1797263546914,
+        "folder": "Films & Series",
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -364,7 +478,7 @@
       "meta": {
         "folder": "General",
         "createdAt": 1793908672116,
-        "updatedAt": 1794509699608
+        "updatedAt": 1797263549974
       },
       "hasItems": true,
       "parts": [
@@ -376,7 +490,8 @@
       "meta": {
         "folder": "Swedish Language",
         "createdAt": 1794060123557,
-        "updatedAt": 1794344925758
+        "updatedAt": 1797263555610,
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -384,22 +499,10 @@
       ]
     },
     {
-      "name": "Svensk grammatik – grundbegrepp och struktur",
-      "meta": {
-        "folder": "General",
-        "createdAt": 1796886881614,
-        "updatedAt": 1796886881725
-      },
-      "hasItems": true,
-      "parts": [
-        "recordings/c3f6dfbaca07466b1be6ddaf4c20190e1aaadd2ef4af7bd90adcc335df2814ad.json"
-      ]
-    },
-    {
       "name": "SVT Play - Diagnoser",
       "meta": {
         "createdAt": 1789752977087,
-        "updatedAt": 1793436660648,
+        "updatedAt": 1797263559272,
         "folder": "Films & Series"
       },
       "hasItems": true,
@@ -411,8 +514,9 @@
       "name": "Taare Zameen Par - ord",
       "meta": {
         "createdAt": 1793221445029,
-        "updatedAt": 1793436750491,
-        "folder": "Films & Series"
+        "updatedAt": 1797263569038,
+        "folder": "Films & Series",
+        "shared": false
       },
       "hasItems": true,
       "parts": []
@@ -422,7 +526,8 @@
       "meta": {
         "folder": "Films & Series",
         "createdAt": 1792943820000,
-        "updatedAt": 1796033322820
+        "updatedAt": 1797263572337,
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -433,7 +538,7 @@
       "name": "Telefonsamtal",
       "meta": {
         "createdAt": 1793034002337,
-        "updatedAt": 1793437119975,
+        "updatedAt": 1797263576517,
         "folder": "General"
       },
       "hasItems": true,
@@ -445,8 +550,9 @@
       "name": "Tillåt mig tvivla - bok",
       "meta": {
         "createdAt": 1791566486887,
-        "updatedAt": 1793696405386,
-        "folder": "Books"
+        "updatedAt": 1797263581437,
+        "folder": "Books",
+        "shared": false
       },
       "hasItems": true,
       "parts": [
@@ -457,24 +563,13 @@
       "name": "Tillåt mig tvivla - Ord",
       "meta": {
         "createdAt": 1791552147577,
-        "updatedAt": 1793903960443,
-        "folder": "Books"
+        "updatedAt": 1797263588161,
+        "folder": "Books",
+        "shared": false
       },
       "hasItems": true,
       "parts": [
         "recordings/8f7dcd491ee7f284ee8aaab8929aac0ca6e9a0a8d91f9b01f83d030007b93c81.json"
-      ]
-    },
-    {
-      "name": "Välgörenhet eller välfärd? Om filantropi och demokrati | Lis",
-      "meta": {
-        "createdAt": 1792505467043,
-        "updatedAt": 1793437155363,
-        "folder": "General"
-      },
-      "hasItems": true,
-      "parts": [
-        "recordings/3fd5e0939d28fc00fab7270656b6f96cee253b4be35b7b65d6cca36037d07b36.json"
       ]
     },
     {
@@ -492,9 +587,9 @@
     {
       "name": "Vinlunch eller matlåda - 1 Practical",
       "meta": {
-        "folder": "Vinlunch eller matlåda",
+        "folder": "Health/Food/Vinlunch eller matlåda",
         "createdAt": 1797954602123,
-        "updatedAt": 1797954607440,
+        "updatedAt": 1798007131907,
         "shared": false,
         "aiMedia": {
           "link": "https://open.spotify.com/episode/0uhIPzAi2ufCePIMylHZQ6",
@@ -513,9 +608,9 @@
     {
       "name": "Vinlunch eller matlåda - 2 Concepts",
       "meta": {
-        "folder": "Vinlunch eller matlåda",
+        "folder": "Health/Food/Vinlunch eller matlåda",
         "createdAt": 1797954602208,
-        "updatedAt": 1797955190655,
+        "updatedAt": 1798127637714,
         "shared": false,
         "aiMedia": {
           "link": "https://open.spotify.com/episode/0uhIPzAi2ufCePIMylHZQ6",
@@ -534,9 +629,9 @@
     {
       "name": "Vinlunch eller matlåda - 3 Deep dive",
       "meta": {
-        "folder": "Vinlunch eller matlåda",
+        "folder": "Health/Food/Vinlunch eller matlåda",
         "createdAt": 1797954602284,
-        "updatedAt": 1797954602616,
+        "updatedAt": 1798007114922,
         "shared": false,
         "aiMedia": {
           "link": "https://open.spotify.com/episode/0uhIPzAi2ufCePIMylHZQ6",
@@ -550,6 +645,19 @@
       "hasItems": true,
       "parts": [
         "recordings/a5649334d0db7a489c5738811fa744b0a44c4d094941876bf098c33cb66099ee.json"
+      ]
+    },
+    {
+      "name": "Välgörenhet eller välfärd? Om filantropi och demokrati | Lis",
+      "meta": {
+        "createdAt": 1792505467043,
+        "updatedAt": 1797263596542,
+        "folder": "General",
+        "shared": false
+      },
+      "hasItems": true,
+      "parts": [
+        "recordings/3fd5e0939d28fc00fab7270656b6f96cee253b4be35b7b65d6cca36037d07b36.json"
       ]
     }
   ],
@@ -595,9 +703,27 @@
       "deleted": false
     },
     "Vinlunch eller matlåda": {
-      "updatedAt": 1797954602055,
+      "updatedAt": 1798007114922,
+      "deleted": true
+    },
+    "Health/Food/Vinlunch eller matlåda": {
+      "updatedAt": 1798007114922,
+      "deleted": false
+    },
+    "Bryt dina mönstee": {
+      "updatedAt": 1798127675497,
+      "deleted": true
+    },
+    "General/Bryt dina mönster": {
+      "updatedAt": 1798127675497,
       "deleted": false
     }
   },
-  "partsScannedAt": 1797956099885
+  "retiredParts": {
+    "recordings/3de9c6f42fc4f8c8def867b7a7c06eecca491f7b8a67e3e09942cba772419bd5.json": 1798539558633,
+    "recordings/6a4d3b04ccc8631bda6f35f215b09d4e277a458b428fbef8a5d6635041c3412a.json": 1798539558633,
+    "recordings/97be36fed35f5038d250998f8861c8287146d3c79553f0f58b3c44003c822d67.json": 1798539558633,
+    "recordings/c3f6dfbaca07466b1be6ddaf4c20190e1aaadd2ef4af7bd90adcc335df2814ad.json": 1798539558633
+  },
+  "partsScannedAt": 1798539558633
 }
