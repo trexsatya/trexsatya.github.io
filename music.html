@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Sequence Search</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="/github-utils.js?v=38a904d347"></script>
+    <script src="/github-utils.js?v=ad809a7f15"></script>
     <script src="/vendor/opensheetmusicdisplay.min.js"></script>
     <script src="/vendor/tone.js"></script>
     <script>
@@ -17,8 +17,8 @@
         document.documentElement.dataset.theme = t;
       })();
     </script>
-    <link rel="stylesheet" href="/music.css?v=38a904d347">
-<link rel="stylesheet" href="/practice-overview.css?v=38a904d347">
+    <link rel="stylesheet" href="/music.css?v=ad809a7f15">
+<link rel="stylesheet" href="/practice-overview.css?v=ad809a7f15">
     <script src="https://www.youtube.com/iframe_api"></script>
     <style>
         body {
@@ -1586,50 +1586,50 @@ Can you hear it?       &gt; ask()"></textarea>
 </div>
 
 <script type="module">
-  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, latestDetail, latestHeldDetails, computeChanges, idsNeedingNoteTimeline, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=38a904d347';
-  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle, numberUnnumberedBars } from './music-split.js?v=38a904d347';
-  import { runQuery } from './music-query.js?v=38a904d347';
-  import { createMenu } from './music-menu.js?v=38a904d347';
-  import { openModal } from './music-modal.js?v=38a904d347';
-  import { initPracticeTimer } from './music-timer.js?v=38a904d347';
-  import { createDrawer } from './music-drawer.js?v=38a904d347';
+  import { getSystemFromUrl, getMusicResourceUrl, loadLibrary, loadIndex, latestDetail, latestHeldDetails, computeChanges, idsNeedingNoteTimeline, pushPending, filterByTags, removePieceFromLibrary } from './music-index.js?v=ad809a7f15';
+  import { splitMusicXmlPieces, defaultTitlePrefix, pieceTitle, numberUnnumberedBars } from './music-split.js?v=ad809a7f15';
+  import { runQuery } from './music-query.js?v=ad809a7f15';
+  import { createMenu } from './music-menu.js?v=ad809a7f15';
+  import { openModal } from './music-modal.js?v=ad809a7f15';
+  import { initPracticeTimer } from './music-timer.js?v=ad809a7f15';
+  import { createDrawer } from './music-drawer.js?v=ad809a7f15';
   import { createMusicRenderer, resolveMatchMeasures, collapsedChordSpans, groupsInsideBars, formatMeasureRanges,
     parseBarRange, renderAlignedSegments, clampSheetZoom, stepSheetZoom, readSheetZoom, writeSheetZoom, wheelZoomSteps,
-    SHEET_ZOOM_MIN, SHEET_ZOOM_MAX, SHEET_ZOOM_KEY } from './music-render.js?v=38a904d347';
-  import { init as initFretboard } from './fretboard-panel.js?v=38a904d347';
-  import { createVoiceControl, describeSupport } from './fretboard-voice.js?v=38a904d347';
-  import { createSpotterControl, missingLabels, voiceErrorMessage, COMMAND_WORDS, DIGIT_LABELS, REQUIRED_WORDS, NOISE_LABEL, OTHER_LABEL } from './fretboard-spotter.js?v=38a904d347';
-  import { createSpotterEngine } from './fretboard-spotter-engine.js?v=38a904d347';
-  import { createAppRecognition, hasAppSpeech } from './fretboard-app-speech.js?v=38a904d347';
-  import { noteCountOfXml } from './fingering-notes.js?v=38a904d347';
-  import { chordDisplayName } from './music-chords.js?v=38a904d347';
+    SHEET_ZOOM_MIN, SHEET_ZOOM_MAX, SHEET_ZOOM_KEY } from './music-render.js?v=ad809a7f15';
+  import { init as initFretboard } from './fretboard-panel.js?v=ad809a7f15';
+  import { createVoiceControl, describeSupport } from './fretboard-voice.js?v=ad809a7f15';
+  import { createSpotterControl, missingLabels, voiceErrorMessage, COMMAND_WORDS, DIGIT_LABELS, REQUIRED_WORDS, NOISE_LABEL, OTHER_LABEL } from './fretboard-spotter.js?v=ad809a7f15';
+  import { createSpotterEngine } from './fretboard-spotter-engine.js?v=ad809a7f15';
+  import { createAppRecognition, hasAppSpeech } from './fretboard-app-speech.js?v=ad809a7f15';
+  import { noteCountOfXml } from './fingering-notes.js?v=ad809a7f15';
+  import { chordDisplayName } from './music-chords.js?v=ad809a7f15';
   import { parseScript, describeStep, tempoForPass, COMMANDS, renameTagInScript, renamePhraseInScript,
-    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=38a904d347';
-  import { safeHtml } from './music-richtext.js?v=38a904d347';
-  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=38a904d347';
-  import { savePieceKeyOverride } from './music-piece-key.js?v=38a904d347';
-  import { buildChordQuery, buildMelodyQuery, buildNotesQuery, matchSummary } from './music-search-ui.js?v=38a904d347';
-  import { createMusicStore } from './music-local-store.js?v=38a904d347';
-  import { normalizeFolder, buildFolderTree, renameFolder, folderPaths } from './music-folders.js?v=38a904d347';
-  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=38a904d347';
-  import { overviewModel, fromMusicEntries, musicWeekAt, renderOverview } from './practice-overview.js?v=38a904d347';
-  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=38a904d347';
-  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=38a904d347';
-  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=38a904d347';
+    parseCalls, proseCut, formatLine, ARG_UI } from './music-script.js?v=ad809a7f15';
+  import { safeHtml } from './music-richtext.js?v=ad809a7f15';
+  import { keyExplanation, keyLabelOf, keyNameOf, normalizeKeyOverride, keyOverrideDetail, keyForTransposedView } from './music-key.js?v=ad809a7f15';
+  import { savePieceKeyOverride } from './music-piece-key.js?v=ad809a7f15';
+  import { buildChordQuery, buildMelodyQuery, buildNotesQuery, matchSummary } from './music-search-ui.js?v=ad809a7f15';
+  import { createMusicStore } from './music-local-store.js?v=ad809a7f15';
+  import { normalizeFolder, buildFolderTree, renameFolder, folderPaths } from './music-folders.js?v=ad809a7f15';
+  import { PRACTICE_STATUSES, statusMeta, weekStart, weekLabel, makeEntry, upsertEntry, removeEntry, sortEntries, mergeFieldName } from './music-practice.js?v=ad809a7f15';
+  import { overviewModel, fromMusicEntries, musicWeekAt, renderOverview } from './practice-overview.js?v=ad809a7f15';
+  import { buildSchedule, buildScheduleFromMusicXml, concatSchedules, createMusicPlayer, createYouTubeController, parseYouTubeId, instrumentVoiceKey } from './music-player.js?v=ad809a7f15';
+  import { createMetronome, downbeatAlignment, loadMetronomeVolume, saveMetronomeVolume } from './music-metronome.js?v=ad809a7f15';
+  import { guessSegmentStart, linkYouTubeLocal } from './music-media.js?v=ad809a7f15';
   import { buildSnapshot, buildVocabEntry, upsertVocab, uniqueVocabId, loadVocab, loadRemoteVocab, groupVocabByCategory,
-    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=38a904d347';
+    vocabItemStatus, revertVocabEntry, vocabMatchesRemote } from './music-vocab.js?v=ad809a7f15';
   import { addTag as addTagReg, removeTag as removeTagReg, mergeRegistry,
-    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=38a904d347';
-  import { renameTagInPhrases } from './music-phrase.js?v=38a904d347';
-  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=38a904d347';
-  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=38a904d347';
-  import { generateCounterLines } from './music-counterpoint.js?v=38a904d347';
-  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=38a904d347';
-  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=38a904d347';
-  import { splitSingleVoice } from './music-voice-split.js?v=38a904d347';
-  import { encodeMusicXml, midiToName } from './music-encoding.js?v=38a904d347';
-  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=38a904d347';
-  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=38a904d347';
+    renameTag as renameTagReg, renameInAssignments } from './music-tags.js?v=ad809a7f15';
+  import { renameTagInPhrases } from './music-phrase.js?v=ad809a7f15';
+  import { parseRanges, formatRanges, measureCount } from './music-rhythm-group.js?v=ad809a7f15';
+  import { TECHNIQUES, generateVariations } from './music-embellish.js?v=ad809a7f15';
+  import { generateCounterLines } from './music-counterpoint.js?v=ad809a7f15';
+  import { extractSegmentXml, applyVariation, coloredNoteMarks, ADDED_NOTE_COLOR, writeVoice } from './music-embellish-xml.js?v=ad809a7f15';
+  import { buildChordByMeasure, buildVoiceNotes, orderedVoiceIds, addressableMidis, variationFretSteps, voicePickerEntries, counterLineToNotesByMeasure, buildBeatNotes, distinctVoiceIdsInOrder } from './music-embellish-ui.js?v=ad809a7f15';
+  import { splitSingleVoice } from './music-voice-split.js?v=ad809a7f15';
+  import { encodeMusicXml, midiToName } from './music-encoding.js?v=ad809a7f15';
+  import { transposeMusicXml, nearestSemitones } from './music-transpose.js?v=ad809a7f15';
+  import { listParts, mergeParts, explodeStaves, shiftOctaves } from './music-merge.js?v=ad809a7f15';
 
   const system = getSystemFromUrl().name;
   document.getElementById('systemLabel').textContent = system;
@@ -1640,6 +1640,8 @@ Can you hear it?       &gt; ask()"></textarea>
   let vocab = [];
   let dirtyVocab = false;        // vocab.json changed locally, awaiting the manual push
   let remoteVocab = [];          // the PUBLISHED vocab.json — the baseline a per-item revert restores from
+  let remoteIndex = null;        // the PUBLISHED index.json as last read or pushed: the base a push merges against
+  let remoteTags = null;         // the PUBLISHED tags.json, likewise
   let dirtyIndex = false;        // index.json changed with no unpushed piece (e.g. a delete) — needs push
   const tagFilter = new Set();   // active tag filter; applies to the library list AND search
   let keyFilter = '';            // active guessed-key filter ('' = all); applies to the library list
@@ -1692,6 +1694,7 @@ Can you hear it?       &gt; ask()"></textarea>
   async function loadTagRegistry() {
     let remote = [];
     try { const res = await fetch(`${getMusicResourceUrl(system)}/tags.json`); if (res.ok) remote = await res.json(); } catch (_) { remote = []; }
+    remoteTags = remote;
     let local = [];
     try { local = (await store.getTags(system)) || []; } catch (_) { local = []; }
     return mergeRegistry(remote, local);   // remote ∪ local-only tags, colors preserved
@@ -2057,15 +2060,28 @@ Can you hear it?       &gt; ask()"></textarea>
     if (!hasPending()) { setStatus('Nothing to push.'); return; }
     setStatus('Pushing…');
     try {
-      const res = await pushPending({ system, currentIndex: index, vocab, pushVocab: dirtyVocab,
-        tags: tagRegistry, pushTags: dirtyTags, committer: makeCommitter('push changes'), store });
+      const sentVocab = dirtyVocab, sentTags = dirtyTags;
+      const res = await pushPending({ system, currentIndex: index, baseIndex: remoteIndex, vocab, baseVocab: remoteVocab, pushVocab: sentVocab,
+        tags: tagRegistry, baseTags: remoteTags, pushTags: sentTags, committer: makeCommitter('push changes'), store });
       if (res.pushed) {
         unpushedIds.clear(); dirtyVocab = false; dirtyIndex = false; dirtyTags = false;
-        // What was local is now published, so it becomes the baseline a later revert restores.
-        remoteVocab = JSON.parse(JSON.stringify(vocab || []));
+        // The lists as published hold what other devices published meanwhile: they are what this page shows
+        // now, and the base of the next push. The vocabulary one is also what a later revert restores.
+        index = res.index; remoteIndex = JSON.parse(JSON.stringify(res.index));
+        if (sentVocab) {
+          vocab = res.vocab; remoteVocab = JSON.parse(JSON.stringify(res.vocab));
+          try { await store.putVocab(system, vocab); } catch (_) {}
+        }
+        if (sentTags) {
+          tagRegistry = res.tags; remoteTags = JSON.parse(JSON.stringify(res.tags));
+          store.putTags(system, tagRegistry).catch(() => {});
+          if (renderer) renderer.setTagRegistry(tagRegistry);
+        }
       }
       render(); renderVocab(); updatePushBtn();
-      setStatus(res.pushed ? 'Pushed all changes to GitHub.' : 'Push failed: ' + (res.pushError || 'unknown'));
+      const both = res.pushed && res.conflicts.length;
+      setStatus(!res.pushed ? 'Push failed: ' + (res.pushError || 'unknown')
+        : 'Pushed all changes to GitHub.' + (both ? ` ${both} piece${both === 1 ? ' was' : 's were'} also changed elsewhere: your changes were kept where they differ.` : ''));
     } catch (e) { setStatus('Push failed: ' + e.message); }
   };
 
@@ -4071,7 +4087,7 @@ Can you hear it?       &gt; ask()"></textarea>
     try { await store.deletePiece(system, id); } catch (_) {}
     try {
       const lib = await loadLibrary(system, store);
-      index = lib.index; unpushedIds = lib.unpushedIds;
+      index = lib.index; unpushedIds = lib.unpushedIds; remoteIndex = lib.remote;
     } catch (_) { unpushedIds.delete(id); index = index.filter((e) => e.id !== id || onServer); }
     render(); updatePushBtn();
     // If the piece is open, reopen it so what's on screen is the version that now exists.
@@ -8032,7 +8048,7 @@ Can you hear it?       &gt; ask()"></textarea>
   document.getElementById('practiceSection').addEventListener('toggle', (e) => { if (e.target.open) refreshPracticeInputs(); });
 
   (async () => {
-    try { const lib = await loadLibrary(system, store); index = lib.index; unpushedIds = lib.unpushedIds; }
+    try { const lib = await loadLibrary(system, store); index = lib.index; unpushedIds = lib.unpushedIds; remoteIndex = lib.remote; }
     catch (_) { index = []; unpushedIds = new Set(); }
     // The published vocab.json is fetched alongside the merged list: it is the baseline that tells the
     // UI which items are local, and the version a per-item revert restores.
